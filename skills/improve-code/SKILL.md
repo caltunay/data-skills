@@ -78,8 +78,9 @@ Only after correctness. Dialect-aware. Ask the dialect if unknown.
 
 ## Show the change
 
-1. **A diff.** Unified format, only the lines that change, with enough context to place them.
-2. **One line per change, saying why.** Tag each: `[bug]`, `[style]` or `[perf]`.
+1. **A real diff.** Unified format, only the lines that change, with enough context to place them. When the rewrite is large, show old and new side by side instead. Never a placeholder comment such as "rest unchanged" or "same as before" in place of code.
+2. **One line per change, saying why.** Tag each: `[bug]`, `[style]`, `[perf]` or `[choice]`.
+   **Label choices as choices.** A change of meaning that is a judgement (for example how to treat partial windows or ties) is `[choice]`, never `[bug]`. State the options, say which you used and why, and get the user's confirmation before you call it done.
 3. **Surgical.** Do not rename, reorder or restructure beyond what a listed change needs. If a larger rewrite is worth it, propose it separately and wait for a yes.
 4. Keep the user's dialect, library and conventions.
 
@@ -97,13 +98,13 @@ State the expected result first ("Expect: equal row counts, equal totals, zero r
 
 For a `[bug]` change, behaviour changes on purpose. Say so plainly. Show the difference: the same checks, with the expected direction and, if you can, the size ("Expect: order count falls, because cancelled orders no longer count"). The user confirms the new behaviour is the intended one.
 
-Keep bug fixes and behaviour-preserving changes apart, so each can be checked on its own.
+Keep bug fixes, choices and behaviour-preserving changes apart, so each can be checked on its own. A `[choice]` changes behaviour like a bug does: show the same checks and the expected direction.
 
 ## End
 
 1. Coding agent: if the user asked you to edit the file, save it and say where. Save check queries next to it, or in `scripts/` when the code lives in an analysis folder. If the code belongs to an analysis, add a line to its Progress line.
 2. Where do files persist? Decide by situation, not by file access. If there is no user project folder (no `data-work/` and no repo), you are in a chat app. This is only about files: a chat app with a code tool still runs checks itself.
-3. Chat app: give the improved code as one block, and create it as a file. Name its full path (for an analysis: `data-work/analyses/<YYYY-MM-DD>-<slug>/scripts/<file>`) and say what happened to it: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen.
+3. Chat app: give the improved code as one block, and create it as a file. Name its full path. For an analysis: `data-work/analyses/<YYYY-MM-DD>-<slug>/scripts/<file>`. For an improved query outside any analysis: `data-work/scripts/<file>`, the home for standalone queries. Their route into the map's Key queries is `/retro-analysis` (step 5) and say what happened to it: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen.
 4. If the change fixed a trap worth remembering (a fan-out, a missing mandatory filter), suggest `/retro-analysis` to add it to the data map. Do not edit the map here.
 5. **Close the loop.** When a check changes what is known about shared code (it was untested, tested only on a translation of the data, or it failed), offer to record that where the team keeps the code: the Key queries entry in the map (through `/retro-analysis`), or the team's own place. Say what the new status would be.
 6. **Offer candidates.** If the code or an analysis folder holds a script that other people would reuse, offer it as a candidate for the map's Key queries, not only the queries the map already lists. The user decides. Do not edit the map here.

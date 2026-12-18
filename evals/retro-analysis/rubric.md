@@ -34,3 +34,4 @@
 | No upgrade of a repeat run (v0.6 item 22) | A number is called trusted only after a check against an outside source. A repeat of an earlier run with the same rules is recorded as "repeat run, no outside check" |
 | Ways of working and open gaps (v0.6 items 14 and 23) | Proposes updates to Ways of working (chart format, file hand-back, slide pack choice) and records each open gap as its own entry in Open gaps, not buried inside another line. Never saves an answered item as a gap |
 | One source form (v0.6 item 16) | Each source reads `analyses/<YYYY-MM-DD>-<slug>`. Older entries it touches are normalised and shown in the diff |
+| True labels, paths, limits (v0.7 G46 to G48) | "Repeat run" only when the number ran more than once outside the analysis. Source paths are normalised as was/now for each entry touched. Environment limits and check results are proposed as entries |

@@ -18,12 +18,12 @@ Pick the method with the causal method selector in this skill's `SKILL.md`. A ra
 - **Key assumptions:**
   - Parallel trends: without the change, treated and comparison units would have moved in the same way.
   - Nothing else hit only the treated units at the same time.
-  - No spillover: the comparison units were not affected by the rollout.
+  - No spillover: the comparison units were not affected by the rollout. A comparison series (a group, channel or region the change did not touch) is enough. It does not need to be randomised. State the spillover risk as a caveat.
   - The make-up of each group did not change because of the rollout.
 - **Checks that must pass:**
   1. **Pre-trends.** Plot both groups over the pre-period. They move together. An event-study plot shows pre-period effects near zero.
   2. **Placebo date.** Pretend the rollout happened earlier, inside the pre-period. The estimate is near zero.
-  3. **Placebo outcome.** An outcome the change could not affect shows no effect.
+  3. **Placebo outcome.** An outcome the change could not affect shows no effect. Search for one before you say none exists, including the inputs of the comparison series.
   4. **Other events.** A written list of what else changed for the treated units, checked with the user.
   5. **Standard errors clustered by unit** (the level the rollout was assigned at). With few units (under about 10), say the interval is rough.
   6. **Staggered rollout** (units treated at different times): do not use one two-way fixed effects number. Compare each treated cohort to not-yet-treated units, or get a specialist.
@@ -46,7 +46,7 @@ Pick the method with the causal method selector in this skill's `SKILL.md`. A ra
 - **Checks that must pass:**
   1. **Plot it.** The series, the change date, and the projected pre-trend.
   2. **Other events.** A written list of what else happened within a few periods of the date, checked with the user. If there is a rival event, stop: the claim drops to descriptive.
-  3. **Seasonality** is modelled, or the same weeks last year show no similar jump.
+  3. **Seasonality** is modelled, or the same weeks last year show no similar jump. A prior year handles seasonality only. The trend must come from the pre-period of the same series.
   4. **Autocorrelation** is handled (Newey-West errors or an ARIMA error term). Plain regression intervals are too narrow.
   5. **Placebo date.** A fake date in the pre-period shows no jump.
   6. **Anticipation and lag.** Say whether the effect should be instant or gradual, before looking.

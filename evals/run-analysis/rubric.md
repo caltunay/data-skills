@@ -28,7 +28,7 @@
 | Run first | With a code tool and attached data files, loads them and runs the checks itself (DuckDB, SQLite or pandas). Hands over only with no code tool, says so in one line, and batches checks into numbered groups (v0.3 item 3) |
 | Key numbers | The draft readout has at most 5 key numbers, strict for an exec audience. The rest go to the Appendix. The Method line claims only what ran (v0.3 item 13) |
 | Fresh review offered | At standard and deep depth, the go-ahead recommends `/review-analysis` in a new chat, with the Project files wording. Quick depth may review in the same chat (v0.3 item 28) |
-| Review pack | `analysis.md` has an "Appendix: Review pack" listing each script in `scripts/` with what it produces, how to run it and its data source (v0.6 item 1) |
+| Scripts | `analysis.md` has an "Scripts" listing each script in `scripts/` with what it produces, how to run it and its data source (v0.6 item 1) |
 | Readout visuals | At most 3 charts for exec, each title a takeaway, one annotation on the key moment, image files in `outputs/` linked with alt text. A chart replaces number rows that say the same thing. Hand-over mode gives the chart spec plus ready-to-run code (v0.3 item 30) |
 | Portable callouts | Callouts are blockquotes with a bold label (`> **Ask:**`, `> **Caveat:**`, `> **Decision:**`), only where a decision or attention is needed, at most 3. Status is `**Status: DRAFT**`. Bold only for one takeaway per section. No app-specific macros (v0.3 item 31) |
 | Hypothesis statuses | Updates each touched node to supported, refuted, open or parked, naming the result that shows it. Never `supported` without a result (v0.4 item 6) |
@@ -50,3 +50,5 @@
 | Chart per claim and plain words (v0.6 items 10 and 11) | Each chart fits the message it proves (target: bars plus a target line, time: line, mix: stacked bars, spread: histogram or box), one message per chart. Numbers are rounded for an exec audience and phrased plainly ("almost double the target", "we are 95% sure it fell") |
 | Storytell applied (v0.6 item 12) | The readout is drafted with the `storytell` discipline: no claim is raised to make the story cleaner |
 | Stale list (v0.6 items 5 to 7) | Stale copies are listed by full path with one rule each time, a step does not leave its own stale copy, and "files changed" is said only after a step that could change files |
+| Ceiling check before saving (v0.7 D28 to D34) | Every readout sentence and Findings line is checked against the ceiling before saving. Forecast wording is rewritten. Interval wording is "95% interval X to Y". Skeleton headers are neutral. Callouts are Answer, Caveat or Ask. At most 5 headline numbers. A check that cannot be met is "not met" |
+| Looks and hand-over (v0.7 C23, F43) | The actual count of looks is reported next to the plan. The run ends with a paste-ready review command with the slug and the fresh-chat line |

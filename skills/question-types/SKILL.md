@@ -51,7 +51,13 @@ Go down the list. Take the first that fits. Then open `causal.md` (or `experimen
 6. A variable that moves treatment but not the outcome directly? Use instrumental variables.
 7. Observational data with rich pre-treatment covariates? Use matching or weighting.
 8. The question is who to treat, not whether it works? Use uplift.
-9. None fits? Say so. Give the ceiling the data supports. Offer the best descriptive path.
+9. None fits? Say so, with the reason. Give the ceiling the data supports. Offer the best descriptive path. "Not reachable" is allowed only when no design fits.
+
+Method facts:
+
+- Interrupted time series needs a pre-period trend. A prior year only handles seasonality, never the trend.
+- Difference-in-differences with a comparison series is an option, not a reason to reject. It needs a parallel-trend check and a spillover caveat.
+- Search for a placebo outcome before you say none exists: an outcome the change could not touch, including the comparison series' own inputs.
 
 When two seem to fit:
 

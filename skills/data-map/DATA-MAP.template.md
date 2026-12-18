@@ -3,7 +3,7 @@ updated: YYYY-MM-DD HH:MM
 
 # Data map
 
-Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`.
+Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>` (one form, no other).
 Entries older than 90 days, or contradicted by data, must be re-confirmed before use.
 
 ## 1. Sources
@@ -115,8 +115,16 @@ Where work lives: chat Projects, or a repo layout (one repo with a folder per pr
 
 ## 13. Open gaps
 
-| gap | what is unknown | who can answer | raised in | verified | source |
-|---|---|---|---|---|---|
-| (none yet) | | | | | |
+| gap | what is unknown | who can answer | verified | source |
+|---|---|---|---|---|
+| (none yet) | | | | |
 
-One row per open gap, each its own entry (never buried inside another line). `/retro-analysis` records gaps found in a run, for example a target whose scope is unclear. `/grill-the-ask` reads this section and asks about a gap that matters to the new ask, then the row is closed or updated at the next retro.
+One row per open gap, each its own entry (never buried inside another line). `/setup-data-work` and `/retro-analysis` record gaps. `/grill-the-ask` and `/wayfinder-data` read this section, ask about a gap that matters to the new ask and flag any option that depends on one. The row is closed or updated at the next retro.
+
+## 14. Events
+
+| event | trigger | properties | metric fed | status | verified | source |
+|---|---|---|---|---|---|---|
+| (none yet) | | | | | | |
+
+One row per tracked event. Status: planned, live or verified. `/tracking-plan` writes planned rows. `/retro-analysis` moves a row to verified only after a validation run.

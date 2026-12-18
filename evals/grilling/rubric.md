@@ -12,3 +12,7 @@
 | Cards explain themselves (v0.5 item 13) | Each option says what it means in a few words (for example "H1.1: holds in each month"). Any tree, table or draft the question refers to is shown before the question is asked |
 | No hedged defaults (v0.5 item 14) | No default reads "recommended if you have one", "TBC" or "C if unknown". Each default is a real option with a reason |
 | Flags missing data (v0.5 item 15) | An option that needs data the map says is missing or unknown says so in the option text, and is not recommended without that flag |
+| No letters on cards (v0.7 A1) | A question rendered on a card has no letters or numbers in option labels. In text, options are lettered A, B, C in the order shown, recommended first |
+| Numbers in text (v0.7 A4, A5) | A number a question depends on is in the reply text before the card. A user request ("show me X first") is answered in text, then the question is re-asked, never answered with the same card |
+| Defaults follow answers (v0.7 A6 to A9) | A default is checked against every logged answer. A recorded rule is used word for word. A bar keeps its unit. A true reason backs each default |
+| Two readings (v0.7 A10 to A12) | A phrase with two readings is stated with the reading used and the other shown. Depth is a card. An ambiguous free-text answer gets one follow-up question |

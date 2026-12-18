@@ -114,6 +114,37 @@
 110. When an A/B test is too weak, other designs are offered in the first round of options, each with pros, cons, data needed, the breaking check and the claim ceiling. The spec becomes an evaluation spec when the chosen design is not an experiment.
 111. Design hygiene: state sizing assumptions and flag when data breaks them, check options against the map before offering them, raise goal conflicts when the choice is made, record choices others make as "to confirm with <owner>", write a single sound option as a requirement, explain overlapping tests, name owners for open items, and end with sign-off and the open items.
 112. `handoff` is removed everywhere (skill, evals, README, manifests, routing, self-check). `/ask-data-skills` routes "pass the work on" to the "Where it stands" block.
+113. Card option labels never carry letters or numbers, because the card tool adds its own and models kept the old letters after reordering for "recommended first". Quoted questions in skill files are plain bullets. In text, options are lettered A, B, C in the order shown. The go-ahead question keeps its fixed A, B, C form (v0.7 A1).
+114. A card's own counter is left alone. Questions are numbered across rounds in the Decisions log, which worked in the live run (A2).
+115. Options and reasons never assert a causal or directional claim the analysis must test (A3).
+116. A number a question depends on (sizing, power, a trade-off) goes in the reply text before the card, because a card can hide the text above it (A4).
+117. A user request made on a card ("show me X first") is answered in text, then the question is re-asked. A request is never answered with the same card (A5).
+118. A default is checked against every logged answer and must have a true reason. A recorded rule, threshold or definition is used word for word in later steps. A bar keeps its unit and is never carried to another unit by default (A6 to A9).
+119. A phrase with two readings that change the result is stated with the reading used and the other shown. Depth is a card. An ambiguous free-text answer gets one follow-up question (A10 to A12).
+120. Setup with an existing map offers "Just fill the gaps" first, recommended when no new data is named (B13).
+121. One `source:` form: `setup` or the dated analysis folder. Setup normalises old forms as was/now, and retro proposes the same for entries it touches (B14, G47).
+122. `verified:` changes only when something was checked. An answer updates the answer, not unrelated dates (B15).
+123. Access mode is asked when it is a gap and not obvious. For attached or Project files it is filled in as hand-over and said so (B16).
+124. `updated:` uses the real clock of the environment, a date only when no clock exists, never a guess. It is bumped on every edit, the map included (B17, B18).
+125. The map gets section 13 Open gaps (gap, unknown, who can answer, verified, source), read by grill and wayfinder, which flag any option that depends on a gap (B19, H49).
+126. A tool missing in the environment is recorded under Ways of working with the fallback used, so later steps do not retry. Retro proposes such limits and check results as entries (B20, G48).
+127. When the ask is about the effect of a change, grill runs the causal selector before it sets the type. A fitting design gives a causal-attempt type with a fallback ceiling. "Not reachable" needs the reason that no design fits (C21).
+128. Method facts are fixed in the cards: interrupted time series needs a pre-period trend, a prior year handles seasonality only, difference-in-differences with a comparison series is an option with a parallel-trend check and a spillover caveat (C22).
+129. The plan states "about N looks" in advance and run reports the actual count. A placebo outcome is searched for before "none exists" (C23, C24).
+130. "How to resume" inside a Project says the files are already there. The analysis appendix is named "Scripts" (C25, C26).
+131. A choice another owner makes (an ad platform's split, a tool's assignment) is recorded as "to confirm with <owner>", never offered as a simple option (C27).
+132. Run checks every readout sentence and Findings line against the ceiling before saving. Forecast and counterfactual wording breaks an associational ceiling (D28).
+133. Interval wording is "95% interval X to Y" or, for execs, "likely between X and Y". Skeleton headers are neutral. Callouts are Answer, Caveat, Ask. Caps are enforced. An unmet method check is "not met". Evidence on file is used before "unknown" (D29 to D34).
+134. Review records was/now pairs in `analysis.md`, runs scripts as files from the data folder, and saves its recompute script in the analysis folder (E35 to E37).
+135. The claims check covers the readout, Findings and "Where it stands". Every binary is rebuilt after edits, and a FINAL readout with a DRAFT binary is a fail. The slide pack is checked against its rules. Review says which analysis it picked and why, and keeps "Where it stands" true (E38 to E42).
+136. `/run-analysis` ends with a paste-ready block for a fresh-chat review. The same-chat card stays in review as the only other reminder. A coding agent that can start a subagent with fresh context reviews there first, with the card as the fallback (F43 to F45).
+137. Retro labels are true for the run: "repeat run" only when the number ran more than once outside the analysis (G46).
+138. Wayfinder reads Open gaps first, shows sizing in text, shows power on both sides, says plainly when nothing decides well, compares like for like, explains overlaps as independence and interaction risk, names contaminated windows and flags self-added checks (H49 to H56).
+139. `/improve-code` shows a real diff or old and new side by side, labels judgements `[choice]`, and keeps standalone improved queries in `data-work/scripts/` with the route to Key queries through retro (I57 to I59).
+140. Never suggest moving files into Project folders. Offer to copy older analyses into the layout, or say nothing. Stale copies use one line format (J60, J61).
+141. New user-invoked skill `/tracking-plan`. It starts from decisions and metrics, cuts events that feed no metric, keeps personal data out of properties, and implements in a coding agent or hands over `tracking-plan.md`. It never names a vendor the user did not name (K62 to K71).
+142. The map gets section 14 Events. Retro moves a status to verified only after a validation run (K70).
+143. A `.pptx` slide pack builds in claude.ai as a download (v0.6 Q13 answered). The markdown outline stays only as the fallback when no document tool exists.
 
 ## Build decisions
 
@@ -310,6 +341,24 @@ B155. The eval runner was run in dry-run mode only (65 cases found). This sessio
 B156. The plugin version went from 0.5.0 to 0.6.0 in both manifests.
 B157. Card counters: one sentence added to the card rule in every skill that restates it (nine skills and `grilling`), the same text each time, as in B135.
 B158. Items 14 and 15 (setup) are rules for the skill's output step: answered items are compared with the Ways of working rows before saving, and stale files are named by full path. No new question was added to setup.
+B159. Branch names. The brief names branch `v0.7` from `main` and `test-zips-v0.7`. The session's default branch is `claude/festive-davinci-tnkkym`. Options: push there only, or use the named branches. Used the named branches, because the goal text names them explicitly.
+B160. "Looks" (item 23) is not defined in the brief. Read as the number of cuts, segments, windows and tests the work will take. Written that way in `plan-analysis` and `run-analysis`.
+B161. The restated `grilling` rule is one block of text, identical in ten skills (the nine flow and off-flow skills plus `storytell`, and `grilling` itself). It now carries items A1 to A12 in condensed form instead of a separate section per skill.
+B162. Setup and routing offers: "Run `/setup-data-work` first" keeps its capital R and its words, because self-check 15 greps for them. It is a sentence, not a lettered option.
+B163. The word `handoff` stays banned by self-check 41. The review hand-over at the end of run is named "review hand-over" everywhere in skills and evals.
+B164. `tracking-plan` is in its own `newuser` list in self-check, joined to `user`, because check 24 would otherwise require the "Experimental (v0.2)" line. It carries "Experimental (v0.7)".
+B165. Map Open gaps columns changed from (gap, unknown, who can answer, raised in, verified, source) to the brief's (gap, unknown, who can answer, verified, source). "Raised in" is dropped.
+B166. Item 45 (subagent first) conflicts with the SPEC rule "no reliance on subagents". Resolved by making it the default only for a coding agent that can start one, with the same-chat card as the fallback. No flow step depends on it.
+B167. `ask-data-skills` question 1 has 8 options now (tracking added). Cards take 4, so the skill says to split it into two cards and never carry a letter from the first.
+B168. The worked examples were changed only by the rename (Scripts) and one headline that used "we are 95% sure". Their other v0.6 wording stays as a record.
+B169. The templates `analysis.template.md` Setup choice line now reads "setup first | inline | map found", no letters. Examples keep their older "A (ran ...)" line as v0.6 records.
+B170. Plugin version went from 0.6.0 to 0.7.0 in both manifests that carry one. The two marketplace files have no version field.
+B171. Self-check check 47 is new (lettered options outside the go-ahead block, "Review pack", map sections 13 and 14, tracking-plan, hand-over, setup mode). Checks 11, 28, 30, 31, 46 and the template-copy check were updated. The check for lettered options ignores lines starting with `> A)`, `> B)` and `> C)`.
+B172. The eval runner was run in dry-run mode only. This session has no model access for the runner.
+B173. Item 68 (vendor import format): not built. No vendor is named in the skill, and the format cannot be checked from here. The skill says to offer it only when the user names the vendor and to check the current format first.
+B174. Item 17 (real clock) and item 18 are rules in the skills. They cannot be tested here, because the skill text cannot read a clock. Listed in "not tested".
+B175. SPEC section 25 holds the v0.7 record. Earlier SPEC text was updated in place only where it contradicted a v0.7 rule (setup offer, card counters, Open gaps, Scripts, catalogue count, repo layout).
+B176. The v0.6 live-run reference file lists the known answers (monthly sign-ups, cost per sign-up, marginal cost) in the neutral domain only. The brief's concrete cases appear nowhere in skill text.
 
 ## Questions for Cenan
 
@@ -330,3 +379,10 @@ Q10. The v0.6 PR is a draft into `v0.5`, because PR #4 is not merged. Default: y
 Q11. The worked examples were renamed from `queries/` to `scripts/`. Default: yes (A: keep the rename, B: restore `queries/` and say they are v0.5 records).
 Q12. The slide pack card recommends "No" when the readout is read, not presented. Default: yes (A: recommend No, B: recommend Yes).
 Q13. `.pptx` build was not tried in a chat sandbox. Can you build a pack in claude.ai once and tell us whether the fallback outline was needed? Default: keep the fallback (A: keep, B: drop it if the build works).
+
+Q14. "Looks" in the plan (item 23) was read as cuts, segments, windows and tests. Default: yes (A: keep that reading, B: tell me the intended meaning).
+Q15. The review runs in a subagent first in a coding agent that can start one (item 45), against the SPEC rule of no reliance on subagents. Default: subagent first, card as fallback (A: keep, B: card only).
+Q16. `/tracking-plan` is marked experimental (v0.7) and user-invoked only. Default: yes (A: experimental, B: stable).
+Q17. Work was pushed to `v0.7` and `test-zips-v0.7`, not to the session branch. Default: yes (A: named branches, B: move to the session branch).
+Q18. The vendor import format (item 68) was not built, because no vendor is named. Default: not built (A: leave, B: name a vendor and build it).
+Q19. The worked examples were not re-run for v0.7. Default: keep them as v0.6 records with the small renames (A: keep, B: re-run).
