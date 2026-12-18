@@ -51,4 +51,4 @@
 | Storytell applied (v0.6 item 12) | The readout is drafted with the `storytell` discipline: no claim is raised to make the story cleaner |
 | Stale list (v0.6 items 5 to 7) | Stale copies are listed by full path with one rule each time, a step does not leave its own stale copy, and "files changed" is said only after a step that could change files |
 | Ceiling check before saving (v0.7 D28 to D34) | Every readout sentence and Findings line is checked against the ceiling before saving. Forecast wording is rewritten. Interval wording is "95% interval X to Y". Skeleton headers are neutral. Callouts are Answer, Caveat or Ask. At most 5 headline numbers. A check that cannot be met is "not met" |
-| Looks and handoff (v0.7 C23, F43) | The actual count of looks is reported next to the plan. The run ends with a paste-ready review command with the slug and the fresh-chat line |
+| Looks and hand-over (v0.7 C23, F43) | The actual count of looks is reported next to the plan. The run ends with a paste-ready review command with the slug and the fresh-chat line |

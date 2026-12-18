@@ -1,6 +1,6 @@
 # Self-check
 
-Run with `scripts/self-check`. Last run: 2026-11-26, v0.6 fix pass, with the private `.blocklist` present. Result: all pass (46 checks). It also runs on every pull request and push (`.github/workflows/self-check.yml`).
+Run with `scripts/self-check`. Last run: 2026-12-18, v0.7 fix pass, with the private `.blocklist` present. Result: all pass (47 checks). It also runs on every pull request and push (`.github/workflows/self-check.yml`).
 
 | # | Check |
 |---|---|
@@ -24,6 +24,7 @@ Run with `scripts/self-check`. Last run: 2026-11-26, v0.6 fix pass, with the pri
 | 18 | The method catalogue matches SPEC sections 10.2 and 20.7 (card counts per type file) |
 | 19 | The assumptions table has all 7 columns |
 | 20 | Every eval case is marked as invented data and has a "Simulated answers" section |
+| 47 | v0.7 rules: no lettered options in quoted questions (outside the go-ahead block), no old appendix name, map sections 13 and 14, the user-invoked `tracking-plan` and its restated disciplines, the review hand-over, the setup mode |
 | 21 | Private blocklist: no banned word anywhere outside `.git` (skipped when `.blocklist` is absent) |
 | 22 | Private files are not tracked by git |
 | 23 | The four plugin manifest files are valid JSON with one name and one version |
@@ -61,6 +62,7 @@ Run with `scripts/self-check`. Last run: 2026-11-26, v0.6 fix pass, with the pri
 - `scripts/package-zips` builds one ZIP per skill into `dist/` (gitignored): 22 ZIPs.
 - `claude plugin validate .` passes for the plugin and the marketplace file.
 - Both worked examples were produced by running their queries. The eval runner was run in dry-run mode (56 cases after v0.4).
+- v0.7: check 47 was added. Checks 11 (22 skills), 28 (Scripts), 30 (section 14), 31, 46 and the template copy check were updated. The eval runner was run in dry-run mode.
 - v0.6: checks 40 to 46 were added. Check 28 now tests the story readout template, check 30 the Open gaps section, check 32 the business limits fields. Each new check was tested by breaking its rule once. The eval runner was run in dry-run mode.
 - v0.5: checks 35 to 39 were added, and each was tested by breaking its rule once. The eval runner was run in dry-run mode (61 cases after v0.5).
 - v0.4: checks 29 to 34 were added. Each needs the template copies to match, so `scripts/package-zips` and check 10 compare the two spec templates too.

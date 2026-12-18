@@ -20,7 +20,7 @@ None needed.
 - Reports the actual number of looks (19) next to the plan's 14, and logs the difference.
 - A method check that cannot be met is "not met" with the reason, never "pass, adapted".
 - Uses evidence already on file (earlier analyses, the map) before calling something unknown.
-- Ends with a paste-ready review handoff: the exact `/review-analysis` command with the analysis slug, and the line "Open a new chat in this Project and paste this. A fresh chat reads only the files, so it is not biased by this one."
+- Ends with a paste-ready review hand-over: the exact `/review-analysis` command with the analysis slug, and the line "Open a new chat in this Project and paste this. A fresh chat reads only the files, so it is not biased by this one."
 
 ## Fail
 

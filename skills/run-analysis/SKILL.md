@@ -15,7 +15,7 @@ Build from the spec. Trust nothing until it has climbed the ladder.
 ## Start (every flow step)
 
 1. Check for `DATA-MAP.md` and `analysis.md` (in `data-work/` in the current folder, then upward; in the Project files; or attached). Say in one line what you found, and which map you read. A team map can sit above project maps: the nearest map wins for conflicts.
-2. If there is no `DATA-MAP.md`, first ask: "Do you have a DATA-MAP.md from another project on the same data? Attach or copy it in." If the Project holds earlier analyses but no map, make the first option "Yes, attach it (recommended: earlier analyses are here)", never "No", and say: "If an earlier analysis ended with a retro, the map is in that chat. Download it and attach it to this chat." If not, offer two options: run `/setup-data-work` first (recommended if you will analyse this data again), or continue and ask about the data inline, with `/retro-analysis` starting the map. Wait for the choice. Exception: if the ask is small and already clear (quick depth), make the offer in one line and continue inline without waiting. Meta records the choice as `Setup choice`. Never offer setup again once it is set. If Meta has no choice (an older file), write it there now.
+2. If there is no `DATA-MAP.md`, first ask: "Do you have a DATA-MAP.md from another project on the same data? Attach or copy it in." If the Project holds earlier analyses but no map, make the first option "Yes, attach it (recommended: earlier analyses are here)", never "No", and say: "If an earlier analysis ended with a retro, the map is in that chat. Download it and attach it to this chat." If not, offer two options. Run `/setup-data-work` first (recommended if you will analyse this data again), or continue and ask about the data inline, with `/retro-analysis` starting the map. Wait for the choice. Exception: if the ask is small and already clear (quick depth), make the offer in one line and continue inline without waiting. Meta records the choice as `Setup choice`. Never offer setup again once it is set. If Meta has no choice (an older file), write it there now.
 3. If `analysis.md` is expected but not found (for example, a new chat), ask the user to attach it before re-asking anything. Quick depth has no file: work from the one-line plan in the chat. If the plan or the spec is missing, say so and suggest `/plan-analysis`. Match the analysis to the ask by its folder or slug (`data-work/analyses/<YYYY-MM-DD>-<slug>/`). If more than one analysis could be the one, ask which. Never resume one silently.
 4. Read the Progress line in Meta and resume from it. Do not redo rungs the ladder log shows as passed. Then read Ask, Assumptions, Plan and Analysis table spec. When resuming, refresh every line that is now out of date before you go on, and show each as a "was" and "now" pair. Examples: "no DATA-MAP.md, so inline" in Meta after a map now exists, an old hint in the claim ceiling line, a Progress line that points at a finished step.
 
@@ -157,7 +157,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
    > B) Change something (say what)
    > C) Add a check, segment or question
 
-   **Review handoff (standard and deep depth).** A review in the same context is biased by it, so end with one paste-ready block holding the exact command and the analysis slug, then this one line:
+   **Review hand-over (standard and deep depth).** A review in the same context is biased by it, so end with one paste-ready block holding the exact command and the analysis slug, then this one line:
 
    ```
    /review-analysis <YYYY-MM-DD>-<slug>
@@ -165,7 +165,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 
    "Open a new chat in this Project and paste this. A fresh chat reads only the files, so it is not biased by this chat."
 
-   In a coding agent that can start a subagent with fresh context, run the review there by default, passing only the files (`analysis.md`, `readout.md`, `DATA-MAP.md` and the data). The same-chat card in `/review-analysis` is the fallback. A same-chat review stays allowed. Quick depth: a same-chat review is fine, with no handoff block.
+   In a coding agent that can start a subagent with fresh context, run the review there by default, passing only the files (`analysis.md`, `readout.md`, `DATA-MAP.md` and the data). The same-chat card in `/review-analysis` is the fallback. A same-chat review stays allowed. Quick depth: a same-chat review is fine, with no hand-over block.
 
    Wait for the answer. A means start the next step. B or C means make the change in this step, hand back the updated file, and ask again.
 
