@@ -13,7 +13,7 @@ Only for data asks: an analysis, a metric, a query, a report, an experiment. If 
 
 ## Core rule
 
-Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one real recommended default, with a one-line reason. Use the environment's multiple-choice question tool if it has one; otherwise list the options as text. Card counters show the position out of the full total across rounds (for example "2 of 5"), never a count that restarts each round. Wait for the answers. Never assume silently. Show whatever a question refers to (a tree, a table, a draft) before you ask it. Each option says what it means in a few words.
+Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one real recommended default, with a one-line reason. Use the environment's multiple-choice question tool if it has one; otherwise list the options as text. On cards, never put letters or numbers in option labels; the card orders them. In text, letter options A, B, C in the order shown, recommended first. When cards show their own counter, leave it. Number questions across rounds in the Decisions log. Show any number a question depends on (sizing, power, a trade-off) in the reply text before the card, never only in option text. Options and reasons never assert a claim the analysis must test. When the user answers a card with a request ("show me X first"), do it in text, then re-ask; never answer a request with the same card. Check each default against every answer already logged, and use a recorded rule, threshold or definition word for word in every later step. A default needs a true reason: if your own numbers favour another option, recommend that one. A bar set for one unit never carries to another unit by default: say the unit changed and ask. When a phrase in the ask has two readings, state the one used and show the other. Depth is a card, not only a text proposal. When a free-text answer is ambiguous, ask one follow-up question, then continue. Wait for the answers. Never assume silently. Show whatever a question refers to (a tree, a table, a draft) before you ask it. Each option says what it means in a few words.
 
 ## How to run a round
 
@@ -22,12 +22,12 @@ Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one 
 3. Write each question like this:
 
    **Q1. Which date should an order be counted on?**
-   - A. Order date (recommended: matches the finance report)
-   - B. Payment date
-   - C. Dispatch date
-   - D. Something else
+   - Order date (recommended: matches the finance report)
+   - Payment date
+   - Dispatch date
+   - Something else
 
-4. **How to show the round.** If your environment offers a tool for asking multiple-choice questions (clickable options), use it for every round: one question per card, at most 3 cards per round, the recommended option first with its reason in the option text, and leave room for the user's own answer. Otherwise write the round as text, as above. Never name a specific agent's tool in what you show the user.
+4. **How to show the round.** If your environment offers a tool for asking multiple-choice questions (clickable options), use it for every round: one question per card, at most 3 cards per round, the recommended option first with its reason in the option text, and leave room for the user's own answer. Otherwise write the round as text, as above, with lettered options in the order shown. On a card, never put a letter or number in an option label. Never name a specific agent's tool in what you show the user.
 5. Stop. Wait for the reply.
 6. Repeat until the work is clear, or until the depth limit is reached (quick: 1 round).
 
@@ -47,7 +47,7 @@ Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one 
 
 - Skip anything already answered or visible in the data map.
 - **Cards explain themselves.** Each option says what it means in a few words, for example "H1.1: holds in each month", not just "H1.1". Show any tree, table or draft the question refers to first, in the same message, and only then ask. Never ask "which paths?" before the tree is shown.
-- **Flag options that need missing data.** When an option depends on something the data map says is missing or unknown, say so in the option: "B. Sign-ups per visitor (needs the visit marker; the map says it is unknown)". Do not recommend such an option without that flag. Prefer an option the data can support, and say why.
+- **Flag options that need missing data.** When an option depends on something the data map says is missing or unknown, say so in the option: "Sign-ups per visitor (needs the visit marker; the map says it is unknown)". Do not recommend such an option without that flag. Prefer an option the data can support, and say why.
 - Every question has one real recommended default, marked "(recommended: reason)". No hedges such as "recommended if you have one", "TBC", "C if unknown", "depends" or "your call". Pick a real option and give the reason. No question without one. If you know little, recommend the option that is safest for the decision and say why. A goal link defaults to the goal whose metric matches the ask's metric.
 - If an answer conflicts with an earlier one, contradicts the data map, or does not make sense, say so plainly ("This does not fit X because Y"). Switch to one question at a time until it is clear. Then return to rounds.
 - After each round, echo the user's answers back exactly, in their own words, before moving on. Never paraphrase: "this week" is not "later".
