@@ -115,7 +115,7 @@ A step never leaves its own stale copy. If it renames or replaces a file it crea
 ### Other rules
 
 - Chat app: at the end of every flow step that could change files, hand back each file the step changed (for example `analysis.md`, and `readout.md` and `readout.docx` when they exist), in one of the three forms above. Say which files changed and where they are. A question turn changes no files: add no "Files changed" line.
-- Every file starts with `format:` and `updated: YYYY-MM-DD HH:MM` (now). Hand back the whole file, never a patch.
+- Every file starts with `format:` and `updated: YYYY-MM-DD HH:MM`. Use the real current time from the environment (a code tool's clock or a time tool). If no clock is available, write the date only. Never guess a time. Bump `updated:` whenever the file is edited, the map included. Hand back the whole file, never a patch.
 - Document tool (optional). Ask once per Project, generically: "Hand files to you as downloads, as files in your Project, or save them to a document tool you use (for example a drive, a wiki or a notes app)?" Use only a tool the user names, never one picked from the connectors you can see. Never required. The answer goes in Meta as `Files` and in the data map under Ways of working. If the map already holds the answer, never ask again.
 - Charts: when you can write text files to the Project files but not binary files, save each chart as SVG in the analysis folder and link it from `readout.md`. SVG is text, so it saves and renders there. Keep PNG only inside binary outputs (`.docx`, `.pptx`).
 - A readout `.docx` needs a document library in the sandbox. Use whatever it has. With no code tool, give `readout.md` plus the chart code only, and say so in one line.
