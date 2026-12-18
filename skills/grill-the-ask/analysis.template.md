@@ -3,6 +3,16 @@ updated: YYYY-MM-DD HH:MM
 
 # Analysis: <title>
 
+## Where it stands
+
+Five lines. Every step updates them. A fresh chat or a colleague can pick up from here.
+
+- Status: <grilling | planned | running | reviewed | retro done>
+- Answer so far: <one line, at or below the claim ceiling, or "none yet">
+- Open risks: <high-impact assumptions still open, failed or weak checks>
+- Next step: <the next command, or what the step waits for>
+- How to resume: <where to open: the analysis folder, the files to attach, the command to run>
+
 ## 1. Meta
 
 - Title:
@@ -16,7 +26,8 @@ updated: YYYY-MM-DD HH:MM
 - Progress: <step, where it stopped, what it waits for. Example: run step 3 of 7, waiting for Q3.1 paste>
 - Setup choice: A (ran `/setup-data-work`) | B (inline, `/retro-analysis` builds the map) | map found. Never offer setup again once this is set.
 - Goal link: <the goal in the data map's Goals section this ask serves, or "none">
-- Files: download | <the document tool the user named>
+- Folder: data-work/analyses/<YYYY-MM-DD>-<slug>/
+- Files: downloads | Project files | <the document tool the user named>
 
 ## 2. Ask
 
@@ -127,23 +138,18 @@ Every question asked and the user's answer, word for word, per round. After each
 
 ## 10. Hypotheses
 
-Written by `/plan-analysis` at standard and deep depth, before the method options. At most 3 levels and about 12 nodes. Children are numbered H1.1, H1.2, then H1.2.1. `/run-analysis` updates the status. `/review-analysis` checks every node has one.
+Written by `/plan-analysis` at standard and deep depth, before the method options. At most 3 levels and about 12 nodes. Children are numbered H1.1, H1.2, then H1.2.1. `/run-analysis` updates the status. `/review-analysis` checks every status against its conditions.
 
 | id | hypothesis | would support it | would refute it | leads to | status |
 |---|---|---|---|---|---|
 | H1 | | | | H1.1, H1.2 | open |
 
-Status: `open`, `supported`, `refuted` or `parked`. A node is `supported` or `refuted` only with a result in section 6 that shows it. Quick depth: a flat list of up to 3 hypotheses, no file.
+Status: `open`, `supported`, `refuted` or `parked`. A node is `supported` or `refuted` only with a result in section 6 that shows it. Judge each node against its own "would support it" and "would refute it" conditions, never against the parent's direction. A child that tests robustness ("the result holds in each month") is `supported` when the result held, whatever the result was. Write child nodes in terms that do not depend on the parent's direction. Quick depth: a flat list of up to 3 hypotheses, no file.
 
 ## 11. Appendix: Review pack
 
-For each headline number: the exact SQL or Python that produced it, and its data source. In a chat app `queries/` does not persist, so this is how a fresh reviewer sees the code.
+Every script that produces a headline number, a check or a chart is its own file in `scripts/` in this folder. The code is not copied here. Each script takes the data folder as an argument and writes its outputs into this folder.
 
-### <headline number 1>: <value>
-
-- Source: <table or file, filters, period>
-- Code:
-
-```sql
--- the exact query or script that produced the number
-```
+| script | produces | how to run | data source (table or file, filters, period) |
+|---|---|---|---|
+| scripts/q1-1-one-entity.sql | | | |

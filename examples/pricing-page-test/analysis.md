@@ -3,7 +3,15 @@ updated: 2026-02-24 09:00
 
 # Analysis: did the new pricing page increase orders?
 
-Invented example. Every number below comes from `outputs/results.txt` and `outputs/stats.txt`, produced by running the files in `queries/` and `stats.py`.
+Invented example. Every number below comes from `outputs/results.txt` and `outputs/stats.txt`, produced by running the files in `scripts/` and `stats.py`.
+
+## Where it stands
+
+- Status: retro done
+- Answer so far: The new page raised 7-day paid conversion from 10.2% to 11.8% (95% interval +0.2 to +3.1 points). Week 2 was weaker.
+- Open risks: Week 2 was weaker; revenue per visitor not clearly up.
+- Next step: Roll out to 95% and hold 5% for four weeks.
+- How to resume: Open `data-work/analyses/2026-02-25-pricing-page-test/`; the work is complete, start the next ask with `/grill-the-ask`.
 
 ## 1. Meta
 
@@ -186,12 +194,12 @@ Open high-impact assumptions next to these findings: none.
 | id | hypothesis | would support it | would refute it | leads to | status |
 |---|---|---|---|---|---|
 | H1 | The new layout raises 7-day conversion | Variant conversion above control, interval above zero | Interval includes zero or below | H1.1 | supported (+1.65 points, interval +0.22 to +3.07) |
-| H1.1 | The gain holds in both weeks | Both weekly differences above zero | A weekly difference at or below zero | none | open (week 2 weaker, +0.59, interval includes zero) |
+| H1.1 | The difference has the same sign in both weeks | Both weekly differences have the same sign as the overall difference | A weekly difference has the opposite sign or is zero | none | supported (week 1 +2.67, week 2 +0.59: same sign. Week 2 interval includes zero, so the size in week 2 is not settled) |
 | H2 | The gain appears on mobile only | Mobile difference above zero, desktop near zero | Both devices move together | none | parked (one exploratory slice, a pattern to test) |
 
 ## 11. Appendix: Review pack
 
-The code behind each headline number. Every query file is in `queries/`; results are in `outputs/results.txt` and `outputs/stats.txt`.
+The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt` and `outputs/stats.txt`.
 
 ### Conversion by arm (control 10.15%, variant 11.79%)
 
