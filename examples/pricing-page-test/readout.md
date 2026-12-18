@@ -12,7 +12,7 @@ Date: 2026-02-25
 
 The new pricing page lifted the share of visitors who ordered within a week, from about 10% to about 12%. The test was valid, but the size of the gain is uncertain and the second week was weaker. Roll it out to 95% of visitors and hold 5% back for four weeks.
 
-## The new page lifted orders from 10.2% to 11.8% of visitors, and we are 95% sure the lift is real
+## The new page lifted orders from 10.2% to 11.8% of visitors, and the 95% interval for the lift is above zero
 
 The best estimate is 1.65 points. The true gain could be as small as 0.2 points or as large as 3.1. The split between arms was clean (49.7% and 50.3%), so the comparison is fair.
 

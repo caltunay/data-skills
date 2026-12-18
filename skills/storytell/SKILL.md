@@ -24,7 +24,7 @@ A readout is a story, not a form. It is the decision layer. `analysis.md` is the
 - **Callouts only where a decision or attention is needed.** At most 3.
 - **Then caveats, a short method, and the appendix.** Analyst-only figures (raw-count checks, intervals of robustness cuts, recompute detail) go to the appendix or `analysis.md`.
 - **Caps:** at most 5 headline numbers, 3 charts, 3 callouts. Pick each chart from the message it must prove (`viz`).
-- **Plain words.** Round numbers for exec audiences. Plain phrases over jargon: "almost double the target", not "85% above"; "we are 95% sure it fell", not "interval below zero". This applies to readouts, decks and question cards.
+- **Plain words.** Round numbers for exec audiences. Plain phrases over jargon: "almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero". This applies to readouts, decks and question cards.
 - **Never raise a claim to make the story cleaner.** Every number keeps its uncertainty, in plain words, and no sentence goes above the claim ceiling.
 
 ## Hard rules
@@ -70,7 +70,7 @@ A readout is a story, not a form. It is the decision layer. `analysis.md` is the
 
 | Audience | Words | Keep | Cut or move to the appendix |
 |---|---|---|---|
-| Exec | No jargon. No method names, no "p-value", no "confidence interval": say "likely between X and Y" or "we are 95% sure". Round numbers. Under 150 words before the appendix | The answer, 1 to 3 numbers with their range, the recommendation, the main caveat | Method, ladder, segment detail |
+| Exec | No jargon. No method names, no "p-value", no "confidence interval": say "likely between X and Y". Round numbers. Under 150 words before the appendix | The answer, 1 to 3 numbers with their range, the recommendation, the main caveat | Method, ladder, segment detail |
 | Product | Plain words, product terms the user already uses | The answer, numbers with ranges, what it means for the product, what to test next | Statistical detail |
 | Data | Precise terms are welcome | Method, checks passed, intervals, assumptions with ids, the ceiling by name | Nothing. Keep it tight anyway |
 | Mixed | Exec version first, then a "Detail" section for product and data readers | Both | Nothing |

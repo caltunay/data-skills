@@ -47,7 +47,7 @@ When you stop, say what you are waiting for and set the Progress line, for examp
 
 ## Steps
 
-Set status `running`. Number the steps in the Progress line (step 1 of 8, and so on). Quick depth runs the compact floor (step 1), the query, and step 5, then gives the short answer. No steps 7 to 9. The floor is never skipped.
+Set status `running`. Number the steps in the Progress line (step 1 of 10, and so on). Quick depth runs the compact floor (step 1), the query, and step 5, then gives the short answer. No steps 7 to 10. The floor is never skipped.
 
 1. **Data-check floor** for every table used (apply `data-audit` and `validation-ladder`). Each check states its expected result first:
    1. Table audit: row count; distinct keys against rows (duplicates); null rate of every column used; min and max dates (coverage, future dates); distinct values of every category column used (flag unexpected labels).
@@ -65,8 +65,9 @@ Set status `running`. Number the steps in the Progress line (step 1 of 8, and so
 5. **Reconcile (rung 5).** Compare the headline number to the trusted number from the plan. Say which count is compared (raw or cleaned) and why: a trusted number made before your cleaning matches the raw count. Compute the gap and compare it with the stated tolerance. Above tolerance: record rung 5 as fail, do not report the number as final, and test likely causes one small check at a time. Never explain a gap with an untested story.
 6. **Write findings.** Each finding gets direction, magnitude, uncertainty, and the claim ceiling applied. Update the status of every hypothesis the finding touches in the Hypotheses section (`supported`, `refuted`, `open` or `parked`), and name the result that shows it. Judge each node against its own support and refute conditions, not the parent's direction: a child that tests robustness is `supported` when the result held, whatever the result was. A node is never `supported` or `refuted` without a result. Tell the user which statuses changed. Update assumption statuses as evidence arrives. List high-impact rows still `open` beside the findings.
 7. **Write the Scripts section.** In the "Scripts" section of `analysis.md`, list each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and the data source (table or file, filters, period). The code lives in the script files, not in `analysis.md`.
-8. **Draft the readout.** Write `readout.md` in the analysis folder next to `analysis.md`, from `readout.template.md` in this skill's folder. Set the status line to `**Status: DRAFT**`. If a skeleton exists (`**Status: SKELETON**`), replace it: keep its layout, fill every placeholder from Results, and leave no XX or [segment] behind.
-9. **Build `readout.docx`.** Produce `readout.docx` from the same text as `readout.md`, with the charts embedded, so it opens in Word and Google Docs. Use whatever document library the sandbox has. `readout.md` stays the source: the review edits it, then rebuilds the `.docx`. If there is no code tool, give `readout.md` and the chart code only, and say so in one line.
+8. **Ceiling check before saving.** Check every readout sentence and every Findings line against the claim ceiling before you save anything. Forecast and counterfactual wording ("would have added", "a restore would cost", "is worth") breaks an associational ceiling. Use "went with", "alongside", "at that rate". Count the headline numbers (at most 5) and move the rest to the appendix. Count the looks actually taken and write them next to the plan's "about N looks". Use evidence already on file (earlier analyses, the map) before you call something unknown.
+9. **Draft the readout.** Write `readout.md` in the analysis folder next to `analysis.md`, from `readout.template.md` in this skill's folder. Set the status line to `**Status: DRAFT**`. If a skeleton exists (`**Status: SKELETON**`), replace it: keep its layout, fill every placeholder from Results, and leave no XX or [segment] behind.
+10. **Build `readout.docx`.** Produce `readout.docx` from the same text as `readout.md`, with the charts embedded, so it opens in Word and Google Docs. Use whatever document library the sandbox has. `readout.md` stays the source: the review edits it, then rebuilds the `.docx`. If there is no code tool, give `readout.md` and the chart code only, and say so in one line.
 
 ## Scripts are files
 
@@ -92,13 +93,17 @@ Caps: at most 5 headline numbers (strict for an exec audience), 3 charts, 3 call
 
 **Charts** (apply `viz`). Pick the chart from the message it must prove: a number against a target (bars plus a target line), change over time (line), mix (stacked bars), spread (histogram or box plot). One message per chart, and the takeaway is its title. One annotation on the key moment. A chart replaces number rows that say the same thing, which keeps the 5-number limit. Charts are image files in the analysis folder (a coding agent uses its `outputs/` subfolder), saved at their full path and linked by their real path relative to the readout with alt text, never `outputs/` in a chat app. When you can write text files to the Project files but not binary files, save each chart as SVG and link it from `readout.md`. Keep PNG only inside binary outputs (`.docx`, `.pptx`). Each chart comes from a script in `scripts/`. In hand-over mode, give the chart spec plus ready-to-run code. No chart is fine when a number says it better.
 
-**Plain words.** Round numbers for an exec audience. Plain phrases over jargon ("almost double the target", not "85% above"; "we are 95% sure it fell", not "interval below zero"). The same goes for question cards and decks.
+**Interval wording.** Never "we are 95% sure it was between". Write "95% interval X to Y" or, for execs, "likely between X and Y".
 
-**Method** claims only what ran: name the checks that passed, as they were run. Never write "full validation ladder" if a rung was skipped, failed, or compared only against the frame the table was built from.
+**Skeleton headers are neutral.** A readout skeleton never states a finding before data. Use placeholders for direction too ("[rose or fell] by XX%"), never a stated direction.
+
+**Plain words.** Round numbers for an exec audience. Plain phrases over jargon ("almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero"). The same goes for question cards and decks.
+
+**Method** claims only what ran: name the checks that passed, as they were run. A check that cannot be met is "not met" with the reason, never "pass, adapted". Never write "full validation ladder" if a rung was skipped, failed, or compared only against the frame the table was built from.
 
 The `.docx` carries the same text and the charts. Portable markdown only for `readout.md`, no app-specific macros:
 
-- Callouts are blockquotes with a bold label (`> **Ask:** ...`, `> **Caveat:** ...`, `> **Decision:** ...`).
+- Callouts are blockquotes with a bold label (`> **Answer:** ...`, `> **Caveat:** ...`, `> **Ask:** ...`). Only these three labels. No other label..
 - The status is a bold label at the top: `**Status: DRAFT**` or `**Status: FINAL**`.
 - Bold only the one takeaway per section.
 
