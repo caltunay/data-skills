@@ -95,7 +95,7 @@ Offered at the end of `/review-analysis` as one card: "Also make a slide pack?" 
 - One message and at most one chart per slide, about 20 words of body text at most. Evidence goes on appendix slides.
 - The same claim ceiling as the readout. No slide repeats another.
 - Charts embedded in the deck may be PNG (a binary output). The same charts stay SVG in the Project files.
-- In a chat app it is a download, like `readout.docx`. If no library can build `.pptx`, fall back to a slide outline in markdown (title, one line, chart suggestion per slide) and say so.
+- In a chat app it is a download, like `readout.docx`: a `.pptx` builds there as a file. Only when no document tool exists, fall back to a slide outline in markdown (title, one line, chart suggestion per slide) and say so.
 - Check the deck against the readout: every number matches, and no title claims more than the readout does.
 
 ## End (every flow step)
@@ -103,7 +103,7 @@ Offered at the end of `/review-analysis` as one card: "Also make a slide pack?" 
 1. Update the Progress line and the "Where it stands" block in `analysis.md`, for example `Progress: storytell done, readout-exec.md written`.
 2. Where do files persist? Decide by situation, not by file access. If there is no user project folder (no `data-work/` and no repo), you are in a chat app. This is only about files: a chat app with a code tool still runs checks itself.
 3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/readout-<audience>.md` (and its `.docx` or `.pptx` when made) and the updated `analysis.md` in the same folder. Then say exactly what happened to each file, in one of three forms: "Saved to `<path>` in your Project files" (you wrote it there), "Download `<file>`" (you could not write to Project files; never ask the user to move a file into a Project folder, chat apps do not allow it), or "Printed below; save it as `<path>`" (creating the file failed). Never claim a save that did not happen. Hand back whole files, never patches. Never ask the user to edit a saved file by hand.
-4. Stale copies: list each older copy of a file this step handles by its full path, never a bare name beside the live full path. One rule every time: a copy is stale when it has the same file name at another path, or an older `updated:` line. If this step replaced a file it created, remove or overwrite the old one where you can, and list only the files you cannot remove. Coding agent: the file is saved next to `readout.md`. Name the path.
+4. Stale copies: list each older copy of a file this step handles by its full path, never a bare name beside the live full path. One rule every time: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)", with no other wording. Never suggest moving files into Project folders in a chat app. If this step replaced a file it created, remove or overwrite the old one where you can, and list only the files you cannot remove. Coding agent: the file is saved next to `readout.md`. Name the path.
 5. Say which files changed only if this step changed files. Name the next step: `/retro-analysis` if it has not run, or another audience version.
 
 ## Done when

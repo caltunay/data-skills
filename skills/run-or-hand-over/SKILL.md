@@ -108,9 +108,9 @@ Never claim a save that did not happen. Never say "replace the old one, it is al
 
 ### Stale copies
 
-List stale copies by full path, never a bare name next to the live full path (never `DATA-MAP.md` beside `data-work/DATA-MAP.md`). One rule every time: a copy is stale when it has the same file name as a live file but sits at another path, or has an older `updated:` line. The list changes only when files change, so it does not shrink or grow between steps for no reason.
+List stale copies by full path, never a bare name next to the live full path (never `DATA-MAP.md` beside `data-work/DATA-MAP.md`). One rule every time: a copy is stale when it has the same file name as a live file but sits at another path, or has an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)", with no other wording. The list changes only when files change, so it does not shrink or grow between steps for no reason.
 
-A step never leaves its own stale copy. If it renames or replaces a file it created, it removes or overwrites the old one where it can, and lists only the files it cannot remove. Once per Project, suggest moving old analyses into the `data-work/` layout. If two copies exist, use the newest `updated:` line and say so.
+A step never leaves its own stale copy. If it renames or replaces a file it created, it removes or overwrites the old one where it can, and lists only the files it cannot remove. Never suggest moving files into Project folders in a chat app. Offer to copy older analyses into the `data-work/` layout instead, or say nothing. If two copies exist, use the newest `updated:` line and say so.
 
 ### Other rules
 
