@@ -157,7 +157,15 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
    > B) Change something (say what)
    > C) Add a check, segment or question
 
-   At standard and deep depth, option A recommends a fresh review, because a review in the same context is biased by it (see the review handoff below). If you can start a subagent with fresh context, you may run the review there instead, passing only those files. This is optional: never rely on it. A same-chat review stays allowed. Quick depth: a same-chat review is fine.
+   **Review handoff (standard and deep depth).** A review in the same context is biased by it, so end with one paste-ready block holding the exact command and the analysis slug, then this one line:
+
+   ```
+   /review-analysis <YYYY-MM-DD>-<slug>
+   ```
+
+   "Open a new chat in this Project and paste this. A fresh chat reads only the files, so it is not biased by this chat."
+
+   In a coding agent that can start a subagent with fresh context, run the review there by default, passing only the files (`analysis.md`, `readout.md`, `DATA-MAP.md` and the data). The same-chat card in `/review-analysis` is the fallback. A same-chat review stays allowed. Quick depth: a same-chat review is fine, with no handoff block.
 
    Wait for the answer. A means start the next step. B or C means make the change in this step, hand back the updated file, and ask again.
 
