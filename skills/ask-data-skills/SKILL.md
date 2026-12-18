@@ -62,6 +62,7 @@ The table below is the detail.
 | Fix, check or speed up SQL or Python | `/improve-code` | `/retro-analysis` if a trap was found |
 | Break down big, vague work (a metrics framework, a quarter of analysis) | `/wayfinder-data` | `/grill-the-ask` for the first analysis |
 | Design an experiment, or define how to measure something, with no data needed yet | `/wayfinder-data` (fast path: one spec, no project map) | Sign-off and the open items, then `/grill-the-ask` for the readout analysis after the test ends |
+| Plan or add analytics tracking ("add tracking", "what events should we log"), or a metric that needs events that do not exist yet | `/tracking-plan` | Ship it, then the validation checks; `/retro-analysis` records the events |
 | Resume, or pass the work to a colleague or a fresh session | The command named in the "Where it stands" block of `analysis.md` (its Progress line says the same) | the next one in the flow |
 
 The flow, for reference: `/setup-data-work` (once), then `/grill-the-ask`, `/plan-analysis`, `/run-analysis`, `/review-analysis`, `/retro-analysis`.
@@ -72,7 +73,8 @@ The flow, for reference: `/setup-data-work` (once), then `/grill-the-ask`, `/pla
 - "Is this right?" about a result: `/review-analysis`. About a query: `/improve-code`.
 - "Make a deck" from a readout that is not final: `/review-analysis` first, then `/storytell`.
 - A quick, fully specified number ("paid orders in October, UTC, test accounts excluded"): `/grill-the-ask` still. It will set quick depth and move on in one step. Say so.
-- "Design an A/B test" or "define how we measure X", with no data needed yet: `/wayfinder-data`, fast path. Not `/grill-the-ask`.
+- "Design an A/B test" or "define how we measure X", with no data needed yet: `/wayfinder-data`, fast path. Not `/grill-the-ask`. If the metric then needs events that do not exist, `/wayfinder-data` offers `/tracking-plan` next.
+- "Add tracking" or "what events should we log": `/tracking-plan`. Not `/wayfinder-data`.
 - A project (several questions, unknowns, weeks of work): `/wayfinder-data`, even if the first line sounds like one question.
 - Two commands fit: pick the earlier one in the flow, and name the other as "Then".
 
@@ -81,7 +83,7 @@ The flow, for reference: `/setup-data-work` (once), then `/grill-the-ask`, `/pla
 User-invoked commands (the only things this step recommends):
 
 - Flow: `/setup-data-work`, `/grill-the-ask`, `/plan-analysis`, `/run-analysis`, `/review-analysis`, `/retro-analysis`.
-- Off-flow, experimental (`/storytell` is also a discipline: `/run-analysis` and `/review-analysis` apply it inside the flow, so the readout is a story and the slide pack offer comes at the end of the review): `/storytell`, `/improve-code`, `/wayfinder-data`, `/ask-data-skills`.
+- Off-flow, experimental (`/storytell` is also a discipline: `/run-analysis` and `/review-analysis` apply it inside the flow, so the readout is a story and the slide pack offer comes at the end of the review): `/storytell`, `/improve-code`, `/wayfinder-data`, `/ask-data-skills`, and the v0.7 `/tracking-plan` (user-invoked only, never started on its own).
 
 Skills the agent applies by itself inside those commands. Never tell the user to "run" these:
 
