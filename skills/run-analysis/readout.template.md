@@ -35,7 +35,7 @@ One message per section. One chart at most. Every number carries its uncertainty
 
 ## Method
 
-Three lines: data, method, checks passed. Claim only what ran. Do not write "full validation ladder" unless every rung ran against an independent path and passed. Working notes: `analysis.md` (its Review pack lists the scripts behind each headline number).
+Three lines: data, method, checks passed. Claim only what ran. Do not write "full validation ladder" unless every rung ran against an independent path and passed. Working notes: `analysis.md` (its Scripts section lists the scripts behind each headline number).
 
 ## Appendix
 

@@ -197,7 +197,7 @@ Open high-impact assumptions next to these findings: none.
 | H1.1 | The difference has the same sign in both weeks | Both weekly differences have the same sign as the overall difference | A weekly difference has the opposite sign or is zero | none | supported (week 1 +2.67, week 2 +0.59: same sign. Week 2 interval includes zero, so the size in week 2 is not settled) |
 | H2 | The gain appears on mobile only | Mobile difference above zero, desktop near zero | Both devices move together | none | parked (one exploratory slice, a pattern to test) |
 
-## 11. Appendix: Review pack
+## 11. Scripts
 
 The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt` and `outputs/stats.txt`.
 

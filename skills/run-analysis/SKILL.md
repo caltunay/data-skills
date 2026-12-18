@@ -64,7 +64,7 @@ Set status `running`. Number the steps in the Progress line (step 1 of 8, and so
 4. **Run the method.** Open the `question-types` file for the question type and load the method card named in the plan. Apply every item under "Checks that must pass" and log each as pass or fail in Results. If a check fails, the claim allowed drops: say to what.
 5. **Reconcile (rung 5).** Compare the headline number to the trusted number from the plan. Say which count is compared (raw or cleaned) and why: a trusted number made before your cleaning matches the raw count. Compute the gap and compare it with the stated tolerance. Above tolerance: record rung 5 as fail, do not report the number as final, and test likely causes one small check at a time. Never explain a gap with an untested story.
 6. **Write findings.** Each finding gets direction, magnitude, uncertainty, and the claim ceiling applied. Update the status of every hypothesis the finding touches in the Hypotheses section (`supported`, `refuted`, `open` or `parked`), and name the result that shows it. Judge each node against its own support and refute conditions, not the parent's direction: a child that tests robustness is `supported` when the result held, whatever the result was. A node is never `supported` or `refuted` without a result. Tell the user which statuses changed. Update assumption statuses as evidence arrives. List high-impact rows still `open` beside the findings.
-7. **Write the review pack.** In the "Appendix: Review pack" section of `analysis.md`, list each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and the data source (table or file, filters, period). The code lives in the script files, not in `analysis.md`.
+7. **Write the Scripts section.** In the "Scripts" section of `analysis.md`, list each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and the data source (table or file, filters, period). The code lives in the script files, not in `analysis.md`.
 8. **Draft the readout.** Write `readout.md` in the analysis folder next to `analysis.md`, from `readout.template.md` in this skill's folder. Set the status line to `**Status: DRAFT**`. If a skeleton exists (`**Status: SKELETON**`), replace it: keep its layout, fill every placeholder from Results, and leave no XX or [segment] behind.
 9. **Build `readout.docx`.** Produce `readout.docx` from the same text as `readout.md`, with the charts embedded, so it opens in Word and Google Docs. Use whatever document library the sandbox has. `readout.md` stays the source: the review edits it, then rebuilds the `.docx`. If there is no code tool, give `readout.md` and the chart code only, and say so in one line.
 
@@ -132,7 +132,7 @@ Show aggregates by default. Ask before saving row-level data anywhere. Put chart
 
 ## Output
 
-- Standard and deep: update Results in `analysis.md` (ladder log, method checks, findings), update Hypotheses, write the Review pack appendix, and write the draft `readout.md` and `readout.docx`. This step sets status `running` when it starts and leaves it at `running`. Only `/review-analysis` sets `reviewed`.
+- Standard and deep: update Results in `analysis.md` (ladder log, method checks, findings), update Hypotheses, write the Scripts section, and write the draft `readout.md` and `readout.docx`. This step sets status `running` when it starts and leaves it at `running`. Only `/review-analysis` sets `reviewed`.
 - Quick: print the answer, the compact floor table, the ceiling, and open assumptions. No file.
 - Apply `run-or-hand-over` for saving. Chat app: see End.
 
@@ -158,7 +158,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 
 ## Done when
 
-The goal is met: the floor and the ladder are complete for the depth, the success checks pass (or a gap is explained and logged), findings are written with the ceiling applied, the review pack holds the code for each headline number, and the draft readout is written (`readout.md` and `readout.docx`).
+The goal is met: the floor and the ladder are complete for the depth, the success checks pass (or a gap is explained and logged), findings are written with the ceiling applied, the Scripts section lists the code for each headline number, and the draft readout is written (`readout.md` and `readout.docx`).
 
 ## Do not
 

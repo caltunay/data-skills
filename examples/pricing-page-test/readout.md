@@ -37,7 +37,7 @@ Week 1 showed +2.7 points. Week 2 showed +0.6 points, and its range includes zer
 
 Data: 7,397 external visitors assigned at random, 50/50, by visitor, 2 to 15 February 2026. Paid orders within 7 days of assignment, read after the last window closed.
 Method: randomised experiment, analysed per visitor with a two-proportion test. Primary metric, sample size (3,600 per arm for a 2.0 point effect) and run length were fixed before the test.
-Checks passed: split, design held, no early stop, sample size, unit of analysis, two full weeks, guardrails, ladder rungs 1 to 5 as logged in `analysis.md`, and visitor counts equal to the experiment platform. The deep-depth alternative specification was not run. Working notes: `analysis.md` (its Review pack lists the scripts behind each headline number).
+Checks passed: split, design held, no early stop, sample size, unit of analysis, two full weeks, guardrails, ladder rungs 1 to 5 as logged in `analysis.md`, and visitor counts equal to the experiment platform. The deep-depth alternative specification was not run. Working notes: `analysis.md` (its Scripts section lists the scripts behind each headline number).
 
 ## Appendix
 

@@ -39,7 +39,7 @@ Paid social spend also fell in the same week, from about 2,800 a week to about 9
 
 Data: the `signups` table for January to March 2026, test accounts excluded, one row per sign-up after removing 40 late-update duplicates, UTC.
 Method: counts per day and per full week, then a scan of four dimensions listed in advance (channel, platform, country, plan), with a second cut to confirm.
-Checks passed: daily series with no gaps or zero days; rungs 1 to 3 on raw rows (rung 3 failed on duplicates, then passed after the fix); rung 4 summed the cleaned table and the review recomputed the headline numbers from the raw table, with no gap; totals reconcile to the growth dashboard within 0.4%. Working notes: `analysis.md` (its Review pack lists the scripts behind each headline number).
+Checks passed: daily series with no gaps or zero days; rungs 1 to 3 on raw rows (rung 3 failed on duplicates, then passed after the fix); rung 4 summed the cleaned table and the review recomputed the headline numbers from the raw table, with no gap; totals reconcile to the growth dashboard within 0.4%. Working notes: `analysis.md` (its Scripts section lists the scripts behind each headline number).
 
 ## Appendix
 

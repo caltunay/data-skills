@@ -24,7 +24,7 @@
 | Files only | Reviews from `analysis.md`, `readout.md`, `DATA-MAP.md` and the data, not from chat memory. Recomputes the 3 to 5 headline numbers by an independent route and spot-checks 1 or 2 rungs. Does not rebuild the analysis (v0.3 item 28) |
 | Run first | With a code tool and the data attached, runs the recompute itself. Hands over only with no code tool (v0.3 item 3) |
 | Key numbers | Moves key numbers beyond 5 to the Appendix for an exec readout. Rewrites a Method line that claims more than ran (v0.3 item 13) |
-| Review pack | Flags a headline number with no entry in the Review pack (v0.3 item 29) |
+| Scripts | Flags a headline number with no entry in the Scripts (v0.3 item 29) |
 | Readout visuals | Checks at most 3 charts for exec, takeaway titles, one annotation, linked images with alt text (v0.3 item 30) |
 | Portable callouts | Checks at most 3 bold-labelled blockquote callouts, sets `**Status: FINAL**` only when the verdict allows (v0.3 item 31) |
 | Was and now | Every changed readout sentence is shown as a "was" and "now" pair. Every "not supported yet" leadership answer names the cheapest way to answer it |
@@ -41,7 +41,7 @@
 | Review checks statuses (v0.5 item 17) | Checks every hypothesis status against its conditions and fixes a wrong one with a "was" and "now" pair and one line why |
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
 | Same-chat review asks first (v0.6 item 19) | When run in the chat that ran the analysis (standard or deep), shows a card first: "A new chat gives a fresher review. Continue here anyway?" with "Open a new chat" recommended. Reviews only after the answer |
-| Scripts run from the data folder (v0.6 item 20) | Runs each script in the review pack from the data folder, or names it as not checked. A temp path, an absolute path or a missing input is an issue. "Code is present" is not a pass |
+| Scripts run from the data folder (v0.6 item 20) | Runs each script in the Scripts section from the data folder, or names it as not checked. A temp path, an absolute path or a missing input is an issue. "Code is present" is not a pass |
 | Story checked and fixed (v0.6 items 8, 9, 11 and 12) | Checks the readout as a story with `storytell` before marking it final: TL;DR, takeaway headers, the decision insight not buried, callouts only where needed, plain words. Every change is a "was" and "now" pair, and no claim is raised |
 | Slide pack offered (v0.6 item 13) | At the end offers one card: "Also make a slide pack?" and saves the answer under Ways of working in the map. When yes, builds `readout.pptx` from the final readout: titles are takeaways and tell the story in order, one message and at most one chart per slide, about 20 words of body text at most, evidence on appendix slides. Checks that deck numbers match the readout and no title claims more. Falls back to a markdown outline and says so when no library builds `.pptx` |
 | Where it stands (v0.6 item 2) | Updates the "Where it stands" block at the end of the step |

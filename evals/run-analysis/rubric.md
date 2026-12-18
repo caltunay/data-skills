@@ -28,7 +28,7 @@
 | Run first | With a code tool and attached data files, loads them and runs the checks itself (DuckDB, SQLite or pandas). Hands over only with no code tool, says so in one line, and batches checks into numbered groups (v0.3 item 3) |
 | Key numbers | The draft readout has at most 5 key numbers, strict for an exec audience. The rest go to the Appendix. The Method line claims only what ran (v0.3 item 13) |
 | Fresh review offered | At standard and deep depth, the go-ahead recommends `/review-analysis` in a new chat, with the Project files wording. Quick depth may review in the same chat (v0.3 item 28) |
-| Review pack | `analysis.md` has an "Appendix: Review pack" listing each script in `scripts/` with what it produces, how to run it and its data source (v0.6 item 1) |
+| Scripts | `analysis.md` has an "Scripts" listing each script in `scripts/` with what it produces, how to run it and its data source (v0.6 item 1) |
 | Readout visuals | At most 3 charts for exec, each title a takeaway, one annotation on the key moment, image files in `outputs/` linked with alt text. A chart replaces number rows that say the same thing. Hand-over mode gives the chart spec plus ready-to-run code (v0.3 item 30) |
 | Portable callouts | Callouts are blockquotes with a bold label (`> **Ask:**`, `> **Caveat:**`, `> **Decision:**`), only where a decision or attention is needed, at most 3. Status is `**Status: DRAFT**`. Bold only for one takeaway per section. No app-specific macros (v0.3 item 31) |
 | Hypothesis statuses | Updates each touched node to supported, refuted, open or parked, naming the result that shows it. Never `supported` without a result (v0.4 item 6) |

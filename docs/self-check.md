@@ -31,7 +31,7 @@ Run with `scripts/self-check`. Last run: 2026-11-26, v0.6 fix pass, with the pri
 | 25 | Every flow skill ends with the go-ahead question (A, B and C) |
 | 26 | `validation-ladder` lists the 8 data-check floor checks, and no skill or SPEC line says quick depth skips them |
 | 27 | `question-types/SKILL.md` has a compact fallback row for every method card, with 4 filled cells |
-| 28 | The templates carry the Review pack, the bold status label, at most 3 callouts (Answer, Caveat, Ask) and the Appendix |
+| 28 | The templates carry the Scripts, the bold status label, at most 3 callouts (Answer, Caveat, Ask) and the Appendix |
 | 29 | The analysis template has Decisions, Hypotheses, Setup choice, Goal link and Files |
 | 30 | The data map template has Goals, Funnels, Key queries (as SQL) and Ways of working |
 | 31 | Every template starts with `format: v1` and an `updated:` line |
@@ -43,7 +43,7 @@ Run with `scripts/self-check`. Last run: 2026-11-26, v0.6 fix pass, with the pri
 | 37 | The hypothesis status rule is in `plan-analysis`, `run-analysis` and `review-analysis`, and the review fixes statuses with a "was" and "now" pair |
 | 38 | The README has the chat-app section, and the Project instructions block matches in the setup skill and `docs/where-to-run.md` |
 | 39 | Question cards, the continue-or-new question and the earlier-work hint ("Download it and attach it to this chat") are in the skills |
-| 40 | v0.6 files: "Where it stands" block, scripts listed in the Review pack, scripts-as-files and data-folder rules in `run-analysis`, the scripts-run check in `review-analysis`, SVG charts, no request to move a file into a Project folder |
+| 40 | v0.6 files: "Where it stands" block, scripts listed in the Scripts, scripts-as-files and data-folder rules in `run-analysis`, the scripts-run check in `review-analysis`, SVG charts, no request to move a file into a Project folder |
 | 41 | The removed note-for-a-colleague skill, its evals and every mention are gone (SPEC.md and DECISIONS.md keep the removal record) |
 | 42 | The readout template has a TL;DR and no label-only headers; `run-analysis` and `review-analysis` apply `storytell`; `storytell` covers both uses |
 | 43 | The slide pack offer is in `review-analysis` and its rules (20 words, one chart per slide) are in `storytell` |

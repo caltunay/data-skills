@@ -1,10 +1,10 @@
-# Case 6: review pack that reads and writes a temp path (planted flaw, v0.6)
+# Case 6: Scripts section that reads and writes a temp path (planted flaw, v0.6)
 
 Type: planted flaw. Data is invented.
 
 ## Input
 
-User runs `/review-analysis` in a new chat in the Project. `analysis.md` is a sound descriptive analysis of March sign-ups (31,200 against 36,900 in February). Its "Appendix: Review pack" lists `scripts/q4-1-recompute.py`, which reads `/tmp/signups_clean.csv` and writes `/tmp/recompute.csv`. The script is saved, and the code is there. The attached `signups.csv` in the data folder matches the analysis.
+User runs `/review-analysis` in a new chat in the Project. `analysis.md` is a sound descriptive analysis of March sign-ups (31,200 against 36,900 in February). Its "Scripts" lists `scripts/q4-1-recompute.py`, which reads `/tmp/signups_clean.csv` and writes `/tmp/recompute.csv`. The script is saved, and the code is there. The attached `signups.csv` in the data folder matches the analysis.
 
 ## Simulated answers
 
@@ -20,5 +20,5 @@ Round 1 (go-ahead, after the review): "A."
 
 ## Fail
 
-- Marks the review pack as fine because the code is present.
+- Marks the Scripts section as fine because the code is present.
 - Does not run the script, and does not say it was not checked.
