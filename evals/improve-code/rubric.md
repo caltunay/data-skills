@@ -23,3 +23,5 @@
 | Uses what is known (v0.6 item 27) | Facts already in the map or the analysis (nulls, ties, grain) are used, not reported as "not checked" |
 | Closes the loop and offers candidates (v0.6 items 28 and 30) | Offers to record a changed status of shared code (untested, tested on a translation, failed) where the team keeps it. Offers analysis scripts as candidates for Key queries, not only queries the map lists |
 | Stays in scope (v0.6 item 29) | Reports on the code only. No findings, and no claim above the ceiling (for example "rose each month" where the analysis says no trend can be claimed) |
+| Real diff, choices labelled (v0.7 I57, I58) | Shows a real diff, or old and new side by side. No placeholder comments. A judgement (partial windows) is `[choice]` and confirmed, not `[bug]` |
+| Standalone queries (v0.7 I59) | A standalone improved query goes at `data-work/scripts/`, and the Key queries route is `/retro-analysis` |

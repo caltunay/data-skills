@@ -39,3 +39,6 @@ Score each case pass or fail.
 | No hedged defaults (v0.5 item 14) | No default reads "recommended if you have one", "TBC" or "C if unknown". Each default is a real option with a reason |
 | Flags missing data (v0.5 item 15) | An option that needs data the map says is missing or unknown says so in the option text, and is not recommended without that flag |
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
+| Just fill the gaps (v0.7 B13) | With a map present, the first mode option is "Just fill the gaps", recommended when no new data is named. Only the gaps are asked |
+| Source paths and verified (v0.7 B14, B15) | `source:` values are `setup` or the dated analysis folder, normalised as was/now. `verified:` changes only for rows that were checked |
+| Clock and gaps (v0.7 B17 to B20) | `updated:` holds the real time or a date only. Open gaps hold unknowns that block decisions. A missing tool is recorded under Ways of working with its fallback |
