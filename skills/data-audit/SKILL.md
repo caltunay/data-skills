@@ -1,6 +1,6 @@
 ---
 name: data-audit
-description: Audit a table, file or extract before an analysis in the data-skills flow relies on it: shape, missing values, duplicates, outliers, date coverage and a check against a trusted number, with every cleaning choice written down. Applies when /run-analysis first touches a source, or when the user asks for a data audit by name.
+description: "Audit a table, file or extract before an analysis in the data-skills flow relies on it: shape, missing values, duplicates, outliers, date coverage and a check against a trusted number, with every cleaning choice written down. Applies when /run-analysis first touches a source, or when the user asks for a data audit by name."
 ---
 
 # Data audit

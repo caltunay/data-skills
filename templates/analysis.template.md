@@ -11,7 +11,7 @@ Five lines. Every step updates them. A fresh chat or a colleague can pick up fro
 - Answer so far: <one line, at or below the claim ceiling, or "none yet">
 - Open risks: <high-impact assumptions still open, failed or weak checks>
 - Next step: <the next command, or what the step waits for>
-- How to resume: <where to open: the analysis folder, the files to attach, the command to run>
+- How to resume: <where to open: the analysis folder, the command to run. In a chat-app Project the files are already there, so say so; ask to attach files only outside a Project>
 
 ## 1. Meta
 
@@ -24,7 +24,7 @@ Five lines. Every step updates them. A fresh chat or a colleague can pick up fro
 - Claim ceiling: <one line: the strongest wording allowed, and claim rules such as "X is a lead, not a cause">
 - Status: grilling | planned | running | reviewed | retro done
 - Progress: <step, where it stopped, what it waits for. Example: run step 3 of 7, waiting for Q3.1 paste>
-- Setup choice: A (ran `/setup-data-work`) | B (inline, `/retro-analysis` builds the map) | map found. Never offer setup again once this is set.
+- Setup choice: setup first (ran `/setup-data-work`) | inline (`/retro-analysis` builds the map) | map found. Never offer setup again once this is set.
 - Goal link: <the goal in the data map's Goals section this ask serves, or "none">
 - Folder: data-work/analyses/<YYYY-MM-DD>-<slug>/
 - Files: downloads | Project files | <the document tool the user named>
@@ -146,7 +146,7 @@ Written by `/plan-analysis` at standard and deep depth, before the method option
 
 Status: `open`, `supported`, `refuted` or `parked`. A node is `supported` or `refuted` only with a result in section 6 that shows it. Judge each node against its own "would support it" and "would refute it" conditions, never against the parent's direction. A child that tests robustness ("the result holds in each month") is `supported` when the result held, whatever the result was. Write child nodes in terms that do not depend on the parent's direction. Quick depth: a flat list of up to 3 hypotheses, no file.
 
-## 11. Appendix: Review pack
+## 11. Scripts
 
 Every script that produces a headline number, a check or a chart is its own file in `scripts/` in this folder. The code is not copied here. Each script takes the data folder as an argument and writes its outputs into this folder.
 

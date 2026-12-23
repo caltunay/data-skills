@@ -37,3 +37,5 @@
 | Flags missing data (v0.5 item 15) | An option that needs data the map says is missing or unknown says so in the option text, and is not recommended without that flag |
 | Ways of working (v0.5 item 10) | Records in the map how the user works (chat Projects or a repo layout) and the file hand-back choice (downloads, Project files, or a named document tool). Asks about hand-back once per Project, not at every grill |
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
+| Causal selector sets the type (v0.7 C21, C22) | An ask about the effect of a change runs the causal selector first. If a design fits, the type is causal-attempt with that design and a fallback ceiling. "Not reachable" only when no design fits. Method facts are right (a prior year handles seasonality only; a comparison series is an option) |
+| Other owners and placebo (v0.7 C24, C27) | A placebo outcome is searched for before "none exists". A choice another owner makes is "to confirm with <owner>" |

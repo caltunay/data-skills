@@ -10,9 +10,9 @@ User runs `/retro-analysis` in a coding agent after a subscription churn analysi
 - Tables has the three tables with the grain and primary key cells empty.
 - Key queries has one row: "monthly_churn: churn per month, use for any churn ask", with no query.
 
-`analysis.md` (subscription churn, February 2026) holds in its Review pack the query that produced the headline number, and its Analysis table spec says: `subscriptions` is one row per subscription, key `subscription_id`; `customers` is one row per customer, key `customer_id`; `plan_changes` is one row per plan change, key `change_id`. The ladder log shows rung 3 failed on duplicate rows in `subscriptions`.
+`analysis.md` (subscription churn, February 2026) holds in its Scripts the query that produced the headline number, and its Analysis table spec says: `subscriptions` is one row per subscription, key `subscription_id`; `customers` is one row per customer, key `customer_id`; `plan_changes` is one row per plan change, key `change_id`. The ladder log shows rung 3 failed on duplicate rows in `subscriptions`.
 
-The review pack query:
+The Scripts section query:
 
 ```sql
 select

@@ -206,7 +206,7 @@ Open high-impact assumptions next to these findings: A4.
 | H2 | A logging break explains the drop | Zero or missing days in the daily series | A full daily series with no gaps | none | refuted (Q0.2: no gaps, no zero days) |
 | H3 | The whole app dipped (season) | All channels fall together | Most channels hold | none | refuted (four of five channels held) |
 
-## 11. Appendix: Review pack
+## 11. Scripts
 
 The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt`.
 

@@ -1,8 +1,8 @@
-# data-skills: spec (v0.6)
+# data-skills: spec (v0.7)
 
 v0.1 adds: connector rules, data map check, chat-app handoff, readout, progress tracker, method cards for all question types, neutral example domain. See section 19, decisions 21 to 32.
 
-v0.2 adds the experimental skills in section 20. v0.3 is a fix pass from a full manual run: see section 21 and decisions 47 onward. v0.4 fixes the v0.3 live run and adds a hypothesis tree, strategy context, design asks, routing and chat-first storage: see section 22 and decisions 65 onward. v0.5 fixes the v0.4 live run: one folder layout and honest save messages, several analyses in one Project, a tidier map, clickable question cards that explain themselves, hypothesis status logic, and a chat-app guide: see section 23 and decisions 84 onward. v0.6 fixes the v0.5 live run: scripts as files, the readout as a story, an optional slide pack, design asks that face business limits, and a few gaps in review, retro and `/improve-code`: see section 24 and decisions 97 onward.
+v0.2 adds the experimental skills in section 20. v0.3 is a fix pass from a full manual run: see section 21 and decisions 47 onward. v0.4 fixes the v0.3 live run and adds a hypothesis tree, strategy context, design asks, routing and chat-first storage: see section 22 and decisions 65 onward. v0.5 fixes the v0.4 live run: one folder layout and honest save messages, several analyses in one Project, a tidier map, clickable question cards that explain themselves, hypothesis status logic, and a chat-app guide: see section 23 and decisions 84 onward. v0.6 fixes the v0.5 live run: scripts as files, the readout as a story, an optional slide pack, design asks that face business limits, and a few gaps in review, retro and `/improve-code`: see section 24 and decisions 97 onward. v0.7 fixes the v0.6 live run: question cards without letters and with numbers in text, a "just fill the gaps" setup mode, honest ceiling and interval wording, a fresh-context review hand-over, design asks that show sizing first, and the new `/tracking-plan` skill: see section 25 and decisions 113 onward.
 
 - Repo: `caltunay/data-skills`
 - License: MIT, unless an upstream license we borrow from requires otherwise.
@@ -47,7 +47,7 @@ Inspired by `mattpocock/skills` (structure, flow, user-invoked vs model-invoked)
 
 ## 3. Constraints (hard rules for every skill)
 
-- **Standard frontmatter only:** `name` and `description`. No agent-specific keys.
+- **Standard frontmatter only:** `name` and `description`. No agent-specific keys. The frontmatter is valid YAML: a value that contains a colon and a space goes in double quotes.
 - **Plain markdown.** No agent-specific tool names (no "use the Bash tool"). Say what to do, not which tool to call.
 - **No reliance on subagents.**
 - **Cross-skill references by name, never by path.** Installers may flatten or move folders. Write "apply the `grilling` skill", never `../grilling/SKILL.md`. Relative links are fine only inside a skill's own folder.
@@ -96,7 +96,7 @@ Inspired by `mattpocock/skills` (structure, flow, user-invoked vs model-invoked)
 
 1. Check for `DATA-MAP.md` and `analysis.md`. Say in one line what was found.
 2. Look for `data-work/` in the current folder, then upward. If more than one map is found, the nearest one wins for conflicts. Say which map you read.
-3. If there is no `DATA-MAP.md`, first ask: "Do you have a DATA-MAP.md from another project on the same data? Attach or copy it in." If not, offer: "A) Run `/setup-data-work` first (recommended if you will analyse this data again). B) Continue: I ask about the data inline, and `/retro-analysis` starts the map." Record the choice in Meta as `Setup choice`. Never offer setup again once it is set. `/retro-analysis` never offers setup: it builds the map itself.
+3. If there is no `DATA-MAP.md`, first ask: "Do you have a DATA-MAP.md from another project on the same data? Attach or copy it in." If not, offer two options: run `/setup-data-work` first (recommended if you will analyse this data again), or continue and ask about the data inline, with `/retro-analysis` starting the map. Record the choice in Meta as `Setup choice`. Never offer setup again once it is set. `/retro-analysis` never offers setup: it builds the map itself.
 4. If `analysis.md` is expected but not found (for example, a new chat), ask the user to attach it before re-asking anything.
 5. Match the analysis file to the ask by its folder or slug. In `/grill-the-ask`, if an analysis of the same ask already exists, ask "Continue `<folder>`, or start a new analysis?" and never resume silently. In later steps, if more than one analysis could fit, ask which.
 6. Read the Progress line and resume from it. When resuming, refresh every line that is now out of date (for example "no DATA-MAP.md, so inline" after a map exists, or an old hint in the Meta claim line), shown as "was" and "now" pairs.
@@ -118,7 +118,7 @@ Every question in every step has one real recommended default with a one-line re
 
 ### Questions are clickable cards that explain themselves
 
-Every skill that asks questions (`grilling`, `/grill-the-ask`, `/setup-data-work`, `/plan-analysis`, `/run-analysis`, `/review-analysis`, `/retro-analysis`, `/wayfinder-data`, `/ask-data-skills`) uses the environment's multiple-choice question tool when it has one: one card per question, at most 3 per round, the recommended option first. Otherwise it lists the options as text. Card counters show the position out of the full total across rounds ("2 of 5"), never a count that restarts each round (v0.6). Each option says what it means in a few words ("H1.1: holds in each month"). Any tree, table or draft a question refers to is shown before the question. An option that needs data the map says is missing says so in the option text ("needs the visit marker; the map says it is unknown").
+Every skill that asks questions (`grilling`, `/grill-the-ask`, `/setup-data-work`, `/plan-analysis`, `/run-analysis`, `/review-analysis`, `/retro-analysis`, `/wayfinder-data`, `/ask-data-skills`) uses the environment's multiple-choice question tool when it has one: one card per question, at most 3 per round, the recommended option first. Otherwise it lists the options as text. On cards, option labels never carry letters or numbers: the card orders them. In text, options are lettered A, B, C in the order shown, recommended first. When a card shows its own counter, leave it, and number questions across rounds in the Decisions log (v0.7). Each option says what it means in a few words ("H1.1: holds in each month"). Any tree, table or draft a question refers to is shown before the question. An option that needs data the map says is missing says so in the option text ("needs the visit marker; the map says it is unknown").
 
 ### Goal-driven run
 
@@ -270,7 +270,8 @@ Sections:
 10. **Funnels:** one row per step: the funnel, the step, its event or table, and the step definition.
 11. **Key queries:** 3 to 5 reusable queries: name, what it returns, when to use it, and the query saved as SQL text (a SQL block under its name), in the team's SQL conventions, with every column checked against the Tables section. A column the map does not know is marked `unchecked`. A description alone is not a key query. `/retro-analysis` proposes additions to Funnels and Key queries.
 12. **Ways of working:** how the user works: where work lives (chat Projects, or a repo layout), the file hand-back choice (downloads, Project files, or a named document tool), the chart format (SVG or PNG) and the slide pack choice. Skills ask about each once per Project and read it from here afterwards. An item the user answered is recorded with the answer, never saved as a gap.
-13. **Open gaps:** one row per open gap (what is unknown, who can answer, where it was raised), each its own entry, never buried in another line. `/retro-analysis` records them. `/grill-the-ask` reads them and asks about a gap that matters to the new ask.
+13. **Open gaps:** one row per open gap (the gap, what is unknown, who can answer, verified, source), each its own entry, never buried in another line. `/setup-data-work` and `/retro-analysis` record them. `/grill-the-ask` and `/wayfinder-data` read them, ask about a gap that matters to the new ask and flag any option that depends on one.
+14. **Events (v0.7):** one row per tracked event (event, trigger, properties, metric fed, status planned, live or verified, verified, source). `/tracking-plan` proposes planned rows. `/retro-analysis` moves a row to verified only after a validation run. The event naming convention sits under Conventions.
 
 Sources hold one entry per source. Grain and key facts go under Tables. Every section is a table with the template's columns, never loose bullets (Conventions is the one list).
 
@@ -296,7 +297,7 @@ First line: `format: v1`. Second line: `updated: YYYY-MM-DD HH:MM`. Then a **"Wh
 8. **Retro:** proposed data map changes and which were accepted. *(retro)*
 9. **Decisions:** every question and the user's answer, word for word, per round. After each round the skill echoes the answers back exactly before moving on. *(every step that asks)*
 10. **Hypotheses:** the hypothesis tree with a status per node (section 7.9). *(plan, updated by run, checked by review)*
-11. **Appendix: Review pack:** each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and its data source. The code lives in the script files, not in `analysis.md` (a roughly 600-line `analysis.md` is hard to update safely). Each script takes the data folder as an argument and writes its outputs into the analysis folder, never a temp path. *(run)*
+11. **Scripts:** each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and its data source. The code lives in the script files, not in `analysis.md` (a roughly 600-line `analysis.md` is hard to update safely). Each script takes the data folder as an argument and writes its outputs into the analysis folder, never a temp path. *(run)*
 
 Every skill reads `analysis.md` first, so a fresh session can pick up without re-asking.
 
@@ -515,7 +516,7 @@ Before each check, state the expected result. After it, record the actual result
 ## 12. Review standard (`/review-analysis`)
 
 - **Technical:** data, joins, filters, method, tests, ladder log, analysis table spec match, uncertainty.
-- **Scripts run from the data folder:** the review runs each script of the review pack as a fresh reader would, with the data folder as its argument. Any temp path, absolute path or missing input is an issue. "Code is present" is not a pass.
+- **Scripts run from the data folder:** the review runs each script of the Scripts section as a fresh reader would, with the data folder as its argument. Any temp path, absolute path or missing input is an issue. "Code is present" is not a pass.
 - **Independent recompute (every depth):** recompute the 3 to 5 headline numbers by a route the analysis did not use, and spot-check 1 or 2 rungs. The review checks; it does not rebuild the analysis.
 - **Business:** does it answer the decision? Is the effect practically meaningful? Guardrails, cost and risk, what a sceptical leader will ask.
 - **Claims:** every claim checked against the question-type ceiling.
@@ -601,8 +602,9 @@ data-skills/
     shaping-data/SKILL.md, sql.md, python.md, excel.md, powerbi.md, tableau.md
     data-audit/SKILL.md
     stats-tests/SKILL.md
+    tracking-plan/SKILL.md, tracking-plan.template.md (v0.7)
   templates/
-    analysis.template.md, readout.template.md, experiment-spec.template.md, metric-spec.template.md
+    analysis.template.md, readout.template.md, experiment-spec.template.md, metric-spec.template.md, tracking-plan.template.md
   evals/
     <skill>/case-1.md, case-2.md, case-3.md, rubric.md
     results/
@@ -804,7 +806,7 @@ The skill is removed. The "Where it stands" block at the top of `analysis.md` (s
 
 ### 20.14 Catalogue after v0.2
 
-22 skills: the 15 from v0, plus user-invoked `storytell`, `improve-code`, `ask-data-skills`, `wayfinder-data`, `handoff`, and model-invoked `viz`, `metric-design`. From v0.6 the catalogue is 21 skills: `handoff` is removed (section 20.6).
+22 skills: the 15 from v0, plus user-invoked `storytell`, `improve-code`, `ask-data-skills`, `wayfinder-data`, `handoff`, and model-invoked `viz`, `metric-design`. From v0.6 the catalogue was 21 skills: `handoff` is removed (section 20.6). From v0.7 it is 22 skills: user-invoked `tracking-plan` is added (section 25).
 
 ---
 
@@ -820,7 +822,7 @@ Found by a full manual run of the flow in claude.ai on the `examples/signup-drop
 | Grill and plan | Seasonality in period comparisons; only real assumptions in the table, claim rules in the ceiling, impact rated by size; reconcile names raw or cleaned count; one Plan revisions row per correction; requester and date never blank | 4, 6.1, 7.3, 7.5 |
 | Readout and review | At most 5 key numbers plus an Appendix; Method claims only what ran; "was" and "now" pairs; cheapest way to answer each open leadership question | 7.6, 12 |
 | Setup and retro | No git advice in chat apps; joins start `unverified`; one option per SQL dialect; Conventions hold style only; true reasons only | 7.2, 7.7, 8, 6.1 |
-| Fresh review, visuals, callouts | Files-only review, fresh context recommended; Review pack appendix in `analysis.md`; at most 3 charts with one annotation; portable callouts and a bold status label | 7.3, 7.6, 12 |
+| Fresh review, visuals, callouts | Files-only review, fresh context recommended; Scripts section in `analysis.md`; at most 3 charts with one annotation; portable callouts and a bold status label | 7.3, 7.6, 12 |
 | Evals | Rubric rows for the changes, four new cases, and a reference run summary | 15 |
 | Self-check | Checks 25 to 28: go-ahead question, floor checks, compact cards, template format | `docs/self-check.md` |
 
@@ -894,3 +896,44 @@ Rule for every item: skill text states principles and directions that work for a
 
 Not tested: a live run of v0.6 in claude.ai. The eval runner was run in dry-run mode only (65 cases). Building a real `.pptx` was not tried in a chat sandbox: the skills carry a fallback (a markdown slide outline).
 
+---
+
+## 25. v0.7 fix pass
+
+Built from a live run of v0.6 in claude.ai on 2026-12-18 (Sonnet for every step): setup, grill, plan, run, review in a new chat, slide pack, retro, a design ask and a metric spec through `/wayfinder-data`, and `/improve-code`. All 21 skills ran. A `.pptx` slide pack builds in claude.ai as a download (v0.6 Q13 answered): the markdown outline stays only as the fallback when no document tool exists.
+
+Rule for every item: skill text stays general and directional. Concrete cases live only in the evals and in `evals/reference/v0.6-live-run.md`. An example inside a skill is invented in the neutral domain (online shop and subscription app).
+
+### 25.1 What changed, by area
+
+| Area | Change | Where in this spec |
+|---|---|---|
+| A. Questions and cards | No letters or numbers in card option labels (the card orders them). In text, A, B, C in the order shown, recommended first. The go-ahead question keeps its fixed A, B, C form. A card's own counter is left alone and questions are numbered across rounds in Decisions. Options never assert a claim the analysis must test. A number a question depends on is shown in the reply text before the card. A request is answered in text, then the question is re-asked. A default is checked against every logged answer and needs a true reason. A recorded rule, threshold or definition is used word for word. A bar keeps its unit. A phrase with two readings is stated with the reading used and the other shown. Depth is a card. An ambiguous free-text answer gets one follow-up | 4 |
+| B. Setup and the map | "Just fill the gaps" is the first setup mode when a map exists. One `source:` form (`setup` or the dated analysis folder), normalised as was/now. `verified:` changes only when something was checked. Access mode is asked when it is a gap and not obvious. `updated:` uses the real time or a date only, and is bumped on every edit. Map section 13 Open gaps (gap, unknown, who can answer, verified, source) and section 14 Events. Environment limits go under Ways of working | 7.3 |
+| C. Grill and plan | The causal selector runs before the type is set: a fitting design gives a causal-attempt type with a fallback ceiling. Method facts: interrupted time series needs a pre-period trend, a prior year handles seasonality only, difference-in-differences with a comparison series is an option. Looks are counted in advance ("about N looks"). A placebo outcome is searched for first. "How to resume" in a Project says the files are there. The analysis appendix is named "Scripts". Choices other owners make are "to confirm with <owner>" | 10, 12 |
+| D. Run and readout | The ceiling is checked against every readout sentence and Findings line before saving. Interval wording is "95% interval X to Y" or "likely between X and Y". Skeleton headers are neutral. Callouts are Answer, Caveat, Ask. The cap of 5 headline numbers is counted. A check that cannot be met is "not met". Evidence on file is used before "unknown" | 7.4, 12 |
+| E. Review | Was/now pairs recorded in `analysis.md`. Scripts run as files from the data folder (read-only ones are "not checked"). The recompute script is saved as `scripts/review-recompute.*`. The claims check covers the readout, Findings and "Where it stands". Every binary is rebuilt after edits. The slide pack is checked against its rules. The review says which analysis it picked and why. "How to resume" and "Next step" stay true | 12 |
+| F. Fresh-context review | `/run-analysis` ends with one paste-ready block (the command and the slug) and the line "Open a new chat in this Project and paste this. A fresh chat reads only the files, so it is not biased by this one." The same-chat card stays in review. A coding agent that can start a subagent with fresh context runs the review there by default, passing only the files, with the card as the fallback | 4, 12 |
+| G. Retro | Labels are true for the run ("repeat run" only when the number ran more than once outside the analysis, else "one run plus review recompute, no outside check"). Source paths are normalised for every entry touched. Environment limits and check results are proposed as entries | 7.3 |
+| H. Design asks | Open gaps are read before recommending. Sizing is shown in text first. Power shows both sides. When nothing decides well, the first round holds a longer runtime, a reversible switch with a guardrail, and no test. Like-for-like comparisons. Overlaps get independence and interaction risk, and a later start. Contaminated windows are a named risk. Self-added checks are flagged | 20.5 |
+| I. `/improve-code` | A real diff, or old and new side by side. `[choice]` for a judgement. Standalone improved queries live in `data-work/scripts/`, and their route into Key queries is `/retro-analysis` | 20.3 |
+| J. Chat apps and files | Never suggest moving files into Project folders. Offer to copy older analyses into the layout, or say nothing. Stale copies read "`<full path>` is older than `<full path>` (updated X vs Y)" | 5 |
+| K. `/tracking-plan` | New user-invoked skill, see 25.2 | 25.2 |
+| L. Evals | Cases and rubric rows for every behaviour change, `evals/tracking-plan/`, and `evals/reference/v0.6-live-run.md` | 15 |
+| M. Self-check | Check 47: no lettered options in quoted questions (outside the go-ahead block), no "Review pack", map sections 13 and 14, the user-invoked `tracking-plan`, the review hand-over, the setup mode. Check 11 requires 22 skills | `docs/self-check.md` |
+
+### 25.2 `/tracking-plan` (user-invoked)
+
+Description: "Use only when the user runs /tracking-plan or explicitly asks to plan or add analytics tracking". It is not model-invoked and must not fire on its own. It is reached by name from `/wayfinder-data` (after a metric spec whose metric needs events that do not exist) and from `/ask-data-skills` ("add tracking", "what events should we log").
+
+- **Start from decisions and metrics,** never from events. It reuses `metric-design` and maps Goals and Funnels. Each event says which metric it feeds. An event that feeds none is cut.
+- **Event spec** per event: name, trigger (what the user did, where), properties with types, required or optional, metric fed, example payload. The naming convention is asked once and stored in the map under Conventions.
+- **Identity:** anonymous id to user id, when the join happens, and what breaks without it.
+- **Where it fires:** server or client side, with the reason.
+- **No personal data in properties.** Ids only, and the plan says what not to send.
+- **Implement or hand over** (`run-or-hand-over`). A coding agent with the repo detects the analytics library, adds the calls and shows the diff. Otherwise it writes `tracking-plan.md` with the event table, code snippets for the detected or named library, and QA steps. It never names a vendor the user did not name, and offers a vendor import format only when the user names the vendor.
+- **Validation after shipping** (`validation-ladder`): one event end to end, one user's day, counts by day against an expected range, reconcile to a trusted number where one exists.
+- **Files:** `data-work/tracking/<slug>/tracking-plan.md`, from `tracking-plan.template.md` in the skill folder, which holds an invented online-shop example.
+- **Map:** section 14 Events. `/retro-analysis` moves a status to verified only after a validation run.
+
+Not tested: a live run of v0.7 in claude.ai, a coding-agent run of `/tracking-plan` that adds real calls, and an eval-runner run with a model (dry run only).

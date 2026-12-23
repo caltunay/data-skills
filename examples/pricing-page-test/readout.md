@@ -12,7 +12,7 @@ Date: 2026-02-25
 
 The new pricing page lifted the share of visitors who ordered within a week, from about 10% to about 12%. The test was valid, but the size of the gain is uncertain and the second week was weaker. Roll it out to 95% of visitors and hold 5% back for four weeks.
 
-## The new page lifted orders from 10.2% to 11.8% of visitors, and we are 95% sure the lift is real
+## The new page lifted orders from 10.2% to 11.8% of visitors, and the 95% interval for the lift is above zero
 
 The best estimate is 1.65 points. The true gain could be as small as 0.2 points or as large as 3.1. The split between arms was clean (49.7% and 50.3%), so the comparison is fair.
 
@@ -37,7 +37,7 @@ Week 1 showed +2.7 points. Week 2 showed +0.6 points, and its range includes zer
 
 Data: 7,397 external visitors assigned at random, 50/50, by visitor, 2 to 15 February 2026. Paid orders within 7 days of assignment, read after the last window closed.
 Method: randomised experiment, analysed per visitor with a two-proportion test. Primary metric, sample size (3,600 per arm for a 2.0 point effect) and run length were fixed before the test.
-Checks passed: split, design held, no early stop, sample size, unit of analysis, two full weeks, guardrails, ladder rungs 1 to 5 as logged in `analysis.md`, and visitor counts equal to the experiment platform. The deep-depth alternative specification was not run. Working notes: `analysis.md` (its Review pack lists the scripts behind each headline number).
+Checks passed: split, design held, no early stop, sample size, unit of analysis, two full weeks, guardrails, ladder rungs 1 to 5 as logged in `analysis.md`, and visitor counts equal to the experiment platform. The deep-depth alternative specification was not run. Working notes: `analysis.md` (its Scripts section lists the scripts behind each headline number).
 
 ## Appendix
 

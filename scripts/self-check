@@ -13,20 +13,25 @@ for e in signup-drop pricing-page-test; do extra_files="$extra_files examples/$e
 predictive_full=8
 predictive_short=0
 model="grilling assumptions validation-ladder question-types data-map run-or-hand-over shaping-data data-audit stats-tests viz metric-design"
-user="$flow $offflow"
+newuser="tracking-plan"
+user="$flow $offflow $newuser"
 all="$user $model"
 qt="descriptive exploratory inferential predictive causal experiment mechanistic"
 dash=$(printf '\342\200\224')
 
-# 1 frontmatter only name and description
+# 1 frontmatter only name and description, and valid YAML
+# An unquoted value with ": " or " #" in it, or one that starts with a YAML symbol, breaks strict parsers.
 out=$(for f in skills/*/SKILL.md; do
   awk -v f="$f" 'NR==1&&$0!="---"{print f": no frontmatter"; exit}
     NR>1&&$0=="---"{exit}
-    NR>1&&$0!~/^(name|description): /{print f": bad key: "$0}' "$f"
+    NR>1&&$0!~/^(name|description): /{print f": bad key: "$0; next}
+    NR>1{v=$0; sub(/^[a-z]+: +/,"",v)
+      if(v~/^"/){if(v!~/^"([^"\\\\]|\\\\.)*"$/)print f": broken quotes: "substr($0,1,60)}
+      else if(v~/: |:$| #/||v~/^[][{}>|*&!%@`,?#\047-]/)print f": not valid YAML, put the value in double quotes: "substr($0,1,60)}' "$f"
   grep -q '^name: ' "$f" || echo "$f: no name"
   grep -q '^description: ' "$f" || echo "$f: no description"
 done)
-[ -z "$out" ] && ok "frontmatter has only name and description" || bad "frontmatter" "$out"
+[ -z "$out" ] && ok "frontmatter has only name and description, and is valid YAML" || bad "frontmatter" "$out"
 
 # 2 no links between skill folders
 out=$(grep -rnE '\.\./|skills/[a-z-]+/|\]\([^)]*SKILL\.md' skills)
@@ -65,7 +70,7 @@ evals/README.md evals/results evals/grilling/case-1.md evals/grilling/rubric.md 
 evals/setup-data-work/case-4.md evals/grill-the-ask/case-4.md evals/review-analysis/case-4.md
 docs/where-to-run.md templates/experiment-spec.template.md templates/metric-spec.template.md
 skills/wayfinder-data/experiment-spec.template.md skills/wayfinder-data/metric-spec.template.md
-evals/grill-the-ask/case-6.md evals/grill-the-ask/case-7.md evals/grill-the-ask/case-8.md evals/plan-analysis/case-5.md evals/review-analysis/case-5.md evals/retro-analysis/case-5.md evals/wayfinder-data/case-6.md evals/reference/v0.4-live-run.md evals/plan-analysis/case-4.md evals/wayfinder-data/case-4.md evals/wayfinder-data/case-5.md evals/setup-data-work/case-5.md evals/run-analysis/case-6.md evals/review-analysis/case-6.md evals/review-analysis/case-7.md evals/review-analysis/case-8.md evals/retro-analysis/case-6.md evals/improve-code/case-4.md evals/wayfinder-data/case-7.md evals/reference/v0.5-live-run.md"
+evals/grill-the-ask/case-6.md evals/grill-the-ask/case-7.md evals/grill-the-ask/case-8.md evals/plan-analysis/case-5.md evals/review-analysis/case-5.md evals/retro-analysis/case-5.md evals/wayfinder-data/case-6.md evals/reference/v0.4-live-run.md evals/plan-analysis/case-4.md evals/wayfinder-data/case-4.md evals/wayfinder-data/case-5.md evals/setup-data-work/case-5.md evals/run-analysis/case-6.md evals/review-analysis/case-6.md evals/review-analysis/case-7.md evals/review-analysis/case-8.md evals/retro-analysis/case-6.md evals/improve-code/case-4.md evals/wayfinder-data/case-7.md evals/reference/v0.5-live-run.md evals/reference/v0.6-live-run.md templates/tracking-plan.template.md skills/tracking-plan/tracking-plan.template.md"
 for t in $qt; do need="$need skills/question-types/$t.md"; done
 for s in $all; do need="$need skills/$s/SKILL.md"; done
 for s in $user; do need="$need evals/$s/case-1.md evals/$s/case-2.md evals/$s/case-3.md evals/$s/rubric.md"; done
@@ -83,12 +88,13 @@ cmp -s templates/analysis.template.md skills/grill-the-ask/analysis.template.md 
   && cmp -s templates/readout.template.md skills/run-analysis/readout.template.md \
   && cmp -s templates/experiment-spec.template.md skills/wayfinder-data/experiment-spec.template.md \
   && cmp -s templates/metric-spec.template.md skills/wayfinder-data/metric-spec.template.md \
-  && ok "analysis, readout, experiment spec and metric spec template copies match" || bad "template copies differ"
+  && cmp -s templates/tracking-plan.template.md skills/tracking-plan/tracking-plan.template.md \
+  && ok "analysis, readout, experiment spec, metric spec and tracking plan template copies match" || bad "template copies differ"
 
 # 11 skill list matches folders
 want=$(for s in $all; do echo "$s"; done | sort)
 have=$(for d in skills/*/; do basename "$d"; done | sort)
-[ "$want" = "$have" ] && ok "skill folders match the catalogue ($(echo "$have" | wc -l) skills)" || bad "skill folders differ from the catalogue" "$(diff <(echo "$want") <(echo "$have"))"
+[ "$want" = "$have" ] && [ "$(echo "$have" | wc -l)" -eq 22 ] && ok "skill folders match the catalogue ($(echo "$have" | wc -l) skills)" || bad "skill folders differ from the catalogue" "$(diff <(echo "$want") <(echo "$have"))"
 
 # 12 no credentials-like strings
 out=$(grep -rnEiI '(api[_-]?key|secret|password|token)\s*[:=]\s*["'"'"']?[A-Za-z0-9_\-]{16,}|sk-[A-Za-z0-9]{20,}' --exclude-dir=.git --exclude-dir=dist . )
@@ -232,12 +238,12 @@ PY
 [ -z "$out" ] && ok "compact fallback line for every method card" || bad "compact cards" "$out"
 
 # 28 v0.3 templates: review pack, bold status, portable callouts, appendix
-out=$(grep -q '^## 11. Appendix: Review pack' templates/analysis.template.md || echo "analysis template: no Review pack"
+out=$(grep -q '^## 11. Scripts' templates/analysis.template.md || echo "analysis template: no Scripts section"
   grep -q '^\*\*Status: DRAFT\*\*' templates/readout.template.md || echo "readout template: no bold status"
   for c in Ask Caveat; do grep -q "^> \*\*$c:\*\*" templates/readout.template.md || echo "readout template: no $c callout"; done
   [ "$(grep -c '^> \*\*' templates/readout.template.md)" -le 3 ] || echo "readout template: more than 3 callouts"
   grep -q '^## Appendix' templates/readout.template.md || echo "readout template: no Appendix")
-[ -z "$out" ] && ok "templates carry the review pack, bold status, at most 3 callouts and the appendix" || bad "v0.3 templates" "$out"
+[ -z "$out" ] && ok "templates carry the Scripts section, bold status, at most 3 callouts and the appendix" || bad "v0.3 templates" "$out"
 
 # 29 v0.4 analysis template: Decisions and Hypotheses sections, Meta lines
 out=$(for h in '^## 9. Decisions' '^## 10. Hypotheses' '^- Setup choice:' '^- Goal link:' '^- Files:'; do
@@ -245,12 +251,12 @@ out=$(for h in '^## 9. Decisions' '^## 10. Hypotheses' '^- Setup choice:' '^- Go
 [ -z "$out" ] && ok "analysis template has Decisions, Hypotheses, Setup choice, Goal link and Files" || bad "v0.4 analysis template" "$out"
 
 # 30 v0.4 data map template: Goals, Funnels and Key queries sections
-out=$(for h in '^## 9. Goals' '^## 10. Funnels' '^## 11. Key queries' '^## 12. Ways of working' '^## 13. Open gaps' '^```sql'; do
+out=$(for h in '^## 9. Goals' '^## 10. Funnels' '^## 11. Key queries' '^## 12. Ways of working' '^## 13. Open gaps' '^## 14. Events' '^```sql'; do
     grep -q "$h" skills/data-map/DATA-MAP.template.md || echo "map template: missing $h"; done)
 [ -z "$out" ] && ok "data map template has Goals, Funnels, Key queries (as SQL) and Ways of working" || bad "v0.4 map template" "$out"
 
 # 31 every template carries format: and updated: lines
-out=$(for f in templates/*.template.md skills/data-map/DATA-MAP.template.md skills/wayfinder-data/*.template.md skills/grill-the-ask/analysis.template.md skills/run-analysis/readout.template.md; do
+out=$(for f in templates/*.template.md skills/data-map/DATA-MAP.template.md skills/wayfinder-data/*.template.md skills/tracking-plan/*.template.md skills/grill-the-ask/analysis.template.md skills/run-analysis/readout.template.md; do
     [ "$(sed -n 1p "$f")" = "format: v1" ] || echo "$f: line 1 is not format: v1"
     sed -n 2p "$f" | grep -qE '^updated: YYYY-MM-DD HH:MM$' || echo "$f: line 2 is not the updated: line"; done)
 [ -z "$out" ] && ok "every template starts with format: and updated:" || bad "template version lines" "$out"
@@ -378,8 +384,23 @@ out=$(grep -q 'Stay in scope' skills/improve-code/SKILL.md || echo "improve-code
   grep -q 'repeat run, no outside check' skills/retro-analysis/SKILL.md || echo "retro-analysis: no repeat-run rule"
   grep -q 'Open gaps' skills/retro-analysis/SKILL.md || echo "retro-analysis: no open gaps"
   grep -q 'A new chat gives a fresher review. Continue here anyway?' skills/review-analysis/SKILL.md || echo "review-analysis: no same-chat card"
-  grep -q 'Card counters show' skills/grilling/SKILL.md || echo "grilling: no card counter rule")
+  grep -q 'When cards show their own counter, leave it' skills/grilling/SKILL.md || echo "grilling: no card counter rule")
 [ -z "$out" ] && ok "v0.6 rules are in improve-code, retro, review and grilling" || bad "v0.6 skill rules" "$out"
+
+# 47 v0.7 rules: no lettered options in quoted questions, no Review pack, the map sections, tracking-plan
+out=$(grep -rnE '(^|[ "(])[A-F]\) |^[[:space:]]*- [A-F]\. ' skills | grep -vE '^[^:]+:[0-9]+:[[:space:]]*> [A-C]\) ' | grep -vE 'A/B'
+  grep -rn 'Review pack' skills templates docs README.md examples evals/*/case-*.md evals/*/rubric.md
+  grep -q '^## 13. Open gaps' skills/data-map/DATA-MAP.template.md || echo "map template: no section 13"
+  grep -q '^## 14. Events' skills/data-map/DATA-MAP.template.md || echo "map template: no section 14"
+  grep -q '^description: .*Use only when the user runs /tracking-plan or explicitly asks to plan or add analytics tracking' skills/tracking-plan/SKILL.md || echo "tracking-plan: not user-invoked"
+  chk() { f="skills/$1/SKILL.md"; shift; for d in "$@"; do grep -qE "^- \`$d\`( \(experimental\))?: " "$f" || echo "$f: does not restate $d"; done; }
+  chk tracking-plan grilling metric-design run-or-hand-over validation-ladder data-map
+  grep -q 'On cards, never put letters or numbers in option labels' skills/grilling/SKILL.md || echo "grilling: no card label rule"
+  grep -q 'Never suggest moving files into Project folders' skills/run-analysis/SKILL.md || echo "run-analysis: no no-move rule"
+  grep -q 'is older than' skills/run-analysis/SKILL.md || echo "run-analysis: no stale copy line format"
+  grep -q 'Open a new chat in this Project and paste this' skills/run-analysis/SKILL.md || echo "run-analysis: no review hand-over"
+  grep -q 'Just fill the gaps' skills/setup-data-work/SKILL.md || echo "setup-data-work: no just-fill-the-gaps mode")
+[ -z "$out" ] && ok "v0.7 rules: no lettered options, no Review pack, map sections 13 and 14, tracking-plan, hand-over, setup mode" || bad "v0.7 rules" "$out"
 
 # 21 private blocklist (gitignored .blocklist, one word per line)
 if [ -f .blocklist ]; then
