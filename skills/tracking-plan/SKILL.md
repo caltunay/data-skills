@@ -56,10 +56,20 @@ Experimental (v0.7).
    Status stays `planned` until the code ships, `live` when it ships, and moves to `verified` only after a validation run.
 10. **Events section of the map.** Propose planned rows for the map's Events section (event, trigger, properties, metric fed, status, verified, source). Hand them to `/retro-analysis`. Do not edit the map here.
 
+## Before you save
+
+The step is not done until every line is yes, or the reply says which one is not and why.
+
+- Every event feeds a metric?
+- No personal data in any property?
+- Planned events have an empty `verified:`?
+- Field names match the metric definition?
+- Clock read just now, and that time written in `updated:` (no clock: the date only)?
+
 ## Output and files
 
 - Standard path: `data-work/tracking/<slug>/tracking-plan.md` (full path, never a bare name). A short ask gets the plan in the chat and no file.
-- Start each file with `format: v1` and `updated: YYYY-MM-DD HH:MM`, using the real time from the environment's clock (date only if there is no clock; never a guess).
+- Start each file with `format: v1` and `updated: YYYY-MM-DD HH:MM`, read from the clock right before you write it.
 - Chat app (no user project folder): say exactly what happened to each file, in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Never ask the user to move a file into a Project folder.
 - Coding agent: the files are saved under `data-work/`. Name each path.
 - Never write into the skills repo.

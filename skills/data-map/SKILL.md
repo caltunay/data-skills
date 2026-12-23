@@ -32,7 +32,7 @@ Every entry has `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/
 
 ## Format version
 
-Line 1 is `format: v1` and line 2 is `updated: YYYY-MM-DD HH:MM`. Bump `updated:` every time the file is edited, review and retro included, with the real current time from the environment (a code tool's clock or a time tool). If no clock is available, write the date only. Never guess a time. A map without the Goals, Funnels, Key queries or Ways of working sections is still valid: add them as empty tables at the next update. A map without an `updated:` line gets one at the next update. Two copies of the map: use the newest `updated:` and say so. If the format line is missing or older, tell the user, show the exact changes a migration would make, and apply them only after approval.
+Line 1 is `format: v1` and line 2 is `updated: YYYY-MM-DD HH:MM`. Bump `updated:` on every edit. Read the clock right before you write it. No clock: the date only. Never guess a time. A map without the Goals, Funnels, Key queries or Ways of working sections is still valid: add them as empty tables at the next update. A map without an `updated:` line gets one at the next update. Two copies of the map: use the newest `updated:` and say so. If the format line is missing or older, tell the user, show the exact changes a migration would make, and apply them only after approval.
 
 ## Tidy
 
