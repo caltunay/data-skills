@@ -24,7 +24,7 @@ Outside the flow, stay silent if there is no map. Read it before writing queries
 
 ## Staleness
 
-Every entry has `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`. Source values use one form: `setup` or the dated analysis folder, never a bare slug or a full path. When a step touches an older entry written another way, normalise it and show it as was/now. `verified:` changes only when something was checked, never as a side effect of an unrelated answer.
+Every entry has `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`. New entries use `setup` or the dated analysis folder. An old source written another way is matched to a folder by slug and `verified:` date. No match on both: keep its name and add "(folder not found)". Never turn an analysis source into `setup`. An edit never removes a recorded check result or replaces the source that recorded a value: add the new answer beside it, with who said it and when. `verified:` changes only when something was checked, never as a side effect of an unrelated answer.
 
 - Older than 90 days: say so and ask whether it still holds before relying on it.
 - Contradicted by data (a trusted number does not reconcile, a key is not unique): say so, show the evidence, ask.
@@ -32,7 +32,7 @@ Every entry has `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/
 
 ## Format version
 
-Line 1 is `format: v1` and line 2 is `updated: YYYY-MM-DD HH:MM`. Bump `updated:` every time the file is edited, review and retro included, with the real current time from the environment (a code tool's clock or a time tool). If no clock is available, write the date only. Never guess a time. A map without the Goals, Funnels, Key queries or Ways of working sections is still valid: add them as empty tables at the next update. A map without an `updated:` line gets one at the next update. Two copies of the map: use the newest `updated:` and say so. If the format line is missing or older, tell the user, show the exact changes a migration would make, and apply them only after approval.
+Line 1 is `format: v1` and line 2 is `updated: YYYY-MM-DD HH:MM`. Bump `updated:` on every edit. Read the clock right before you write it. No clock: the date only. Never guess a time. A map without the Goals, Funnels, Key queries or Ways of working sections is still valid: add them as empty tables at the next update. A map without an `updated:` line gets one at the next update. Two copies of the map: use the newest `updated:` and say so. If the format line is missing or older, tell the user, show the exact changes a migration would make, and apply them only after approval.
 
 ## Tidy
 
@@ -40,7 +40,7 @@ When setup or a retro extends a map, normalise it to the template: one entry per
 
 ## Updating
 
-Only the retro step changes the map. It proposes dated changes, shows a diff, and the user approves each one. Good entries:
+The retro step changes the map (setup builds it, and `/wayfinder-data` may add rows from a saved spec). Each change is dated, shown as a diff and approved one by one. Good entries:
 
 - a new safe join, or a fan-out trap
 - a mandatory filter that was missing

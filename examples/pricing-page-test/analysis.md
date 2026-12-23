@@ -1,5 +1,5 @@
 format: v1
-updated: 2026-02-24 09:00
+updated: 2026-02-25 16:00
 
 # Analysis: did the new pricing page increase orders?
 
@@ -23,7 +23,7 @@ Invented example. Every number below comes from `outputs/results.txt` and `outpu
 - Question type: causal (randomised experiment)
 - Status: retro done
 - Progress: retro done, 5 data map changes accepted. Readout final.
-- Setup choice: A (ran `/setup-data-work`)
+- Setup choice: setup first
 - Goal link: target, lift order conversion on the shop
 - Files: download
 
@@ -68,7 +68,16 @@ Method card: randomised experiment (A/B).
 
 - Unit of randomisation and of analysis: visitor.
 - Primary metric: share of visitors with a paid order within 7 days of assignment. One primary metric.
-- Guardrails: revenue per visitor must not be clearly lower. Return rate per paid order must not be clearly higher. "Clearly" means the whole 95% interval is on the bad side.
+- Guardrails, each with a size: revenue per visitor must not fall by more than 0.50. Return rate per paid order must not rise by more than 3 points.
+- Limits tested before use (`stats.py`, from January values, before the test): how often each trips when nothing changed, and how often it catches a real change.
+
+| limit | trips by chance | catches |
+|---|---|---|
+| sample ratio p below 0.001 | 0.1% | a broken split |
+| revenue per visitor down more than 0.50 | 13% | a true fall of 1.00, 87% of the time |
+| return rate up more than 3 points | 4% | a true rise of 5 points, 88% of the time |
+
+The team accepted a 13% false alarm on revenue: a false alarm only delays the rollout.
 - Power: baseline 10%, smallest effect worth shipping (MDE) 2.0 points, alpha 5%, power 80%. Sample: 16 x 0.10 x 0.90 / 0.02^2 = 3,600 visitors per arm.
 - Runtime: 14 days, 2 to 15 February 2026, two full weekly cycles. Expected traffic: about 7,400 visitors. No look at results before 23 February.
 - Test: two-proportion z-test, 95% interval for the difference.
@@ -78,7 +87,7 @@ Method card: randomised experiment (A/B).
 
 - Visitor counts per arm within 0.5% of the experiment platform's counts.
 - `visitor_id` unique in the analysis table.
-- From the method card: no sample ratio mismatch (p above 0.001); design held; no peeking; at least 3,600 visitors per arm; analysis per visitor; full weekly cycles; one primary metric; guardrails not clearly worse; effect by week looked at; no overlap with an event that hit one arm.
+- From the method card: no sample ratio mismatch (p above 0.001); design held; no peeking; at least 3,600 visitors per arm; analysis per visitor; full weekly cycles; one primary metric; no guardrail past its limit; effect by week looked at; no overlap with an event that hit one arm.
 
 ### Plan revisions
 
@@ -126,9 +135,9 @@ Method card used: randomised experiment (A/B). Each item under "Checks that must
 | 5 Unit of analysis equals unit of randomisation | pass | Both are the visitor |
 | 6 Full weekly cycles | pass | Two, Monday 2 to Sunday 15 February |
 | 7 Multiple comparisons | pass | One primary metric. Two guardrails, named in advance. The device slice is labelled exploratory |
-| 8 Guardrails | pass | Revenue per visitor +0.70 (95% interval -0.14 to +1.54): not clearly lower. Return rate -1.00 points (-4.46 to +2.45): not clearly higher |
+| 8 Guardrails | pass | Revenue per visitor +0.70 (95% interval -0.14 to +1.54): inside the 0.50 fall limit. Return rate -1.00 points (-4.46 to +2.45): inside the 3 point rise limit |
 | 9 Novelty and primacy | pass, with a caveat | Week 1 +2.67 points, week 2 +0.59. Same sign. The weeks do not differ clearly (p = 0.152), but the drop is reported |
-| 10 No overlap with an event | pass | None in the period (A5) |
+| 10 No overlap with an event | pass | Owner asked, none (A5) |
 
 ### Findings
 
@@ -137,7 +146,7 @@ Each finding: direction, magnitude, uncertainty, claim ceiling applied.
 1. **The new page increased conversion.** Control 10.15% (373 of 3,675), variant 11.79% (439 of 3,722). Difference +1.65 points, 95% interval +0.22 to +3.07, p = 0.024. Relative lift +16.2%. Ceiling: causal, for external visitors to the pricing page, 2 to 15 February, orders within 7 days.
 2. **The size is uncertain, and below the planned 2.0 points at its centre.** The interval includes 2.0 and also includes effects too small to matter. Ceiling: same.
 3. **The effect was smaller in week 2.** +2.67 points (0.63 to 4.71) then +0.59 (-1.39 to 2.58). The difference between weeks is -2.08 points, p = 0.152. Two weeks cannot tell chance from a fading effect. Ceiling: descriptive for the weekly numbers. No claim about novelty.
-4. **Guardrails held.** Revenue per visitor 5.17 to 5.87 (+0.70, interval -0.14 to +1.54). Return rate 8.64% to 7.64%. Neither is clearly worse. A revenue gain is not shown. Ceiling: causal, with intervals that include zero.
+4. **Guardrails held.** Revenue per visitor 5.17 to 5.87 (+0.70, interval -0.14 to +1.54). Return rate 8.64% to 7.64%. Neither is past its limit. A revenue gain is not shown. Ceiling: causal, with intervals that include zero.
 5. **Exploratory: the gain appears on mobile only.** Mobile +2.79 points (0.93 to 4.64), desktop -0.03 (-2.26 to 2.20). Found after slicing, one slice looked at. Ceiling: exploratory, a pattern worth testing.
 6. **Context: average order value was lower in the variant.** 40.68 against 43.15. Not a planned measure, not tested.
 
@@ -146,6 +155,7 @@ Open high-impact assumptions next to these findings: none.
 ## 7. Review
 
 - Verdict: ready with caveats.
+- Run by the review: every script and `stats.py`, from the data folder. Headline figures counted: 5. No charts. The guardrail false alarm rates are information only and change no verdict.
 - Technical issues: no material issues. Optional checks: (1) the alternative specification from the deep ladder was not run: repeat with no 7-day limit and with a 14-day window; (2) bootstrap the revenue per visitor interval, since order values are skewed; (3) confirm with the platform owner that no visitor changed arm.
 - Business issues: the effect's centre is under the 2.0 points the team called worth shipping. Shipping is still reasonable: the change costs little, the guardrails held, and the interval is all above zero. The readout says so plainly and does not promise revenue.
 - Leadership questions, with answers:

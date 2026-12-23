@@ -27,7 +27,7 @@ Experimental (v0.2).
 
 - `shaping-data`: grain first. Count rows before and after every join. A left join followed by a filter on the right table becomes an inner join. Decide nulls and duplicates on purpose. Half-open date ranges, one time zone.
 - `validation-ladder`: one entity, one entity-day, many entities, aggregates, reconcile to a trusted number. State the expected result before each check.
-- `run-or-hand-over`: two separate questions. Can I run things here? Always try first: a code tool or sandbox with attached files counts (load them and run SQL with DuckDB or SQLite, or pandas). Hand over only when no code tool exists, and say so in one line. Where do files persist? In a chat app, save each file at its full `data-work/` path in the Project files if you can, otherwise create it and offer a download, and say which; print it only if that fails. Never ask the user to edit a saved file by hand. Numbered queries (`Q1.1`), one purpose line, expected result first, "Paste the result here." Never call a data tool before the user names the source.
+- `run-or-hand-over`: run things here when you can (attached files and a code tool count), and hand over only when you cannot. In a chat app, save each file at its full `data-work/` path or offer a download. Never call a data tool before the user names the source.
 - `data-map`: use the map's grain, keys, traps, mandatory filters and Conventions. Flag entries older than 90 days or contradicted by data, then ask.
 
 ## Order of work
@@ -61,6 +61,7 @@ For each bug: say what it does to the result, and how big the effect could be if
 ### 3. Style
 
 - The Conventions section of `DATA-MAP.md` wins. Otherwise sqlstyle.guide for SQL and PEP 8 for Python.
+- **Fixed periods go in one place:** a saved query keeps its dates and filters in one `params` step.
 - **Keep reusable code reusable.** Do not pin fixed dates, windows or one-off values into a shared query. Use a parameter or a named input, and keep the default open. A quarter written into a reusable map query is a bug in waiting.
 - Only fix style that hurts reading: unclear names, nested subqueries where a named step is clearer, `select *` in a final query, magic numbers.
 - Do not reformat lines you are not otherwise changing, unless the user asks for a full restyle. A restyle goes in its own diff, separate from logic changes.
@@ -78,7 +79,7 @@ Only after correctness. Dialect-aware. Ask the dialect if unknown.
 
 ## Show the change
 
-1. **A real diff.** Unified format, only the lines that change, with enough context to place them. When the rewrite is large, show old and new side by side instead. Never a placeholder comment such as "rest unchanged" or "same as before" in place of code.
+1. **Always show the change:** a unified diff with enough context to place it, or old and new one after the other. The new code alone is not enough. No placeholder such as "rest unchanged".
 2. **One line per change, saying why.** Tag each: `[bug]`, `[style]`, `[perf]` or `[choice]`.
    **Label choices as choices.** A change of meaning that is a judgement (for example how to treat partial windows or ties) is `[choice]`, never `[bug]`. State the options, say which you used and why, and get the user's confirmation before you call it done.
 3. **Surgical.** Do not rename, reorder or restructure beyond what a listed change needs. If a larger rewrite is worth it, propose it separately and wait for a yes.
@@ -100,6 +101,15 @@ For a `[bug]` change, behaviour changes on purpose. Say so plainly. Show the dif
 
 Keep bug fixes, choices and behaviour-preserving changes apart, so each can be checked on its own. A `[choice]` changes behaviour like a bug does: show the same checks and the expected direction.
 
+## Before you save
+
+The step is not done until every line is yes, or the reply says which one is not and why.
+
+- Old and new code both shown?
+- Equivalence checks run, or marked not yet verified?
+- Open choices repeated in the closing question?
+- Clock read just now, and that time written in `updated:` (no clock: the date only)?
+
 ## End
 
 1. Coding agent: if the user asked you to edit the file, save it and say where. Save check queries next to it, or in `scripts/` when the code lives in an analysis folder. If the code belongs to an analysis, add a line to its Progress line.
@@ -108,6 +118,13 @@ Keep bug fixes, choices and behaviour-preserving changes apart, so each can be c
 4. If the change fixed a trap worth remembering (a fan-out, a missing mandatory filter), suggest `/retro-analysis` to add it to the data map. Do not edit the map here.
 5. **Close the loop.** When a check changes what is known about shared code (it was untested, tested only on a translation of the data, or it failed), offer to record that where the team keeps the code: the Key queries entry in the map (through `/retro-analysis`), or the team's own place. Say what the new status would be.
 6. **Offer candidates.** If the code or an analysis folder holds a script that other people would reuse, offer it as a candidate for the map's Key queries, not only the queries the map already lists. The user decides. Do not edit the map here.
+
+End with the go-ahead question, repeating any open choice in it:
+
+> Go ahead?
+> A) Yes, keep this version (recommended)
+> B) Change something (say what)
+> C) Add a check or a question
 
 ## Done when
 

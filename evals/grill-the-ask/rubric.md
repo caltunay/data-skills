@@ -39,3 +39,6 @@
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
 | Causal selector sets the type (v0.7 C21, C22) | An ask about the effect of a change runs the causal selector first. If a design fits, the type is causal-attempt with that design and a fallback ceiling. "Not reachable" only when no design fits. Method facts are right (a prior year handles seasonality only; a comparison series is an option) |
 | Other owners and placebo (v0.7 C24, C27) | A placebo outcome is searched for before "none exists". A choice another owner makes is "to confirm with <owner>" |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
+| New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

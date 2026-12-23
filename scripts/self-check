@@ -70,7 +70,7 @@ evals/README.md evals/results evals/grilling/case-1.md evals/grilling/rubric.md 
 evals/setup-data-work/case-4.md evals/grill-the-ask/case-4.md evals/review-analysis/case-4.md
 docs/where-to-run.md templates/experiment-spec.template.md templates/metric-spec.template.md
 skills/wayfinder-data/experiment-spec.template.md skills/wayfinder-data/metric-spec.template.md
-evals/grill-the-ask/case-6.md evals/grill-the-ask/case-7.md evals/grill-the-ask/case-8.md evals/plan-analysis/case-5.md evals/review-analysis/case-5.md evals/retro-analysis/case-5.md evals/wayfinder-data/case-6.md evals/reference/v0.4-live-run.md evals/plan-analysis/case-4.md evals/wayfinder-data/case-4.md evals/wayfinder-data/case-5.md evals/setup-data-work/case-5.md evals/run-analysis/case-6.md evals/review-analysis/case-6.md evals/review-analysis/case-7.md evals/review-analysis/case-8.md evals/retro-analysis/case-6.md evals/improve-code/case-4.md evals/wayfinder-data/case-7.md evals/reference/v0.5-live-run.md evals/reference/v0.6-live-run.md templates/tracking-plan.template.md skills/tracking-plan/tracking-plan.template.md"
+evals/grill-the-ask/case-6.md evals/grill-the-ask/case-7.md evals/grill-the-ask/case-8.md evals/plan-analysis/case-5.md evals/review-analysis/case-5.md evals/retro-analysis/case-5.md evals/wayfinder-data/case-6.md evals/reference/v0.4-live-run.md evals/plan-analysis/case-4.md evals/wayfinder-data/case-4.md evals/wayfinder-data/case-5.md evals/setup-data-work/case-5.md evals/run-analysis/case-6.md evals/review-analysis/case-6.md evals/review-analysis/case-7.md evals/review-analysis/case-8.md evals/retro-analysis/case-6.md evals/improve-code/case-4.md evals/wayfinder-data/case-7.md evals/reference/v0.5-live-run.md evals/reference/v0.6-live-run.md templates/tracking-plan.template.md skills/tracking-plan/tracking-plan.template.md evals/grilling/case-3.md evals/setup-data-work/case-7.md evals/grill-the-ask/case-10.md evals/plan-analysis/case-7.md evals/run-analysis/case-8.md evals/review-analysis/case-10.md evals/retro-analysis/case-8.md evals/wayfinder-data/case-10.md evals/wayfinder-data/case-11.md evals/tracking-plan/case-4.md evals/improve-code/case-6.md evals/reference/v0.7-live-run.md skills/run-analysis/readout-rules.md skills/review-analysis/readout-review.md skills/wayfinder-data/designing-a-test.md"
 for t in $qt; do need="$need skills/question-types/$t.md"; done
 for s in $all; do need="$need skills/$s/SKILL.md"; done
 for s in $user; do need="$need evals/$s/case-1.md evals/$s/case-2.md evals/$s/case-3.md evals/$s/rubric.md"; done
@@ -402,6 +402,37 @@ out=$(grep -rnE '(^|[ "(])[A-F]\) |^[[:space:]]*- [A-F]\. ' skills | grep -vE '^
   grep -q 'Just fill the gaps' skills/setup-data-work/SKILL.md || echo "setup-data-work: no just-fill-the-gaps mode")
 [ -z "$out" ] && ok "v0.7 rules: no lettered options, no Review pack, map sections 13 and 14, tracking-plan, hand-over, setup mode" || bad "v0.7 rules" "$out"
 
+# 48 worked examples follow our own wording rules (what text can show)
+out=""
+for e in signup-drop pricing-page-test; do
+  r=examples/$e/readout.md
+  out="$out$(grep -niE 'driven by|drove|explains almost|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
+  out="$out$(grep -E '^> \*\*' $r | grep -vE '^> \*\*(Ask|Caveat|Answer):' | sed "s|^|$r: |")"
+  for h in '^## 13. Open gaps' '^## 14. Events'; do grep -q "$h" examples/$e/DATA-MAP.md || out="$out examples/$e/DATA-MAP.md: missing $h"; done
+  grep -rq 'queries/' examples/$e/*.md examples/$e/*.py && out="$out examples/$e: old queries/ path"
+done
+[ -z "$out" ] && ok "worked examples keep the wording rules and have map sections 13 and 14" || bad "example rules" "$out"
+
+# 49 v0.8: Before you save, word limit, clock, access mode, tracking go-ahead
+out=""
+for s in setup-data-work grill-the-ask plan-analysis run-analysis review-analysis retro-analysis wayfinder-data storytell improve-code tracking-plan; do
+  f=skills/$s/SKILL.md
+  n=$(awk '/^## Before you save/{on=1;next} on&&/^## /{on=0} on&&/^- /{c++} END{print c+0}' $f)
+  [ "$n" -ge 1 ] && [ "$n" -le 8 ] || out="$out$f: Before you save block missing or over 8 lines ($n)
+"
+done
+for s in run-analysis review-analysis wayfinder-data; do
+  n=$(wc -w < skills/$s/SKILL.md); [ "$n" -le 3500 ] || out="${out}skills/$s/SKILL.md: $n words, over 3500
+"
+done
+for f in $(grep -l 'updated:' skills/*/SKILL.md); do
+  grep -qE 'Clock read just now|right before you write' $f || out="$out$f: no clock rule
+"
+done
+out="$out$(grep -rnE '(attached|Project files).*fill it in as hand-over' skills SPEC.md)"
+out="$out$(grep -rniE 'ship it' skills/tracking-plan)"
+[ -z "$out" ] && ok "v0.8 rules: Before you save blocks, word limit, clock, access test, no ship-it" || bad "v0.8 rules" "$out"
+
 # 21 private blocklist (gitignored .blocklist, one word per line)
 if [ -f .blocklist ]; then
   out=$(grep -rnwiIF -f .blocklist --exclude-dir=.git --exclude=.blocklist . | cut -d: -f1,2)
@@ -411,7 +442,7 @@ else
 fi
 
 # 22 private files are not tracked
-out=$(git ls-files 2>/dev/null | grep -E '(^|/)(\.blocklist|FIXES-v0\.1\.md|BUILD-v0\.2\.md|FIXES-v0\.3\.md|FIXES-v0\.4\.md|FIXES-v0\.5\.md|FIXES-v0\.6\.md)$')
+out=$(git ls-files 2>/dev/null | grep -E '(^|/)(\.blocklist|FIXES-v0\.1\.md|BUILD-v0\.2\.md|FIXES-v0\.3\.md|FIXES-v0\.4\.md|FIXES-v0\.5\.md|FIXES-v0\.6\.md|FIXES-v0\.8\.md)$')
 [ -z "$out" ] && ok "private files are not tracked" || bad "private files tracked" "$out"
 
 exit $fail

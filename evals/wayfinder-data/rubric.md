@@ -34,3 +34,6 @@
 | Open gaps, sizing, power (v0.7 H49 to H52) | Reads Open gaps and flags an option that depends on one. Shows sizing in text before any design card. Power shows both sides. When nothing decides well, says so and offers a longer runtime, a reversible switch with a guardrail, and no test in round 1 |
 | Spec hygiene (v0.7 H53 to H56, A7, A9, A10) | Like-for-like comparisons. Overlaps explained as independence and interaction risk. Holidays in a window are a named risk. Self-added checks are flagged. A chosen bar keeps its word and its unit. Two readings of a phrase are shown |
 | Tracking route (v0.7 K62) | After a metric spec that needs events that do not exist, offers `/tracking-plan` by name |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
+| New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

@@ -1,4 +1,4 @@
-# data-skills: spec (v0.7)
+# data-skills: spec (v0.8)
 
 v0.1 adds: connector rules, data map check, chat-app handoff, readout, progress tracker, method cards for all question types, neutral example domain. See section 19, decisions 21 to 32.
 
@@ -207,7 +207,7 @@ Copy-paste form for queries: numbered (`Q2.1`, `Q2.2`), each with one purpose li
 | `assumptions` | An assumption is about to be made | Write it in the assumptions table. High-impact rows need 1 to 3 likely alternatives. |
 | `validation-ladder` | Before trusting any query or analysis result | One entity -> one entity-day -> many entities -> aggregates -> reconcile to a trusted number. State the expected result before each rung. |
 | `question-types` | Framing, planning, choosing a method, writing claims, reviewing | Six question types and their claim ceilings. `SKILL.md` holds the type selector and the causal method selector. One file per type holds that type's method cards (section 10). Load only the file for the type in use. |
-| `data-map` | Reading or updating `DATA-MAP.md` | Outside the flow, stay silent if there is no map. Read it before writing queries. Flag entries older than 90 days or contradicted by data, then ask. Updates only through approved retro changes. Check the format version and offer a migration if old. |
+| `data-map` | Reading or updating `DATA-MAP.md` | Outside the flow, stay silent if there is no map. Read it before writing queries. Flag entries older than 90 days or contradicted by data, then ask. Updates only through approved changes: retro, or rows `/wayfinder-data` offers after a saved spec (v0.8). Check the format version and offer a migration if old. |
 | `run-or-hand-over` | Any query to run or file to save | Two questions. Can I run it here? Always try first; a code tool with attached files counts. Where do files persist? In a chat app, create the file and offer a download; print only if that fails. Numbered queries in copy-paste form, batched in groups. Never call a data tool before the user names the source. |
 
 ### 6.3 Data skills (model-invoked, v0; our own versions)
@@ -277,7 +277,7 @@ Sources hold one entry per source. Grain and key facts go under Tables. Every se
 
 **Tidy on extend.** When setup or a retro extends a map, it normalises it to the template: one entry per source (a bullet that lists several files becomes separate entries), grain and keys under Tables, table layout instead of bullets, key queries as SQL, a Ways of working section. The tidy is shown as a diff and applied only after approval.
 
-Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`: one form, the dated analysis folder name. A step that touches an older entry written another way normalises it and shows the change.
+Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`: the dated analysis folder name. An old source is matched to a folder by slug and `verified:` date; with no match on both it keeps its name plus "(folder not found)". An analysis source never becomes `setup`. An edit never removes a recorded check result or replaces the source that recorded a value (v0.8).
 
 **Staleness:** when a skill relies on an entry older than 90 days, or one the data contradicts, it says so and asks before using it.
 
@@ -406,7 +406,7 @@ Rounds of max 3 questions. Partial answers are fine; the map grows through retro
 6. **Goals:** the mission, the north star metric, the target metrics and the horizon of each (this quarter, this year, 3 years). Written to the Goals section.
 7. **Funnels:** the main funnels: each step, the event or table that marks it, and the step definition. Written to the Funnels section.
 8. **Key queries:** 3 to 5 reusable queries, what each returns and when to use it, and the SQL itself, in the team's conventions and checked against the columns the map knows. Written to the Key queries section as SQL text.
-9. **Rules:** mandatory filters (test accounts, cancelled orders, time zones).
+9. **Rules:** mandatory filters (test accounts, cancelled orders, time zones). **Access mode is tested (v0.8):** for attached or Project files, open the file; "connected" if the session can read it and run code on it, "hand-over" only when that fails.
 10. **Conventions:** "Does your team have SQL or Python conventions? If not, I'll use sqlstyle.guide and PEP 8."
 11. **How you work (where the files live):** "A) One repo with a folder per project. B) A repo per project. C) A team repo. D) Chat Projects." Recorded in the map under Ways of working. Skills look for `data-work/` in the current folder, then upward. A team map can sit above project maps: the nearest map wins for conflicts, and the skill says which map it read. For chat apps, recommend one Project per team or area and one chat per analysis (section 7.8).
 12. **Git policy (coding agents only):** commit `outputs/` or not (default: not). No git advice in chat apps.
@@ -414,7 +414,7 @@ Rounds of max 3 questions. Partial answers are fine; the map grows through retro
 
 Before step 0, when no map is found: "Do you have a DATA-MAP.md from another project on the same data? Attach or copy it in." If yes, extend it. Start a fresh map only for entirely different data sources.
 
-Then write `DATA-MAP.md`, name stale files and analyses in the Project by full path, and show a short summary of what is still missing (real gaps only, never an item the user answered). In a chat app, end with the Project instructions block (section 7.8) and a short walk-through of the chat-app steps (section 7.10).
+Then write `DATA-MAP.md`, name stale files and analyses in the Project (stale means unused; both full paths and `updated:` values; a root file is "`<name>` (Project root)"), put every gap named in the reply in Open gaps with a likely role, and show a short summary of what is still missing (real gaps only, never an item the user answered). In a chat app, end with the Project instructions block (section 7.8) and a short walk-through of the chat-app steps (section 7.10).
 
 ---
 
@@ -516,7 +516,8 @@ Before each check, state the expected result. After it, record the actual result
 ## 12. Review standard (`/review-analysis`)
 
 - **Technical:** data, joins, filters, method, tests, ladder log, analysis table spec match, uncertainty.
-- **Scripts run from the data folder:** the review runs each script of the Scripts section as a fresh reader would, with the data folder as its argument. Any temp path, absolute path or missing input is an issue. "Code is present" is not a pass.
+- **Scripts run from the data folder:** the review runs each script of the Scripts section as a fresh reader would, with the data folder as its argument. Any temp path, absolute path or missing input is an issue. "Code is present" is not a pass. In a chat app the review writes scripts and data to the workspace and runs them. "Not checked" only with no code tool or a named missing package (v0.8).
+- **Caps, charts and limits (v0.8):** count headline figures, look at every chart, and report how often each pass limit would fail by chance (information only).
 - **Independent recompute (every depth):** recompute the 3 to 5 headline numbers by a route the analysis did not use, and spot-check 1 or 2 rungs. The review checks; it does not rebuild the analysis.
 - **Business:** does it answer the decision? Is the effect practically meaningful? Guardrails, cost and risk, what a sceptical leader will ask.
 - **Claims:** every claim checked against the question-type ceiling.
@@ -755,7 +756,7 @@ Rules for every new skill:
   - `/grill-the-ask` sends design asks and project-sized asks to `/wayfinder-data` with one line why.
   - **Specs live in their own analysis folder (v0.5).** `data-work/analyses/<YYYY-MM-DD>-<slug>/experiment-spec.md` or `metric-spec.md`, never a bare `experiment-spec.md`.
   - **Ends with the go-ahead question (v0.5)**, in the fixed form: A) the next step (recommended), B) Change something, C) Add an item, a check or a question. After a spec the next step is sign-off and the open items. The readout analysis comes after the test ends (v0.6).
-  - **Designing a test (v0.6).** Business limits first: before any sizing, ask how long the test can run, what the change is expected to gain, what it costs to be wrong and whether it is easy to reverse. Never invent a constraint. Size for the user's limits and say plainly what that can and cannot detect. Derive the margin or minimum effect from the trade-off (expected gain against the loss that would cancel it), not from what fits the timeline. A reversible change can justify a looser bar: say why. State the sizing assumptions and flag when the data breaks them. When an A/B test is too weak, offer other designs in the first round of options through the causal selector and method cards (before and after, time series, difference-in-differences, synthetic control, matched cohorts, a reversible switch with a guardrail alert, no test), each with pros, cons, data needed, the check that would break it and its claim ceiling. The spec becomes an evaluation spec when the chosen design is not an experiment. Check options against the map before offering them (unit counts, missing fields, known breaks in a comparison series). Raise a goal conflict when the choice is made. Do not ask about choices a tool or another owner makes: record them as "to confirm with <owner>". When only one option is sound, write it as a requirement. For overlapping tests, explain whether independent splits keep the comparison fair and what interaction risk remains, and offer a later start date. Name likely owners for open items.
+  - **Designing a test (v0.6, v0.8: see 26).** Business limits first: before any sizing, ask how long the test can run, what the change is expected to gain, what it costs to be wrong and whether it is easy to reverse. Never invent a constraint. Size for the user's limits and say plainly what that can and cannot detect. Derive the margin or minimum effect from the trade-off (expected gain against the loss that would cancel it), not from what fits the timeline. A reversible change can justify a looser bar: say why. State the sizing assumptions and flag when the data breaks them. When an A/B test is too weak, offer other designs in the first round of options through the causal selector and method cards (before and after, time series, difference-in-differences, synthetic control, matched cohorts, a reversible switch with a guardrail alert, no test), each with pros, cons, data needed, the check that would break it and its claim ceiling. The spec becomes an evaluation spec when the chosen design is not an experiment. Check options against the map before offering them (unit counts, missing fields, known breaks in a comparison series). Raise a goal conflict when the choice is made. Do not ask about choices a tool or another owner makes: record them as "to confirm with <owner>". When only one option is sound, write it as a requirement. For overlapping tests, explain whether independent splits keep the comparison fair and what interaction risk remains, and offer a later start date. Name likely owners for open items.
 
 ### 20.6 `/handoff` (removed in v0.6)
 
@@ -937,3 +938,63 @@ Description: "Use only when the user runs /tracking-plan or explicitly asks to p
 - **Map:** section 14 Events. `/retro-analysis` moves a status to verified only after a validation run.
 
 Not tested: a live run of v0.7 in claude.ai, a coding-agent run of `/tracking-plan` that adds real calls, and an eval-runner run with a model (dry run only).
+
+## 26. v0.8 fix pass
+
+Built from a live run of v0.7 in claude.ai on 2026-12-23 (Sonnet for every step). Verdict: pass. Record: `evals/reference/v0.7-live-run.md`.
+
+Rule for every item: skill text stays general and directional. Concrete cases live only in evals. An example inside a skill is invented in the neutral domain.
+
+This section replaces earlier text where they differ.
+
+### 26.1 Rules that stick (A)
+
+- Every skill that saves a file has a "Before you save" block: at most 8 yes or no lines, directly before the save step. The step is not done until every line is yes, or the reply says which is not and why. Skills: setup, grill, plan, run, review, retro, storytell, wayfinder, improve-code, tracking-plan.
+- `run-analysis`, `review-analysis` and `wayfinder-data` have at most 3,500 words in `SKILL.md`. Detail used at one step is in `readout-rules.md`, `readout-review.md` and `designing-a-test.md` in the same skill folder.
+- Flow skills restate each discipline in one or two sentences. The full rules live in the discipline skill.
+- Read the clock right before writing `updated:`. No clock: the date only.
+
+### 26.2 Questions and cards (B), in `grilling`
+
+- A limit, stop rule or pass bar shows its false alarm and catch rates the first time, in the question or the text above it.
+- A table above a batch belongs to the first card or names its question. Several answers allowed when options do not exclude each other.
+- An unconfirmed value is not evidence. Defaults use what is on file. "Not sure" is not a default. Baselines carry a warning.
+- Do not ask what the data answers. In chat, say "test plan" and "metric definition".
+
+### 26.3 Setup and map (C)
+
+- Access mode tested, sources never rewritten, edits keep evidence, one list of gaps, stale means unused, stale-copy format with root files marked.
+- After saving a test plan or metric definition, offer to add what it settled to the map, one approval per row.
+- After overwriting a file in a chat app: "Open it from the Project files. Older file cards in this chat show the old version."
+
+### 26.4 Grill and plan (D, E)
+
+- Finished analyses of the same change, metric or period are offered to build on. Tested assumptions carry their results and sources.
+- Fixed depth lines. Quick: short answer in the chat, compact checks. Standard: files, full checks, review. Deep: standard plus a second version of the analysis and leadership prep.
+- Name the one or two assumptions that would change the answer.
+- Pass limits for causal and placebo checks are tested with fake dates on pre-change data before use. If none is fair and useful, the plan says the design cannot support a cause.
+- Already-seen results are written beside limits. Every gate has a size. Other events: "owners asked, none" or "not asked". A check that cannot be met is "not met". A looser gate is challenged before anything runs.
+
+### 26.5 Run, review, retro (F, G, H)
+
+- Bridge the analysis number to the dashboard number. The cap of 5 covers title to Caveats. A failed causal check leaves the node `open` and is explained. Every chart is rendered and looked at.
+- Review runs scripts, checks caps and charts, and tests limits.
+- Retro quotes the figure that proves the claim, never saves a miss as practice, asks one approval per row, and refreshes only fully re-checked rows ("re-checked <analysis>").
+
+### 26.6 Design asks, metrics, tracking (I, J)
+
+- Flags before the first design card. The stop rule uses the main comparison. Overlaps get a way out. Drift sits next to the expected effect. Keep rule and claim rule are both stated.
+- Metrics: equal follow-up and reversal time, first readable date, one name per field.
+- Tracking: planned events have an empty `verified:`. The go-ahead sends the plan to the role that must check it. Existing records are checked first.
+
+### 26.7 improve-code (K)
+
+The change is always shown. The run ends with the go-ahead question, with open choices repeated. Fixed periods sit in one `params` step.
+
+### 26.8 Examples, evals, finish (L, M, N)
+
+- Both worked examples were re-run from their seeded data and follow these rules.
+- Each behaviour change has an eval case or rubric row.
+- Self-check covers the v0.8 rules. Plugin version 0.8.0. The skill count stays 22.
+
+Not tested: a live run of v0.8 in claude.ai, a coding-agent run of `/tracking-plan` that adds real calls, and an eval run with a model (dry run only).
