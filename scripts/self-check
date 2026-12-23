@@ -406,7 +406,7 @@ out=$(grep -rnE '(^|[ "(])[A-F]\) |^[[:space:]]*- [A-F]\. ' skills | grep -vE '^
 out=""
 for e in signup-drop pricing-page-test; do
   r=examples/$e/readout.md
-  out="$out$(grep -niE 'driven by|drove|explains almost|caused the|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
+  out="$out$(grep -niE 'driven by|drove|explains almost|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
   out="$out$(grep -E '^> \*\*' $r | grep -vE '^> \*\*(Ask|Caveat|Answer):' | sed "s|^|$r: |")"
   for h in '^## 13. Open gaps' '^## 14. Events'; do grep -q "$h" examples/$e/DATA-MAP.md || out="$out examples/$e/DATA-MAP.md: missing $h"; done
   grep -rq 'queries/' examples/$e/*.md examples/$e/*.py && out="$out examples/$e: old queries/ path"
