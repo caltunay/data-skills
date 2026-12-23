@@ -1,6 +1,6 @@
 ---
 name: storytell
-description: The storytelling discipline of the readout. Applied inside /run-analysis and /review-analysis: the first drafts the readout as a story, the second checks the story and fixes it before the readout is marked final. Run directly it rewrites a final readout for one audience (exec, product, data or mixed) and one format (doc, chat message, email, slide pack). Use only when the user runs /storytell or explicitly asks to turn a finished readout into an audience version.
+description: "The storytelling discipline of the readout. Applied inside /run-analysis and /review-analysis: the first drafts the readout as a story, the second checks the story and fixes it before the readout is marked final. Run directly it rewrites a final readout for one audience (exec, product, data or mixed) and one format (doc, chat message, email, slide pack). Use only when the user runs /storytell or explicitly asks to turn a finished readout into an audience version."
 ---
 
 # /storytell

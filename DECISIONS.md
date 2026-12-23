@@ -359,6 +359,7 @@ B173. Item 68 (vendor import format): not built. No vendor is named in the skill
 B174. Item 17 (real clock) and item 18 are rules in the skills. They cannot be tested here, because the skill text cannot read a clock. Listed in "not tested".
 B175. SPEC section 25 holds the v0.7 record. Earlier SPEC text was updated in place only where it contradicted a v0.7 rule (setup offer, card counters, Open gaps, Scripts, catalogue count, repo layout).
 B176. The v0.6 live-run reference file lists the known answers (monthly sign-ups, cost per sign-up, marginal cost) in the neutral domain only. The brief's concrete cases appear nowhere in skill text.
+B177. The descriptions of `data-audit`, `stats-tests` and `storytell` are now in double quotes. Each held a colon and a space, which a strict YAML parser rejects. Self-check 1 now fails on this. Found in the v0.7 live test.
 
 ## Questions for Cenan
 

@@ -19,15 +19,19 @@ all="$user $model"
 qt="descriptive exploratory inferential predictive causal experiment mechanistic"
 dash=$(printf '\342\200\224')
 
-# 1 frontmatter only name and description
+# 1 frontmatter only name and description, and valid YAML
+# An unquoted value with ": " or " #" in it, or one that starts with a YAML symbol, breaks strict parsers.
 out=$(for f in skills/*/SKILL.md; do
   awk -v f="$f" 'NR==1&&$0!="---"{print f": no frontmatter"; exit}
     NR>1&&$0=="---"{exit}
-    NR>1&&$0!~/^(name|description): /{print f": bad key: "$0}' "$f"
+    NR>1&&$0!~/^(name|description): /{print f": bad key: "$0; next}
+    NR>1{v=$0; sub(/^[a-z]+: +/,"",v)
+      if(v~/^"/){if(v!~/^"([^"\\\\]|\\\\.)*"$/)print f": broken quotes: "substr($0,1,60)}
+      else if(v~/: |:$| #/||v~/^[][{}>|*&!%@`,?#\047-]/)print f": not valid YAML, put the value in double quotes: "substr($0,1,60)}' "$f"
   grep -q '^name: ' "$f" || echo "$f: no name"
   grep -q '^description: ' "$f" || echo "$f: no description"
 done)
-[ -z "$out" ] && ok "frontmatter has only name and description" || bad "frontmatter" "$out"
+[ -z "$out" ] && ok "frontmatter has only name and description, and is valid YAML" || bad "frontmatter" "$out"
 
 # 2 no links between skill folders
 out=$(grep -rnE '\.\./|skills/[a-z-]+/|\]\([^)]*SKILL\.md' skills)

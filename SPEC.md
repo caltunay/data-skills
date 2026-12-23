@@ -47,7 +47,7 @@ Inspired by `mattpocock/skills` (structure, flow, user-invoked vs model-invoked)
 
 ## 3. Constraints (hard rules for every skill)
 
-- **Standard frontmatter only:** `name` and `description`. No agent-specific keys.
+- **Standard frontmatter only:** `name` and `description`. No agent-specific keys. The frontmatter is valid YAML: a value that contains a colon and a space goes in double quotes.
 - **Plain markdown.** No agent-specific tool names (no "use the Bash tool"). Say what to do, not which tool to call.
 - **No reliance on subagents.**
 - **Cross-skill references by name, never by path.** Installers may flatten or move folders. Write "apply the `grilling` skill", never `../grilling/SKILL.md`. Relative links are fine only inside a skill's own folder.
