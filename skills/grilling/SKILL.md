@@ -13,7 +13,31 @@ Only for data asks: an analysis, a metric, a query, a report, an experiment. If 
 
 ## Core rule
 
-Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one real recommended default, with a one-line reason. Use the environment's multiple-choice question tool if it has one; otherwise list the options as text. On cards, never put letters or numbers in option labels; the card orders them. In text, letter options A, B, C in the order shown, recommended first. When cards show their own counter, leave it. Number questions across rounds in the Decisions log. Show any number a question depends on (sizing, power, a trade-off) in the reply text before the card, never only in option text. Options and reasons never assert a claim the analysis must test. When the user answers a card with a request ("show me X first"), do it in text, then re-ask; never answer a request with the same card. Check each default against every answer already logged, and use a recorded rule, threshold or definition word for word in every later step. A default needs a true reason: if your own numbers favour another option, recommend that one. A bar set for one unit never carries to another unit by default: say the unit changed and ask. When a phrase in the ask has two readings, state the one used and show the other. Depth is a card, not only a text proposal. When a free-text answer is ambiguous, ask one follow-up question, then continue. Wait for the answers. Never assume silently. Show whatever a question refers to (a tree, a table, a draft) before you ask it. Each option says what it means in a few words.
+Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one real recommended default with its one-line reason. Show whatever a question refers to before you ask it. Each option says what it means in a few words. Wait for the answers. Never assume silently.
+
+## Cards
+
+- On cards, never put letters or numbers in option labels; the card orders them. In text, letter options A, B, C, recommended first. When cards show their own counter, leave it.
+- Number questions across rounds in the Decisions log.
+- Put any number a question depends on in the reply text before the card, never only in an option. A table above a batch belongs to the first card, or names its question.
+- **A limit, stop rule or pass bar** shows, the first time it is asked, how often it trips by chance and how often it catches a real change.
+- When options do not exclude each other, let the user pick more than one.
+- A request on a card ("show me X first") is done in text, then re-asked.
+- A free-text answer that is ambiguous gets one follow-up question. A phrase with two readings: state the one used and show the other. Depth is a card.
+
+## Defaults
+
+- A default needs a true reason: if your own numbers favour another option, recommend that one. Check it against every answer already logged, and use a recorded rule or definition word for word.
+- **Use what is on file** (metrics, definitions, test plans, recent analyses) before recommending a window, definition, user or outcome. Prefer the value that keeps results comparable, and say so.
+- An unconfirmed value is not evidence. An earlier assumption never justifies a default. If one card keeps a value open, the next does too.
+- "Not sure" is not a default. Recommend the likely case and keep the check that would prove it wrong.
+- A baseline default warns if its period is unusual or does not match the period the target covers.
+- A bar set for one unit never carries to another by default: say the unit changed and ask.
+- Options and reasons never assert a claim the analysis must test.
+
+**Do not ask what the data answers.** If a quick count of the files settles it, run it, say the answer and move on. During grilling this covers what the files contain, never findings.
+
+In chat, say "test plan" for an experiment or evaluation spec and "metric definition" for a metric spec. File names stay the same.
 
 ## How to run a round
 
@@ -27,7 +51,7 @@ Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one 
    - Dispatch date
    - Something else
 
-4. **How to show the round.** If your environment offers a tool for asking multiple-choice questions (clickable options), use it for every round: one question per card, at most 3 cards per round, the recommended option first with its reason in the option text, and leave room for the user's own answer. Otherwise write the round as text, as above, with lettered options in the order shown. On a card, never put a letter or number in an option label. Never name a specific agent's tool in what you show the user.
+4. **How to show the round.** With a multiple-choice question tool, one question per card, recommended first, room for the user's own answer. Otherwise the text form above. Never name an agent's tool to the user.
 5. Stop. Wait for the reply.
 6. Repeat until the work is clear, or until the depth limit is reached (quick: 1 round).
 
@@ -46,12 +70,11 @@ Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one 
 ## Rules
 
 - Skip anything already answered or visible in the data map.
-- **Cards explain themselves.** Each option says what it means in a few words, for example "H1.1: holds in each month", not just "H1.1". Show any tree, table or draft the question refers to first, in the same message, and only then ask. Never ask "which paths?" before the tree is shown.
 - **Flag options that need missing data.** When an option depends on something the data map says is missing or unknown, say so in the option: "Sign-ups per visitor (needs the visit marker; the map says it is unknown)". Do not recommend such an option without that flag. Prefer an option the data can support, and say why.
-- Every question has one real recommended default, marked "(recommended: reason)". No hedges such as "recommended if you have one", "TBC", "C if unknown", "depends" or "your call". Pick a real option and give the reason. No question without one. If you know little, recommend the option that is safest for the decision and say why. A goal link defaults to the goal whose metric matches the ask's metric.
+- Mark the default "(recommended: reason)". No hedges such as "recommended if you have one", "TBC", "C if unknown", "depends" or "your call". If you know little, recommend the safest option for the decision. A goal link defaults to the goal whose metric matches the ask.
 - If an answer conflicts with an earlier one, contradicts the data map, or does not make sense, say so plainly ("This does not fit X because Y"). Switch to one question at a time until it is clear. Then return to rounds.
 - After each round, echo the user's answers back exactly, in their own words, before moving on. Never paraphrase: "this week" is not "later".
-- Do not analyse while grilling. Note only what attached files contain (columns, possible duplicates, date range). Never early findings. Do not put an observed pattern in an option.
+- Do not analyse while grilling. Never early findings, and no observed pattern in an option.
 - If the user says "you choose", take the recommended default and record it as an assumption.
 - If the user answers only some questions, ask the rest next round. Do not guess.
 - Ask about the most uncertain thing first, not the easiest.
