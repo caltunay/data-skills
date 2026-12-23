@@ -413,6 +413,26 @@ for e in signup-drop pricing-page-test; do
 done
 [ -z "$out" ] && ok "worked examples keep the wording rules and have map sections 13 and 14" || bad "example rules" "$out"
 
+# 49 v0.8: Before you save, word limit, clock, access mode, tracking go-ahead
+out=""
+for s in setup-data-work grill-the-ask plan-analysis run-analysis review-analysis retro-analysis wayfinder-data storytell improve-code tracking-plan; do
+  f=skills/$s/SKILL.md
+  n=$(awk '/^## Before you save/{on=1;next} on&&/^## /{on=0} on&&/^- /{c++} END{print c+0}' $f)
+  [ "$n" -ge 1 ] && [ "$n" -le 8 ] || out="$out$f: Before you save block missing or over 8 lines ($n)
+"
+done
+for s in run-analysis review-analysis wayfinder-data; do
+  n=$(wc -w < skills/$s/SKILL.md); [ "$n" -le 3500 ] || out="${out}skills/$s/SKILL.md: $n words, over 3500
+"
+done
+for f in $(grep -l 'updated:' skills/*/SKILL.md); do
+  grep -qE 'Clock read just now|right before you write' $f || out="$out$f: no clock rule
+"
+done
+out="$out$(grep -rnE '(attached|Project files).*fill it in as hand-over' skills SPEC.md)"
+out="$out$(grep -rniE 'ship it' skills/tracking-plan)"
+[ -z "$out" ] && ok "v0.8 rules: Before you save blocks, word limit, clock, access test, no ship-it" || bad "v0.8 rules" "$out"
+
 # 21 private blocklist (gitignored .blocklist, one word per line)
 if [ -f .blocklist ]; then
   out=$(grep -rnwiIF -f .blocklist --exclude-dir=.git --exclude=.blocklist . | cut -d: -f1,2)

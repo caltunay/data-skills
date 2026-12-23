@@ -145,6 +145,16 @@
 141. New user-invoked skill `/tracking-plan`. It starts from decisions and metrics, cuts events that feed no metric, keeps personal data out of properties, and implements in a coding agent or hands over `tracking-plan.md`. It never names a vendor the user did not name (K62 to K71).
 142. The map gets section 14 Events. Retro moves a status to verified only after a validation run (K70).
 143. A `.pptx` slide pack builds in claude.ai as a download (v0.6 Q13 answered). The markdown outline stays only as the fallback when no document tool exists.
+144. Every skill that saves a file ends with a short "Before you save" check, because rules that sat in the text were still missed (A1).
+145. Long skills are trimmed, not extended. Step-only detail moves to a file in the same folder that the step opens. Restated disciplines shrink to one or two sentences (A2).
+146. Card rules live in `grilling`. A limit is shown with its false alarm and catch rates (B5 to B13).
+147. Access mode is tested on the file, not assumed. Replaces 123 (C14).
+148. A source is never rewritten. No matching folder keeps the name plus "(folder not found)". Replaces the one-form rule in 121 (C15, C16).
+149. The map may also change when `/wayfinder-data` offers rows from a saved spec, one approval per row (C20).
+150. Pass limits are tested on pre-change data before use, and every gate has a size (E26 to E28).
+151. Review runs scripts. The read-only exception is gone. Replaces part of 134 (G37).
+152. Tracking go-ahead sends the plan to the role that must check it. It never says to ship (J52).
+153. The worked examples keep their invented 2026 timeline for `updated:` values. A real clock time would be after the story they tell (L58).
 
 ## Build decisions
 
@@ -360,6 +370,22 @@ B174. Item 17 (real clock) and item 18 are rules in the skills. They cannot be t
 B175. SPEC section 25 holds the v0.7 record. Earlier SPEC text was updated in place only where it contradicted a v0.7 rule (setup offer, card counters, Open gaps, Scripts, catalogue count, repo layout).
 B176. The v0.6 live-run reference file lists the known answers (monthly sign-ups, cost per sign-up, marginal cost) in the neutral domain only. The brief's concrete cases appear nowhere in skill text.
 B177. The descriptions of `data-audit`, `stats-tests` and `storytell` are now in double quotes. Each held a colon and a space, which a strict YAML parser rejects. Self-check 1 now fails on this. Found in the v0.7 live test.
+B178. Moved rules, so nothing is dropped. `run-analysis`: "Draft readout" (layout, caps, charts, interval and plain wording, callouts) went to `run-analysis/readout-rules.md`, opened at step 9.
+B179. `review-analysis`: "Readout review" (was and now, story check, status, rebuild, slide pack) went to `review-analysis/readout-review.md`, opened at step 9.
+B180. `wayfinder-data`: "Designing a test" went to `wayfinder-data/designing-a-test.md`, opened before any sizing or design card.
+B181. The long `grilling` restatements in flow skills were cut to one line. Every rule they held is in `grilling/SKILL.md`, which was reorganised into Core rule, Cards and Defaults.
+B182. The long `run-or-hand-over` restatements and the save and stale-copy lines were shortened. The dropped detail (never "replace the old one", remove your own stale copy) is in `run-or-hand-over`. The clock detail is in each "Before you save" block.
+B183. `run-analysis`: "Ask, do not assume" and four "Do not" lines repeated the grilling and hard rules, so they were removed. The repeated hypothesis rule in step 6 was removed (it is in "Rules from the disciplines").
+B184. `plan-analysis`: the worked H1 example in step 2 was removed to make room. The rule it showed stays.
+B185. Item 29 ("asked, or not asked") and item 30 sit in the `plan-analysis` success checks and the causal method card. Item 31 is in plan and run.
+B186. Examples: the pricing test guardrails got size limits (0.50 revenue per visitor, 3 points return rate) with false alarm rates worked out in `stats.py` from stated January values. The results do not change. These are new limits on an invented test, not a change to real past rules.
+B187. Examples: `make_chart.py` and `stats.py` still pointed at the old `queries/` folder and failed. Fixed. The sign-up data map had a broken table row. Fixed.
+B188. Sign-up readout: the "other channels moved 3%" figure moved to the Appendix to keep 5 headline figures.
+B189. The v0.7 live run record has no verdict per step: the brief gave only an overall pass. It lists which fix groups each step fed (M62, part not possible).
+B190. Plugin version 0.7.0 to 0.8.0 in the two manifests that carry one. The two marketplace files have no version field.
+B191. Self-check gained checks 48 (example wording and map sections) and 49 (v0.8 rules). Growth of other `SKILL.md` files is checked by hand against main, not by the script.
+B192. Work is on `v0.8` and `test-zips-v0.8` as the brief says, not on the session branch.
+B193. The eval runner was run in dry-run mode only. No model access for it here.
 
 ## Questions for Cenan
 
@@ -387,3 +413,7 @@ Q16. `/tracking-plan` is marked experimental (v0.7) and user-invoked only. Defau
 Q17. Work was pushed to `v0.7` and `test-zips-v0.7`, not to the session branch. Default: yes (A: named branches, B: move to the session branch).
 Q18. The vendor import format (item 68) was not built, because no vendor is named. Default: not built (A: leave, B: name a vendor and build it).
 Q19. The worked examples were not re-run for v0.7. Default: keep them as v0.6 records with the small renames (A: keep, B: re-run).
+
+Q20. The pricing example got new guardrail size limits after the fact (invented data). Default: keep (A: keep, B: restore the interval-only guardrails).
+Q21. The example files keep invented 2026 `updated:` times, not the real clock. Default: keep (A: keep, B: use today's time).
+Q22. `/wayfinder-data` may now write map rows after a saved spec, with approval per row. Default: yes (A: keep, B: hand them to retro only).
