@@ -402,6 +402,17 @@ out=$(grep -rnE '(^|[ "(])[A-F]\) |^[[:space:]]*- [A-F]\. ' skills | grep -vE '^
   grep -q 'Just fill the gaps' skills/setup-data-work/SKILL.md || echo "setup-data-work: no just-fill-the-gaps mode")
 [ -z "$out" ] && ok "v0.7 rules: no lettered options, no Review pack, map sections 13 and 14, tracking-plan, hand-over, setup mode" || bad "v0.7 rules" "$out"
 
+# 48 worked examples follow our own wording rules (what text can show)
+out=""
+for e in signup-drop pricing-page-test; do
+  r=examples/$e/readout.md
+  out="$out$(grep -niE 'driven by|drove|explains almost|caused the|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
+  out="$out$(grep -E '^> \*\*' $r | grep -vE '^> \*\*(Ask|Caveat|Answer):' | sed "s|^|$r: |")"
+  for h in '^## 13. Open gaps' '^## 14. Events'; do grep -q "$h" examples/$e/DATA-MAP.md || out="$out examples/$e/DATA-MAP.md: missing $h"; done
+  grep -rq 'queries/' examples/$e/*.md examples/$e/*.py && out="$out examples/$e: old queries/ path"
+done
+[ -z "$out" ] && ok "worked examples keep the wording rules and have map sections 13 and 14" || bad "example rules" "$out"
+
 # 21 private blocklist (gitignored .blocklist, one word per line)
 if [ -f .blocklist ]; then
   out=$(grep -rnwiIF -f .blocklist --exclude-dir=.git --exclude=.blocklist . | cut -d: -f1,2)

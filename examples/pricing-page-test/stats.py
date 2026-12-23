@@ -18,6 +18,10 @@ BASELINE = 0.10
 MDE = 0.02
 ALPHA_Z = 1.959964   # two-sided 5%
 POWER_Z = 0.841621   # 80% power
+# guardrail limits, fixed in the plan. SDs and rates are January values, before the test.
+REVENUE_LIMIT, REVENUE_SD = 0.50, 18.5
+RETURN_LIMIT, RETURN_RATE, ORDERS_PER_VISITOR = 0.03, 0.08, 0.14
+PLANNED_PER_ARM = 3600
 
 
 def norm_p_two_sided(z):
@@ -26,6 +30,21 @@ def norm_p_two_sided(z):
 
 def chi2_p_1df(x):
     return math.erfc(math.sqrt(x / 2))
+
+
+def chance_past(limit, true_change, se):
+    """Chance the measured change passes the limit, on the bad side."""
+    return 0.5 * math.erfc((limit - true_change) / se / math.sqrt(2))
+
+
+def limit_rates():
+    se_rev = REVENUE_SD * math.sqrt(2 / PLANNED_PER_ARM)
+    se_ret = math.sqrt(2 * RETURN_RATE * (1 - RETURN_RATE) / (PLANNED_PER_ARM * ORDERS_PER_VISITOR))
+    return ["0. Limits tested before use (from January values, before the test)",
+            f"   revenue per visitor falls more than {REVENUE_LIMIT:.2f}: by chance {chance_past(REVENUE_LIMIT, 0, se_rev) * 100:.0f}%, "
+            f"catches a true fall of 1.00 {chance_past(REVENUE_LIMIT, 1.0, se_rev) * 100:.0f}%",
+            f"   return rate rises more than {RETURN_LIMIT * 100:.0f} points: by chance {chance_past(RETURN_LIMIT, 0, se_ret) * 100:.0f}%, "
+            f"catches a true rise of 5 points {chance_past(RETURN_LIMIT, 0.05, se_ret) * 100:.0f}%", ""]
 
 
 def diff_of_proportions(x1, n1, x2, n2):
@@ -39,9 +58,9 @@ def diff_of_proportions(x1, n1, x2, n2):
 
 def main():
     conn = connect(HERE)
-    q = HERE / "queries"
+    q = HERE / "scripts"
     run_file(conn, q / "q1-3b-outcomes-view.sql")
-    out = []
+    out = limit_rates()
 
     # 1. sample ratio mismatch
     _, rows = run_file(conn, q / "q2-1-srm-counts.sql")
@@ -93,18 +112,18 @@ def main():
     # 5. guardrails
     _, rows = run_file(conn, q / "q2-4-guardrails.sql")
     g = {r[0]: r for r in rows}
-    out.append("5. Guardrails (fixed before the test: stop if clearly worse, that is, the whole 95% interval on the bad side)")
+    out.append("5. Guardrails (fixed before the test, each with a size limit)")
     mean = {a: g[a][2] for a in g}
     var = {a: g[a][3] - g[a][2] ** 2 for a in g}
     dr = mean["variant"] - mean["control"]
     ser = math.sqrt(var["control"] / g["control"][1] + var["variant"] / g["variant"][1])
     out.append(f"   revenue per visitor: control {mean['control']:.2f}, variant {mean['variant']:.2f}, "
                f"difference {dr:+.2f}, 95% interval {dr - ALPHA_Z * ser:+.2f} to {dr + ALPHA_Z * ser:+.2f} (normal approximation)")
-    out.append(f"   {'FAIL: clearly lower' if dr + ALPHA_Z * ser < 0 else 'pass: not clearly lower'}")
+    out.append(f"   {'FAIL: past the limit' if dr < -REVENUE_LIMIT else 'pass: within the limit'}")
     dret, seret, _, _ = diff_of_proportions(g["control"][6], g["control"][4], g["variant"][6], g["variant"][4])
     out.append(f"   return rate (per paid order): control {g['control'][7]:.2f}%, variant {g['variant'][7]:.2f}%, "
                f"difference {dret * 100:+.2f} points, 95% interval {(dret - ALPHA_Z * seret) * 100:+.2f} to {(dret + ALPHA_Z * seret) * 100:+.2f}")
-    out.append(f"   {'FAIL: clearly higher' if dret - ALPHA_Z * seret > 0 else 'pass: not clearly higher'}")
+    out.append(f"   {'FAIL: past the limit' if dret > RETURN_LIMIT else 'pass: within the limit'}")
     out.append(f"   average order value (context, not tested): control {g['control'][5]:.2f}, variant {g['variant'][5]:.2f}")
     out.append("")
 

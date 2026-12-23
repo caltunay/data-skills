@@ -1,9 +1,9 @@
 format: v1
-updated: 2026-02-24 09:00
+updated: 2026-02-25 16:00
 
 # Data map
 
-Invented example. Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<slug>`.
+Invented example. Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`.
 Entries older than 90 days, or contradicted by data, must be re-confirmed before use.
 
 ## 1. Sources
@@ -102,3 +102,15 @@ order by 1
 |---|---|---|---|
 | where work lives | one repo with a folder per project | 2026-02-24 | setup |
 | file hand-back | downloads | 2026-02-24 | setup |
+
+## 13. Open gaps
+
+| gap | what is unknown | who can answer | verified | source |
+|---|---|---|---|---|
+| lasting effect | whether the gain holds after two weeks | product manager, shop checkout | 2026-02-25 | analyses/2026-02-24-pricing-page-test |
+
+## 14. Events
+
+| event | trigger | properties | metric fed | status | verified | source |
+|---|---|---|---|---|---|---|
+| (none yet) | | | | | | |

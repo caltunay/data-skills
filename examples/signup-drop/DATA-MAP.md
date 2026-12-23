@@ -1,9 +1,9 @@
 format: v1
-updated: 2026-04-07 09:00
+updated: 2026-04-08 16:00
 
 # Data map
 
-Invented example. Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<slug>`.
+Invented example. Shared by the team. Every entry carries `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`.
 Entries older than 90 days, or contradicted by data, must be re-confirmed before use.
 
 ## 1. Sources
@@ -31,7 +31,7 @@ Entries older than 90 days, or contradicted by data, must be re-confirmed before
 | metric | canonical definition | logic | trusted number (value, period, where from) | verified | source |
 |---|---|---|---|---|---|
 | signups | Accounts created, test accounts excluded, counted on signup_ts in UTC | count(distinct signup_id) where is_test = 0 | 1,171, February 2026, growth dashboard | 2026-04-02 | setup |
-| signups | same | same | 972, March 2026, growth dashboard | checked | 2026-04-08 | analyses/2026-04-07-signup-drop |
+| signups | same | same | 972, March 2026, growth dashboard | 2026-04-08 | analyses/2026-04-07-signup-drop |
 
 ## 5. Rules
 
@@ -45,7 +45,7 @@ Entries older than 90 days, or contradicted by data, must be re-confirmed before
 
 | gotcha | how to avoid | verified | source |
 |---|---|---|---|
-| signups holds a second row for about 1% of sign-ups, written by a late update. Only updated_ts differs | Dedupe on signup_id before counting. Or count distinct signup_id | checked | 2026-04-08 | analyses/2026-04-07-signup-drop |
+| signups holds a second row for about 1% of sign-ups, written by a late update. Only updated_ts differs | Dedupe on signup_id before counting. Or count distinct signup_id | 2026-04-08 | analyses/2026-04-07-signup-drop |
 | Month totals mislead when months differ in length. February to March 2026 hid a third of the fall | Compare daily averages or full weeks | 2026-04-08 | analyses/2026-04-07-signup-drop |
 | The growth dashboard runs up to 0.4% under the table | Use a 1% tolerance when reconciling | 2026-04-08 | analyses/2026-04-07-signup-drop |
 
@@ -104,3 +104,16 @@ order by 1
 |---|---|---|---|
 | where work lives | chat Projects (one per team or area) | 2026-04-07 | setup |
 | file hand-back | downloads | 2026-04-07 | setup |
+
+## 13. Open gaps
+
+| gap | what is unknown | who can answer | verified | source |
+|---|---|---|---|---|
+| attribution rule | whether the channel rule or tagging changed around 2 March 2026 | marketing operations lead | 2026-04-08 | analyses/2026-04-07-signup-drop |
+| last year | sign-ups in March 2025, to check the usual season | data engineer | 2026-04-08 | analyses/2026-04-07-signup-drop |
+
+## 14. Events
+
+| event | trigger | properties | metric fed | status | verified | source |
+|---|---|---|---|---|---|---|
+| (none yet) | | | | | | |
