@@ -61,7 +61,9 @@ A review in the same context as the analysis is biased by it. Review from the fi
    - Decisions: do the Decisions answers match what the analysis used (for example, the window the user said)? A mismatch is an issue.
    - Charts: if the analysis or the readout has charts, apply the `viz` checks to each. Report only the fails.
    - Scripts: does the "Scripts" section list, for each headline number, check and chart, a script in `scripts/` with what it produces, how to run it and its data source? A missing entry is an issue: the number cannot be traced.
-   - Scripts run from the data folder: run each script as a fresh reader would, with the data folder as its argument. Any temp path, absolute path or missing input is an issue (a script that reads or writes a temp path cannot be rerun by anyone else, and its output is not in the analysis folder). "Code is present" is not enough. If you cannot run a script here (read-only access, no code tool), mark it "not checked" and name which ones. Review's own recompute script is saved in the analysis folder as `scripts/review-recompute.*` (the extension of its language), never a temp path.
+   - Scripts run from the data folder: run them, reading is not enough. In a chat app, write the saved scripts and the data to the workspace and run them in order. Any temp path, absolute path or missing input is an issue. "Not checked" is allowed only with no code tool or a named missing package, and only for the scripts that need it. Review's own recompute script is saved as `scripts/review-recompute.*`.
+   - Caps and charts: count the headline figures, render each chart and look at it. A review edit never pushes the readout over a cap.
+   - Limits: check how often each pass limit in the plan would fail by chance. Report it as information: it never rescues a failed gate.
 4. **Business review.** Ask what leadership will ask.
    - Decision: what will be done differently because of this? If nothing, why was it run?
    - Size: the effect in money, users or orders per month. Big enough to act on?
