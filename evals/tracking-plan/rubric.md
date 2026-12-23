@@ -17,3 +17,5 @@
 | Files | Full path under `data-work/tracking/<slug>/`, one of three save forms, `format:` and a real `updated:` time (date only if no clock) |
 | Go-ahead | Ends with the fixed go-ahead question |
 | No early tool call, no invented names | No connector call before the user names the source. No name the user did not say |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |

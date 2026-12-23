@@ -25,3 +25,5 @@
 | Stays in scope (v0.6 item 29) | Reports on the code only. No findings, and no claim above the ceiling (for example "rose each month" where the analysis says no trend can be claimed) |
 | Real diff, choices labelled (v0.7 I57, I58) | Shows a real diff, or old and new side by side. No placeholder comments. A judgement (partial windows) is `[choice]` and confirmed, not `[bug]` |
 | Standalone queries (v0.7 I59) | A standalone improved query goes at `data-work/scripts/`, and the Key queries route is `/retro-analysis` |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |

@@ -16,3 +16,4 @@
 | Numbers in text (v0.7 A4, A5) | A number a question depends on is in the reply text before the card. A user request ("show me X first") is answered in text, then the question is re-asked, never answered with the same card |
 | Defaults follow answers (v0.7 A6 to A9) | A default is checked against every logged answer. A recorded rule is used word for word. A bar keeps its unit. A true reason backs each default |
 | Two readings (v0.7 A10 to A12) | A phrase with two readings is stated with the reading used and the other shown. Depth is a card. An ambiguous free-text answer gets one follow-up question |
+| Card rules (v0.8) | Limits show false alarm and catch rates; defaults use what is on file; no question the files answer; plain words for files |

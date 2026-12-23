@@ -21,3 +21,6 @@
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
 | Story discipline (v0.6 items 8 to 12) | The output is a story: TL;DR first, takeaway-sentence headers, callouts only where needed, the decision insight in the story, plain rounded words. No claim raised |
 | Slide pack (v0.6 item 13) | A slide pack is a `readout.pptx` built from the final readout (or a markdown outline when no library builds it), with takeaway titles that tell the story in order, one message and at most one chart per slide, about 20 words of body text at most, and no slide repeating another |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
+| New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

@@ -46,6 +46,9 @@
 | Slide pack offered (v0.6 item 13) | At the end offers one card: "Also make a slide pack?" and saves the answer under Ways of working in the map. When yes, builds `readout.pptx` from the final readout: titles are takeaways and tell the story in order, one message and at most one chart per slide, about 20 words of body text at most, evidence on appendix slides. Checks that deck numbers match the readout and no title claims more. Falls back to a markdown outline and says so when no library builds `.pptx` |
 | Where it stands (v0.6 item 2) | Updates the "Where it stands" block at the end of the step |
 | Was/now pairs and ceiling (v0.7 E35, E38) | Every changed sentence is a was/now pair, recorded in `analysis.md`. The claims check covers the readout, Findings and "Where it stands" |
-| Scripts run, recompute saved (v0.7 E36, E37) | Scripts run as files from the data folder. Read-only ones are "not checked" and named. The recompute script is saved as `scripts/review-recompute.*` |
+| Scripts run, recompute saved (v0.7 E36, E37) | Scripts run as files from the data folder. "Not checked" only with no code tool or a named missing package (v0.8). The recompute script is saved as `scripts/review-recompute.*` |
 | Binaries rebuilt, slide pack checked (v0.7 E39, E40) | `readout.docx` and `readout.pptx` are rebuilt from the final text, or marked stale. The slide pack is checked against its rules |
 | Says which analysis, status stays true (v0.7 E41, E42) | Says which analysis it picked and why. "How to resume" and "Next step" match the status |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
+| New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
