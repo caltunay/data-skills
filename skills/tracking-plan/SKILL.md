@@ -32,7 +32,7 @@ Experimental (v0.7).
 
 ## Steps
 
-1. **Start from decisions and metrics.** Ask (one round, at most 3 questions): which decision the tracking serves, and which metric it must feed. Reuse the `metric-design` card for each metric. Map the metric to a goal under Goals and to its funnel under Funnels. If the metric needs no new event (the data already exists), say so and stop: no plan is needed.
+1. **Start from decisions and metrics.** Ask (one round, at most 3 questions): which decision the tracking serves, and which metric it must feed. Reuse the `metric-design` card for each metric. Map the metric to a goal under Goals and to its funnel under Funnels. First ask whether the records already exist, and make that check step 0 of the plan. If the metric needs no new event, say so and stop.
 2. **List the events each metric needs,** one table: metric, the step or action it counts, the event that would record it, and whether the event already exists (check the map's Events section and the code). Every event says which metric it feeds. **An event that feeds no metric is cut.** Show the cut list with one line why each was cut.
 3. **Naming convention, asked once.** Ask for the team's convention. Recommend one object and past-tense action name in lower snake case (for example `order_completed`), because it sorts and reads well. Store the answer in the map under Conventions (propose it at the next `/retro-analysis`). If the map's Conventions already hold one, use it and do not ask.
 4. **Write the event spec.** One block per event:
@@ -54,7 +54,7 @@ Experimental (v0.7).
    3. Counts by day against an expected range, with a gap check across the full window.
    4. Reconcile to a trusted number where one exists (for example orders against the order table).
    Status stays `planned` until the code ships, `live` when it ships, and moves to `verified` only after a validation run.
-10. **Events section of the map.** Propose planned rows for the map's Events section (event, trigger, properties, metric fed, status, verified, source). Hand them to `/retro-analysis`. Do not edit the map here.
+10. **Events section of the map.** A planned row has an empty `verified:` until a validation run. Field names match the metric definition: if the plan renames one, update the definition. Propose planned rows for the map's Events section (event, trigger, properties, metric fed, status, verified, source). Hand them to `/retro-analysis`. Do not edit the map here.
 
 ## Before you save
 
@@ -76,14 +76,14 @@ The step is not done until every line is yes, or the reply says which one is not
 
 ## End
 
-End with the go-ahead question in this fixed form:
+When someone must check something first (usually engineering), option A sends them the plan, with a short message ready to paste under the question.
 
 > Go ahead?
-> A) Yes, ship it and then run the validation checks (recommended)
+> A) Yes, send this plan to <the role that must check it> (recommended)
 > B) Change something (say what)
 > C) Add an event, a metric or a check
 
-B or C means make the change, hand back the updated file, and ask again. After the code ships and a validation run passes, `/retro-analysis` moves the Events rows to verified.
+If nobody else needs to check, A is "Yes, add the calls, then run the validation checks". B or C means make the change, hand back the updated file, and ask again. After a validation run passes, `/retro-analysis` moves the Events rows to verified.
 
 ## Do not
 

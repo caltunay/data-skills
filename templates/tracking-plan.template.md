@@ -58,6 +58,7 @@ Ids only. Do not send names, emails, phone numbers, addresses, free text or prec
 
 ## QA steps
 
+0. Check whether these records already exist before anything is built.
 1. One event end to end: trigger `trial_started` once, find it in the data with the right properties.
 2. One user's day: every event for one customer, in order, ids joined.
 3. Counts by day against an expected range, across the full window, with no gaps.
@@ -67,7 +68,7 @@ Ids only. Do not send names, emails, phone numbers, addresses, free text or prec
 
 | event | trigger | properties | metric fed | status | verified | source |
 |---|---|---|---|---|---|---|
-| trial_started | Customer confirms the trial on the plans page | customer_id, plan_id, trial_days | trial_to_paid_rate | planned | YYYY-MM-DD | analyses/<YYYY-MM-DD>-<slug> |
+| trial_started | Customer confirms the trial on the plans page | customer_id, plan_id, trial_days | trial_to_paid_rate | planned | | analyses/<YYYY-MM-DD>-<slug> |
 
 ## Open items
 
