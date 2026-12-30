@@ -386,6 +386,8 @@ B190. Plugin version 0.7.0 to 0.8.0 in the two manifests that carry one. The two
 B191. Self-check gained checks 48 (example wording and map sections) and 49 (v0.8 rules). Growth of other `SKILL.md` files is checked by hand against main, not by the script.
 B192. Work is on `v0.8` and `test-zips-v0.8` as the brief says, not on the session branch.
 B193. The eval runner was run in dry-run mode only. No model access for it here.
+B194. Five fixes came from a full v0.8 run on the sign-up example, one model playing both sides, not in claude.ai (SPEC 26.9). Each is its own commit.
+B195. The set-and-check split was tried on the sign-up data: a limit of 4 a day from the first 4 weeks fails 13% of the time by chance, and the fake date in the next 4 weeks gives 1.9. Eight weeks is enough to split.
 
 ## Questions for Cenan
 
