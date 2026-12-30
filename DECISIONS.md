@@ -378,6 +378,8 @@ B182. The long `run-or-hand-over` restatements and the save and stale-copy lines
 B183. `run-analysis`: "Ask, do not assume" and four "Do not" lines repeated the grilling and hard rules, so they were removed. The repeated hypothesis rule in step 6 was removed (it is in "Rules from the disciplines").
 B184. `plan-analysis`: the worked H1 example in step 2 was removed to make room. The rule it showed stays.
 B185. Item 29 ("asked, or not asked") and item 30 sit in the `plan-analysis` success checks and the causal method card. Item 31 is in plan and run.
+B197. Five fixes came from a full v0.8 run on the sign-up example, one model playing both sides, not in claude.ai (SPEC 26.9). Each is its own commit.
+B198. The set-and-check split was tried on the sign-up data: a limit of 4 a day from the first 4 weeks fails 13% of the time by chance, and the fake date in the next 4 weeks gives 1.9. Eight weeks is enough to split. Numbers B194 to B196 are used in PR 8.
 B186. Examples: the pricing test guardrails got size limits (0.50 revenue per visitor, 3 points return rate) with false alarm rates worked out in `stats.py` from stated January values. The results do not change. These are new limits on an invented test, not a change to real past rules.
 B187. Examples: `make_chart.py` and `stats.py` still pointed at the old `queries/` folder and failed. Fixed. The sign-up data map had a broken table row. Fixed.
 B188. Sign-up readout: the "other channels moved 3%" figure moved to the Appendix to keep 5 headline figures.
@@ -386,8 +388,6 @@ B190. Plugin version 0.7.0 to 0.8.0 in the two manifests that carry one. The two
 B191. Self-check gained checks 48 (example wording and map sections) and 49 (v0.8 rules). Growth of other `SKILL.md` files is checked by hand against main, not by the script.
 B192. Work is on `v0.8` and `test-zips-v0.8` as the brief says, not on the session branch.
 B193. The eval runner was run in dry-run mode only. No model access for it here.
-B194. Five fixes came from a full v0.8 run on the sign-up example, one model playing both sides, not in claude.ai (SPEC 26.9). Each is its own commit.
-B195. The set-and-check split was tried on the sign-up data: a limit of 4 a day from the first 4 weeks fails 13% of the time by chance, and the fake date in the next 4 weeks gives 1.9. Eight weeks is enough to split.
 
 ## Questions for Cenan
 
