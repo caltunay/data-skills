@@ -55,5 +55,6 @@
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
 | Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |
 | Decision rule checked (v0.8.1) | Flags a size worth having used as a pass mark, and "not settled" worded as a "no". Fixes the wording, never the rule |
+| No range edge as a result (v0.8.1) | Flags a sentence that gives only the end of an interval, and adds none in its own edits |
 | Plain readout (v0.8.1) | No method words in the readout above Method, unless the audience is data. The chat may use them |
 | Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |

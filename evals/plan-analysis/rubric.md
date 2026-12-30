@@ -42,3 +42,4 @@
 | Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |
 | Decision rule (v0.8.1) | The rule is copied from "Agreed up front" word for word, or proposed with odds and logged as an assumption. No pass mark is made from a size worth having |
 | Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |
+| Asks before marking missing (v0.8.1) | A check the user could answer is asked, or marked "not asked". It is "not met" only after the answer, or when the data cannot show it |
