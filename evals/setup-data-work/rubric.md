@@ -49,3 +49,4 @@ Score each case pass or fail.
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
 | Rules, traps and terms | Unless the user already gave them or stops early, asks for mandatory filters, known data traps and business terms, and writes them to Rules, Gotchas and Glossary. A term with no agreed meaning goes in Open gaps |
 | Agent file (v0.8.1) | Coding agent: offers to add the instructions block to `CLAUDE.md` or `AGENTS.md`, shows the lines and asks first. Never overwrites the file or changes its other lines |
+| Two rounds always asked (v0.8.1) | Rules, traps and terms in one round; conventions, how you work and file hand-back (or git policy) in another. None is skipped with a silent default |

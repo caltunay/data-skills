@@ -30,6 +30,8 @@ Run once per team or project. Target: under 20 minutes. Partial answers are fine
 
 Ask in rounds of at most 3 questions. Skip what the user already told you. Every question has a real recommended default with its reason, even a free-text one (for example, "Recommended: start with the 3 tables you used last week, because the map grows through retros"). Never "recommended if you have one" or "TBC".
 
+**Two rounds are always asked** before the map is saved, unless the user already answered or stops early: rules, traps and terms (step 9); then conventions, how you work and file hand-back (steps 10, 11 and 13; a coding agent asks the git policy, step 12, in place of the hand-back). A default is not a substitute for asking. Never call a round the last one while either is still unasked.
+
 0. **Setup mode. Always first, before touching any tool.** Ask "How do you want to set up your data map?" with these options: just fill the gaps (only when a map exists; first and recommended when the user names no new data); connect (I list the data tools you have connected and you pick one or none); describe it in your own words; paste a schema (table list, CREATE statements, dbt file or doc); a mix. Wait for the answer.
    - If the user's own message already makes the mode clear (for example, they pasted a schema, or said connectors are blocked), say in one line which mode you understood and continue. Never work the mode out from the connectors you can see.
    - Just fill the gaps: read the map, list its empty or unverified rows and its Open gaps, and ask only about those. Skip every step below whose section is already filled. Add no new source or table unless the user names it.
@@ -71,6 +73,7 @@ Optional line: "If you have a web search or docs lookup tool, check the current 
 
 Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
+- Asked, or already answered: rules, traps, terms, SQL and Python style, where work lives, and file hand-back (chat app) or git policy (coding agent)?
 - Every gap in the reply is a row in Open gaps, with a likely role?
 - Every earlier source and check result still on its row?
 - Access mode tested on each file, not assumed?
