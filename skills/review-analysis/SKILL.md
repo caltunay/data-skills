@@ -119,7 +119,7 @@ Quick: run steps 1, 2, 5 and 6 only, in a few lines. The recompute at quick dept
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Scripts run, not only read (or the exception named)?
 - Headline figures counted and every chart looked at?

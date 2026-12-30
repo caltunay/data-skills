@@ -74,9 +74,9 @@ For experiments at deep depth, state the MDE, the power, the runtime and the uni
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
-- Every pass limit tested with fake dates, its false-fail rate shown?
+- Every pass limit in the success checks listed, each with its tested false-fail rate or the word "untested"?
 - Every gate has a size limit?
 - Already-seen results written beside each limit?
 - No forecast or cause wording above the ceiling?

@@ -64,7 +64,7 @@ Stakeholder prep questions (deep): who else will read this, what will they push 
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Source named by the user, and no analysis run?
 - Every answer logged word for word?

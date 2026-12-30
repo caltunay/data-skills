@@ -58,12 +58,12 @@ Experimental (v0.7).
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Every event feeds a metric?
 - No personal data in any property?
 - Planned events have an empty `verified:`?
-- Field names match the metric definition?
+- Field names match the metric definition, and any code added sends every required field?
 - Clock read just now, and that time written in `updated:` (no clock: the date only)?
 
 ## Output and files

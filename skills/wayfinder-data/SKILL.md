@@ -131,7 +131,7 @@ Example ready prompt: `/grill-the-ask Monthly churn rate for the subscription ap
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Items the user did not choose are not marked `decided`?
 - Every number is the user's, the map's or a shown calculation?

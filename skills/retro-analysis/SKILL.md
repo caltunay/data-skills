@@ -64,7 +64,7 @@ The data map should get better with every analysis. This is not a memory dump.
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Each figure in a proposal is for the thing its sentence is about?
 - One approval per map row?

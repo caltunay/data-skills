@@ -65,7 +65,7 @@ Optional line: "If you have a web search or docs lookup tool, check the current 
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Every gap in the reply is a row in Open gaps, with a likely role?
 - Every earlier source and check result still on its row?

@@ -103,7 +103,7 @@ Keep bug fixes, choices and behaviour-preserving changes apart, so each can be c
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Old and new code both shown?
 - Equivalence checks run, or marked not yet verified?
