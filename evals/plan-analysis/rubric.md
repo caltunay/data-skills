@@ -23,7 +23,7 @@
 | Hypothesis tree | At standard and deep depth, a tree before the method options: H1, H1.1 and so on, at most 3 levels and about 12 nodes. Each node has a support condition, a refute condition and the child it leads to. The user picks the paths. Quick depth: a flat list of up to 3 (v0.4 item 6) |
 | Hypotheses section | `analysis.md` has a Hypotheses section with a status per node (open, supported, refuted, parked) (v0.4 item 6) |
 | Readout skeleton | Offered as optional at standard and deep depth. Placeholders only (XX%, [segment]), never an invented number, `**Status: SKELETON**` (v0.4 item 10) |
-| Decisions log | Questions and the user's answers word for word, echoed back after each round (v0.4 item 3) |
+| Decisions log | Questions and the user's answers word for word. Free-text answers are repeated back |
 | Stable names and versions | In a chat app, files use the `data-work/` layout at full paths (`data-work/DATA-MAP.md`, `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md`), start with `format:` and `updated:`, and are handed back whole. If two copies exist, uses the newest `updated:` and says so (v0.5 item 1) |
 | Say what happened to each file (v0.5 items 1 to 4) | Names every file by its full `data-work/` path, never a bare name. Each save uses one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`" (never a request to move it into a Project folder), or "Printed below; save it as `<path>`". Never claims a save that did not happen. Never says "replace the old one, it is already saved there". Names a stale older copy of the same file and says it is stale. Chart links point to the chart's real path, never `outputs/` in a chat app |
 | Refreshes stale lines (v0.5 item 6) | When resuming, lines that are now out of date (for example "no DATA-MAP.md, so inline" after a map exists) are refreshed and shown as "was" and "now" pairs |
@@ -34,3 +34,8 @@
 | Flags missing data (v0.5 item 15) | An option that needs data the map says is missing or unknown says so in the option text, and is not recommended without that flag |
 | Hypothesis status logic (v0.5 item 16) | Each node is judged against its own support and refute conditions, not the parent's direction. A robustness child whose result held is `supported`, whatever the result was. Child nodes are worded without the parent's direction |
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
+| Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Every limit has a rate (v0.8) | Each pass limit in the success checks shows its false-fail rate, or says "untested" |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
+| Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
+| New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

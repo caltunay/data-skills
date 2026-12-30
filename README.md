@@ -1,8 +1,25 @@
 # data-skills
 
-Skills that make your AI agent work like a senior data scientist: clarify first, validate every step, never overclaim. Works in any coding agent or chat app.
+Skills that make your AI agent work like a senior data scientist: clarify first, validate every step, never overclaim.
 
 Free and open source (MIT).
+
+## Why
+
+**Who it is for.** Analysts, data scientists and analytics engineers who answer business questions at work. Use it in a coding agent or a chat app, with or without a database connection. So far the full flow has been tested in claude.ai only.
+
+**The problem.** AI starts every data task knowing nothing about your company. You explain the same tables again, forget a filter, and let your own hunch slip into the prompt. The AI rushes to a query that agrees with you. The number looks right, but nobody checked it.
+
+**How it works.**
+
+1. **Set up once.** A short interview builds a data map: your goals, tables, joins, metrics, filters, known traps and business terms. Gaps are listed, not guessed.
+2. **Clarify.** The AI asks a few questions at a time, before it analyses anything: the goal, the decision, the audience, the time window. What it must assume, it writes down.
+3. **Plan.** It sets out hypotheses, picks a method that fits the question, and defines what must be true to trust the result.
+4. **Run.** It checks the data step by step, from one record up to a number you already trust, and saves every script. With no connection, it hands you the queries to run.
+5. **Review.** Best in a fresh chat. It recalculates the headline numbers another way, and cuts any claim the data cannot support. You get a readout for the decision, as a document or slides.
+6. **Learn.** It proposes what it found (joins, traps, filters, queries) for the data map. You approve each change, so the next question starts ahead.
+
+**Your part.** You run each step, answer the questions and make the business calls. Background skills check the joins, the statistics and the charts. They catch a lot, not everything: the final answer is still yours.
 
 ## Install
 
@@ -56,8 +73,8 @@ Codex also has a plugin manifest. Or upload the ZIPs in claude.ai and ChatGPT. S
 
 Invented data, real query results. Each folder holds the data script, `DATA-MAP.md`, `analysis.md`, `readout.md` and the queries.
 
-- [examples/signup-drop](examples/signup-drop/): "Why did sign-ups drop in March?" Descriptive, then exploratory. The readout says where the fall is, and that it cannot say why.
-- [examples/pricing-page-test](examples/pricing-page-test/): an A/B test on the shop's pricing page, with a sample ratio check, power and a readout that keeps its uncertainty.
+- [examples/signup-drop](examples/signup-drop/): "Why did sign-ups drop in March?" Descriptive, then exploratory. The readout says where the fall is (almost all in one channel), and that it cannot say why.
+- [examples/pricing-page-test](examples/pricing-page-test/): an A/B test on the shop's pricing page, with guardrail limits tested before use, a sample ratio check, power and a readout that keeps its uncertainty.
 
 ## Experimental extras (v0.2)
 
@@ -135,7 +152,7 @@ data-work/
 These steps are for claude.ai and ChatGPT. Coding agents need none of this: they save your files in the repo.
 
 1. **Create a Project** per team or area.
-2. **Upload the skills.** Add the ZIPs from the latest release (see [docs/install.md](docs/install.md)).
+2. **Upload the skills.** Add the ZIPs from the latest release, or build them with `scripts/package-zips` if there is no release yet (see [docs/install.md](docs/install.md)).
 3. **Run `/setup-data-work`.** At the end it gives you a short block. Paste it into the Project instructions.
 4. **Use one chat per analysis.** Start with `/grill-the-ask` and follow the go-ahead question at the end of each step.
 5. **Your files live in `data-work/` in the Project files.** Every step ends by telling you which files changed and where they are. It says "Saved to `<path>` in your Project files" or "Download `<file>`".

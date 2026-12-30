@@ -1,5 +1,5 @@
 format: v1
-updated: 2026-04-07 09:00
+updated: 2026-04-08 16:00
 
 # Analysis: why did sign-ups drop in March?
 
@@ -23,9 +23,10 @@ Invented example. Every number below comes from `outputs/results.txt`, produced 
 - Question type: descriptive, then exploratory (the "why" is not reachable with this data)
 - Status: retro done
 - Progress: retro done, 6 data map changes accepted. Readout final.
-- Setup choice: A (ran `/setup-data-work`)
+- Setup choice: setup first
 - Goal link: target, lift monthly sign-ups
-- Files: download
+- Folder: data-work/analyses/2026-04-07-signup-drop/
+- Files: downloads
 
 ## 2. Ask
 
@@ -74,7 +75,7 @@ Method cards: counts and rates; week-on-week with like-for-like periods; segment
 
 ### Success checks
 
-- Monthly sign-ups within 1% of the growth dashboard (1,171 for February).
+- Monthly sign-ups within 1% of the growth dashboard (1,171 for February). Tested before use on January, before the change: the gap was 0.3%.
 - `signup_id` unique in the analysis table.
 - Counts are distinct sign-ups, same filters in both months (card: counts and rates).
 - Full periods compared with full periods (card: week-on-week).
@@ -139,7 +140,7 @@ Each finding: direction, magnitude, uncertainty, claim ceiling applied.
 
 1. **Sign-ups fell.** February 1,175, March 973: down 17.2%. Per day: 41.96 to 31.39, down 25.2%. Exact counts for the months. Ceiling: descriptive ("was").
 2. **The fall was a step, in the week starting 2 March.** Eight full weeks before it ranged from 266 to 325 sign-ups. The four full weeks from 2 March ranged from 209 to 218. Ceiling: descriptive.
-3. **We see the fall concentrated in paid social.** Per day: 15.32 to 5.42, down 64.6%, which is 93.6% of the total fall. The other four channels together: 26.64 to 25.96, down 2.6%. Ceiling: exploratory ("we see", a pattern worth testing). Depends on A4.
+3. **We see the fall concentrated in paid social.** Bridge to the dashboard: its monthly totals fall 17.0% (1,171 to 972). Per day the fall is 25.2%, because March has 3 more days. Per day: 15.32 to 5.42, down 64.6%, which is 93.6% of the total fall. The other four channels together: 26.64 to 25.96, down 2.6%. Ceiling: exploratory ("we see", a pattern worth testing). Depends on A4.
 4. **Platform, country and plan do not add a second pattern.** Mobile shows 93.8% of the fall, but inside paid social both platforms fell (mobile -65.7%, desktop -58.0%), and mobile in other channels moved -8.8% on about 13 sign-ups a day. Paid social is mostly mobile, which explains the platform view. Countries fell by different amounts (GB -33%, DE -21%, FR -9%); with 4 dimensions scanned this is noted, not claimed. Ceiling: exploratory.
 5. **Paid social spend fell in the same week.** About 2,750 to 2,810 a week in February, about 980 to 990 a week from 2 March. Ceiling: descriptive for each series. The match in timing is a lead, not a cause.
 
@@ -152,6 +153,7 @@ Open high-impact assumptions next to these findings: A4.
 ## 7. Review
 
 - Verdict: ready with caveats.
+- Run by the review: every script, from the data folder. Headline figures counted: 5. The chart was rendered and looked at: no label sits on the line.
 - Technical issues: no material issues. Optional checks: (1) confirm A4 with marketing operations; (2) re-run with 2025 data when it exists; (3) the country differences rest on small daily counts and were not tested.
 - Business issues: the ask was "why". The analysis answers "how much, when and where", and says so. The recommendation covers only what was measured.
 - Leadership questions, with answers:
@@ -167,6 +169,8 @@ Open high-impact assumptions next to these findings: A4.
   - was: "Sign-ups fell 17% in March." now: "down 17%. Per day the fall was 25%, because March is three days longer." Why: the total alone understates the fall.
   - was: "The spend cut explains the timing." now: "That timing is a lead worth following, not a proven cause." Why: causal wording with no design.
   - was: "Checks passed: all five rungs of the validation ladder, after one failed rung was fixed." now: "Checks passed: daily series with no gaps or zero days; rungs 1 to 3 on raw rows (...); rung 4 summed the cleaned table and the review recomputed the headline numbers from the raw table, with no gap; ..." Why: the Method line claimed more than ran (v0.3 re-review).
+  - was: "The other four channels together moved by 3%." in the story. now: in the Appendix only. Why: at most 5 headline figures before Caveats (v0.8).
+  - was: "Paid social explains almost all of it" now: "Almost all of the fall is in paid social". Why: "explains" reads as a cause (v0.8).
   - was: a key numbers table with 7 rows. now: 5 rows, the other 2 in the Appendix, and a chart for the weekly step. Why: an exec readout has at most 5 key numbers (v0.3).
 
 ## 8. Retro
@@ -208,49 +212,12 @@ Open high-impact assumptions next to these findings: A4.
 
 ## 11. Scripts
 
-The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt`.
+Every script is its own file in `scripts/`. The code is not copied here. Results are in `outputs/results.txt`. Run all queries from the repo root with `python3 examples/run_queries.py examples/signup-drop`.
 
-### Sign-ups per month (February 1,175; March 973) and per day (41.96; 31.39)
-
-- Source: `signups`, January to March 2026, test accounts out, latest row per `signup_id` (`signups_clean`, built by `q1-3c-clean-view.sql`).
-- Code: `q1-4-aggregates.sql`
-
-```sql
-select
-    signup_month
-  , count(*)                                        as signups
-  , count(distinct signup_date)                     as days_with_signups
-  , round(count(*) * 1.0 / count(distinct signup_date), 2) as signups_per_day
-from
-    signups_clean
-where true
-group by 1
-order by 1
-;
-```
-
-### Paid social per day (15.32 to 5.42) and share of the fall (93.6%)
-
-- Source: `signups_clean`, February and March 2026.
-- Code: `q3-1-scan-channel.sql`. Recomputed from the raw table in `q4-1-review-recompute-from-raw.sql`:
-
-```sql
-select
-    substr(signup_ts, 1, 7)                                                as signup_month
-  , count(distinct signup_id)                                              as signups
-  , count(distinct case when channel = 'paid_social' then signup_id end)   as paid_social_signups
-  , round(count(distinct case when channel = 'paid_social' then signup_id end) * 1.0
-        / count(distinct substr(signup_ts, 1, 10)), 2)                     as paid_social_per_day
-from
-    signups
-where true
-    and is_test = 0
-group by 1
-order by 1
-;
-```
-
-### Reconcile to the growth dashboard (gaps 0.30%, 0.34%, 0.10%)
-
-- Source: `signups_clean` against `dashboard_monthly`. The cleaned count is compared: the dashboard counts sign-ups, not rows, so duplicate rows and test accounts must be out first.
-- Code: `q1-5-reconcile.sql`.
+| script | produces | how to run | data source (table or file, filters, period) |
+|---|---|---|---|
+| `scripts/q1-3c-clean-view.sql` | `signups_clean`, used by the queries below | the command above | `signups`, test accounts out, latest row per `signup_id` |
+| `scripts/q1-4-aggregates.sql` | Sign-ups per month (February 1,175; March 973) and per day (41.96; 31.39) | the command above | `signups_clean`, January to March 2026 |
+| `scripts/q3-1-scan-channel.sql` | Paid social per day (15.32 to 5.42) and share of the fall (93.6%) | the command above | `signups_clean`, February and March 2026 |
+| `scripts/q4-1-review-recompute-from-raw.sql` | The review's recompute of both | the command above | `signups`, raw rows, test accounts out |
+| `scripts/q1-5-reconcile.sql` | Gaps to the growth dashboard (0.30%, 0.34%, 0.10%) | the command above | `signups_clean` against `dashboard_monthly`. The cleaned count is compared, because the dashboard counts sign-ups, not rows |

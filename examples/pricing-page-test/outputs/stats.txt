@@ -1,3 +1,7 @@
+0. Limits tested before use (from January values, before the test)
+   revenue per visitor falls more than 0.50: by chance 13%, catches a true fall of 1.00 87%
+   return rate rises more than 3 points: by chance 4%, catches a true rise of 5 points 88%
+
 1. Sample ratio mismatch (planned 50/50)
    control 3675, variant 3722, expected 3698.5 each
    chi-square = 0.299 (1 df), p = 0.585
@@ -21,11 +25,11 @@
    week 2 minus week 1 = -2.08 points, z = -1.43, p = 0.152
    Same sign in both weeks. The two weeks do not differ clearly.
 
-5. Guardrails (fixed before the test: stop if clearly worse, that is, the whole 95% interval on the bad side)
+5. Guardrails (fixed before the test, each with a size limit)
    revenue per visitor: control 5.17, variant 5.87, difference +0.70, 95% interval -0.14 to +1.54 (normal approximation)
-   pass: not clearly lower
+   pass: within the limit
    return rate (per paid order): control 8.64%, variant 7.64%, difference -1.00 points, 95% interval -4.46 to +2.45
-   pass: not clearly higher
+   pass: within the limit
    average order value (context, not tested): control 43.15, variant 40.68
 
 6. By device. Exploratory: found by slicing, not a result

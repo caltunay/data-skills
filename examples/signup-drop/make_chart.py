@@ -3,7 +3,7 @@
 
 Usage: python3 examples/signup-drop/make_chart.py
 
-Runs queries/q4-2-daily-series-feb-mar.sql (after the clean view in q1-3c) with SQLite and
+Runs scripts/q4-2-daily-series-feb-mar.sql (after the clean view in q1-3c) with SQLite and
 writes outputs/signups-daily-feb-mar.svg.
 """
 import sys
@@ -16,8 +16,8 @@ from run_queries import connect, run_file  # noqa: E402
 
 def main():
     conn = connect(here)
-    run_file(conn, here / "queries" / "q1-3c-clean-view.sql")
-    _, rows = run_file(conn, here / "queries" / "q4-2-daily-series-feb-mar.sql")
+    run_file(conn, here / "scripts" / "q1-3c-clean-view.sql")
+    _, rows = run_file(conn, here / "scripts" / "q4-2-daily-series-feb-mar.sql")
     days = [r[0] for r in rows]
     values = [int(r[1]) for r in rows]
 

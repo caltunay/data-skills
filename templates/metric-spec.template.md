@@ -21,6 +21,8 @@ Fill every line. If a line cannot be filled, write what is missing and who can s
 - Grain and unit: <what is counted, one only>
 - Population: <who is in, who is out>
 - Time rule: <which timestamp, time zone, window, and when a period is final>
+- Equal follow-up: <time every unit gets to reach the later event, and time for it to be reversed, or "not needed">
+- First reading: <earliest date for the first full result, and for a target>
 - Direction: <up is good | up is bad | depends>
 
 ## 3. Data

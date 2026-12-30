@@ -56,6 +56,7 @@ Run all of them on every chart, built or reviewed. Log a fail with the fix.
 10. **Partial periods are marked or cut.** An unfinished last week or month looks like a drop.
 11. **The source and the filters are stated.** One line under the chart: the data, the period, the main filters, and n where it matters.
 12. **Sorted on purpose.** Bars by value, unless the categories have a natural order (time, funnel steps, age bands).
+13. **Looked at.** Render it and look. No legend, label or annotation sits over a data line.
 
 ## Step 3: use the tool file
 
@@ -88,7 +89,7 @@ Excel, Tableau and Power BI always run in hand-over mode. Give numbered steps. T
 
 ## Reviewing a chart
 
-For each chart: name the question it answers, then go down the 12 checks. Report only the fails, each with the fix. If all pass, say "Chart checks pass". Do not invent issues. Do not restyle for taste.
+For each chart: name the question it answers, then go down the 13 checks. Report only the fails, each with the fix. If all pass, say "Chart checks pass". Do not invent issues. Do not restyle for taste.
 
 ## Wording under a chart
 

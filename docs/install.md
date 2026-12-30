@@ -63,7 +63,7 @@ Use the `npx` command and pick Copilot, or copy the skills into the folder Copil
 
 ## claude.ai
 
-1. Get the ZIPs: download them from the latest release on GitHub (one ZIP per skill is attached to every release). Or build them: run `scripts/package-zips`, and one ZIP per skill appears in `dist/`.
+1. Get the ZIPs: download them from the latest release on GitHub (one ZIP per skill is attached to every release). If there is no release yet, build them: run `scripts/package-zips`, and one ZIP per skill appears in `dist/`.
 2. In claude.ai, open Settings, then Capabilities (or Skills), and upload each ZIP.
 3. Upload all of them. The flow skills call the others by name.
 4. Create a Project for your data work. Put your `DATA-MAP.md` in the Project files at `data-work/DATA-MAP.md`.

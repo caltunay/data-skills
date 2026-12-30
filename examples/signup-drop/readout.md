@@ -1,5 +1,5 @@
 format: v1
-updated: 2026-04-07 09:00
+updated: 2026-04-08 16:00
 
 # Readout: sign-ups in March 2026
 
@@ -14,13 +14,13 @@ Sign-ups fell about 17% in March, and almost all of the fall is in one channel, 
 
 ## Sign-ups fell from 1,175 to 973, and the fall arrived as a step in the first week of March
 
-Per day the fall is 25%, because March is three days longer. The chart shows a step down on 2 March, not a slow slide.
+The growth dashboard shows monthly totals, down 17%. Per day the fall is 25%, because March is three days longer. The chart shows a step down on 2 March, not a slow slide.
 
 ![Line chart of daily sign-ups in February and March 2026. The level steps down from about 42 a day to about 31 a day on 2 March, marked with a dashed line, and stays lower.](outputs/signups-daily-feb-mar.svg)
 
-## Paid social explains almost all of it: about two thirds of its sign-ups are gone
+## Almost all of the fall is in paid social, where about two thirds of daily sign-ups are gone
 
-Paid social went from about 15 sign-ups a day to about 5. The other four channels together moved by 3%. Paid social is 94% of the total fall.
+Paid social went from about 15 sign-ups a day to about 5. That is 94% of the total fall. The other channels barely moved.
 
 **The fall is not spread across the business. It sits in one channel.**
 

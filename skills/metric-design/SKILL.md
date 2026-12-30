@@ -25,7 +25,8 @@ Fill one per metric. Ask the user for each line you cannot fill from what they s
 | Formula | Numerator and denominator in words, then in logic. A count, a sum, a rate or a ratio of sums |
 | Grain and unit | What is counted: customers, subscriptions, orders, sessions. One only |
 | Population | Who is in, who is out: test accounts, staff, free plans, cancelled orders, returned orders |
-| Time rule | Which timestamp, which time zone, which window (calendar month, rolling 28 days), and when a period is final |
+| Time rule | Which timestamp and time zone, which window, when a period is final. A later event: every unit gets the same time to reach it, and the same time for it to be reversed |
+| First reading | Earliest date for a first full result and for a target. New events cover users from go-live only, older periods need an extract |
 | Direction | Is up good, bad, or does it depend? |
 | Segments | The cuts it must support (plan, channel, country), and whether segment values are as-at-the-time or current |
 | Owner | The role that decides the definition. A role the user names. Otherwise "to confirm" |
@@ -35,7 +36,9 @@ Fill one per metric. Ask the user for each line you cannot fill from what they s
 
 ## Choices that hide in common metrics
 
-Ask about each one that applies. Give 2 to 4 options and one real recommended default, never a hedge.
+Default to the window, definition or user that metrics, test plans or analyses on file already use, so results stay comparable, and say so. One name per field: match the tracking plan, and update the definition if the plan renames one.
+
+Ask each that applies, with options and one real default.
 
 - **Active:** paid and not cancelled, or used the product in the last N days? Which N?
 - **Churn:** counted on the cancellation request date or the date access ends? Is a pause churn? Is a downgrade churn? Rate over subscribers at the start of the period, or the average?
@@ -77,7 +80,7 @@ State for each guardrail the level that would stop a rollout ("return rate must 
 
 ## Where it goes
 
-- A settled definition belongs in the Metrics and Glossary sections of `DATA-MAP.md`. This skill does not write there. `/setup-data-work` writes it at setup; after that, `/retro-analysis` proposes it and the user approves. Core rule of the `data-map` skill: the map changes only through approved changes, each with a `verified` date and a source.
+- A settled definition belongs in the Metrics and Glossary sections of `DATA-MAP.md`. This skill does not write there: setup, retro or `/wayfinder-data` propose it and the user approves (the `data-map` rule).
 - Inside `/wayfinder-data`, each open choice on a metric card is a decision item.
 - An unsettled choice that work must go ahead with is an assumption. Apply the `assumptions` skill: write it in the table with alternatives and impact.
 

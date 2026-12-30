@@ -1,5 +1,5 @@
 format: v1
-updated: 2026-02-24 09:00
+updated: 2026-02-25 16:00
 
 # Readout: pricing page test, February 2026
 
@@ -46,8 +46,8 @@ Checks passed: split, design held, no early stop, sample size, unit of analysis,
 | Conversion, control | 10.15% (373 of 3,675 visitors) | exact for the test |
 | Conversion, variant | 11.79% (439 of 3,722 visitors) | exact for the test |
 | Effect of the new page | +1.65 points (+16% relative) | 95% interval +0.22 to +3.07 points. p = 0.024 |
-| Revenue per visitor | 5.17 to 5.87, +0.70 | 95% interval -0.14 to +1.54. Not clearly up, not clearly down |
+| Revenue per visitor | 5.17 to 5.87, +0.70 | 95% interval -0.14 to +1.54. Within the limit, not clearly up |
 | Split between arms | 49.7% and 50.3% | planned 50/50. No sign of a mismatch (p = 0.59) |
 | Effect, week 1 | +2.67 points | 95% interval +0.63 to +4.71 |
 | Effect, week 2 | +0.59 points | 95% interval -1.39 to +2.58. The two weeks do not differ clearly (p = 0.15) |
-| Return rate per paid order | 8.64% to 7.64% | 95% interval for the change -4.46 to +2.45 points. Not clearly higher |
+| Return rate per paid order | 8.64% to 7.64% | 95% interval for the change -4.46 to +2.45 points. Within the 3 point limit |

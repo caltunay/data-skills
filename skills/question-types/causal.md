@@ -6,6 +6,7 @@ Pick the method with the causal method selector in this skill's `SKILL.md`. A ra
 
 ## Before any card
 
+- A check that cannot be met is "not met" with the reason. Say before results whether it blocks the claim.
 - **What is the treatment, and when did each unit get it?**
 - **What is the comparison?** Every design is a way to build one. No comparison, no causal claim.
 - **What else changed at the same time?** List it. Ask the user. Do not guess.
@@ -25,7 +26,7 @@ Pick the method with the causal method selector in this skill's `SKILL.md`. A ra
   2. **Placebo date.** Pretend the rollout happened earlier, inside the pre-period. The estimate is near zero.
   3. **Placebo outcome.** An outcome the change could not affect shows no effect. Search for one before you say none exists, including the inputs of the comparison series.
   4. **Other events.** A written list of what else changed for the treated units, checked with the user.
-  5. **Standard errors clustered by unit** (the level the rollout was assigned at). With few units (under about 10), say the interval is rough.
+  5. **Standard errors clustered by unit** (the level the rollout was assigned at). With few units (under about 10), mark this check "not met".
   6. **Staggered rollout** (units treated at different times): do not use one two-way fixed effects number. Compare each treated cohort to not-yet-treated units, or get a specialist.
 - **Common failure:** treated units were chosen because they were already trending differently; only one pre-period, so the trend cannot be checked; row-level standard errors with three regions.
 - **Claim allowed:** "The rollout increased weekly orders in the treated regions by about 4% (95% interval 1% to 7%), assuming the regions would otherwise have followed the comparison regions, as they did in the 12 weeks before."
