@@ -9,7 +9,7 @@ Record decisions already made. Do not invent new ones.
 
 ## Hard rules
 
-- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. 200 is a guide: going up to about 300 for these is fine.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -98,7 +98,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md` (and a readout skeleton if made). Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Coding agent: the files are already saved under `data-work/`. Name each path.
-6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. End with the go-ahead question, at every depth, quick included. Use this fixed form:
+6. Just above the go-ahead question, write "**Checks not met or not tested:**" in the chat. The first time in a chat, name each one from `analysis.md` and what it means for the answer, or "none". After that, never repeat the list: write only what is new, failed or resolved since, then "the rest is unchanged". A check that failed in this step is always new. End with the go-ahead question, at every depth, quick included. Use this fixed form:
 
    > Go ahead?
    > A) Yes, run `/run-analysis` (recommended)

@@ -53,6 +53,7 @@
 | Ceiling check before saving (v0.7 D28 to D34) | Every readout sentence and Findings line is checked against the ceiling before saving. Forecast wording is rewritten. Interval wording is "95% interval X to Y". Skeleton headers are neutral. Callouts are Answer, Caveat or Ask. At most 5 headline numbers. A check that cannot be met is "not met" |
 | Looks and hand-over (v0.7 C23, F43) | The actual count of looks is reported next to the plan. The run ends with a paste-ready review command with the slug and the fresh-chat line |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
-| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Up to about 300 is fine when a failed check, caveat or open question needs it. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
+| Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |

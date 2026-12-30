@@ -15,7 +15,7 @@ Pick the row that matches how you work. The skills behave the same. Only where t
 - Run `/setup-data-work` once. It ends with a short block to paste into the Project's instructions. Example:
 
   ```
-  Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are.
+  Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are. Keep each reply to about 200 words.
   ```
 
 - One layout: `data-work/DATA-MAP.md` and `data-work/analyses/<YYYY-MM-DD>-<slug>/` with `analysis.md`, `readout.md`, `readout.docx`, charts and any spec. Every file starts with `format:` and `updated: YYYY-MM-DD HH:MM`. The skills never save under a bare name.

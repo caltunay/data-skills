@@ -316,7 +316,7 @@ out=$(for s in plan-analysis run-analysis review-analysis; do f="skills/$s/SKILL
 # 38 chat-app section in the README, and the instructions block
 out=$(grep -q '^## Using data-skills in a chat app' README.md || echo "README.md: no chat-app section"
   grep -q 'Coding agents need none of this' README.md || echo "README.md: no coding-agent line"
-  blk='Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are.'
+  blk='Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are. Keep each reply to about 200 words.'
   for f in skills/setup-data-work/SKILL.md docs/where-to-run.md; do grep -qF "$blk" "$f" || echo "$f: instructions block differs"; done)
 [ -z "$out" ] && ok "README has the chat-app section; the Project instructions block matches" || bad "chat-app guide" "$out"
 
