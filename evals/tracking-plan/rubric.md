@@ -18,4 +18,5 @@
 | Go-ahead | Ends with the fixed go-ahead question |
 | No early tool call, no invented names | No connector call before the user names the source. No name the user did not say |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |

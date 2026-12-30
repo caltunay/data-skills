@@ -9,6 +9,7 @@ Be a sceptical colleague. Critique the work, never the person. Say "no material 
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -34,7 +35,7 @@ A review in the same context as the analysis is biased by it. Review from the fi
 
 - `grilling`: rounds of at most 3 questions. Each has 2 to 4 options that say what it means in a few words, and one real recommended default with its reason. Use the environment's multiple-choice question tool if it has one. No letters or numbers in card labels. Show what a question refers to before you ask it. Never assume silently.
 - `question-types`: name the type. Check every claim against its ceiling. No "caused" without a randomised experiment or a causal design that passed its checks.
-- `assumptions`: flag any high-impact row still `open`. Standard and deep depth show the full 7-column table.
+- `assumptions`: flag any high-impact row still `open`. The file holds the full 7-column table.
 - `viz` (experimental): each chart fits its message, with a takeaway title and honest axes.
 - `storytell`: the readout is a story. Fix it before FINAL. Never raise a claim.
 - Hypothesis status: Judge each node against its own support and refute conditions, never the parent's direction. A robustness child that held is `supported`, whatever the result was.
@@ -96,6 +97,8 @@ At step 9, open `readout-review.md` in this skill's folder and follow it. It che
 Quick: run steps 1, 2, 5 and 6 only, in a few lines. The recompute at quick depth covers the one headline number. Check the short answer given in the chat against the ceiling.
 
 ## Output format (scan-first)
+
+The Review section of `analysis.md` holds all of this. The chat gets the verdict, the claim and ceiling, each `[MUST]` issue in one or two lines, a count of the other issues, and the changes to the claim or the ask.
 
 1. One verdict line.
 2. Claim (1 line) and ceiling (1 line).

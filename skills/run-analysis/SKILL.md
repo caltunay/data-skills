@@ -9,6 +9,7 @@ Build from the spec. Trust nothing until it has climbed the ladder.
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -43,7 +44,7 @@ When you stop, say what you are waiting for and set the Progress line, for examp
 - `data-map`: read it before writing queries. Flag stale or contradicted entries, then ask.
 - `viz` (experimental): one message per chart, the takeaway as its title, honest axes.
 - `storytell`: the readout is a story. Never raise a claim to make it cleaner.
-- `assumptions`: ask, or add a row. Standard and deep depth show the full 7-column table.
+- `assumptions`: ask, or add a row. The file holds the full 7-column table.
 
 ## Steps
 
@@ -159,5 +160,5 @@ The goal is met: the floor and the ladder are complete for the depth, the succes
 - Do not jump to the final query.
 - Do not clean data silently.
 - Do not leave a placeholder (XX%, [segment]) in a draft readout.
-- When you stop for an answer, log it word for word in Decisions and echo it back before you carry on.
+- When you stop for an answer, log it word for word in Decisions before you carry on.
 - Do not stop between steps unless you are waiting for a paste or an answer.

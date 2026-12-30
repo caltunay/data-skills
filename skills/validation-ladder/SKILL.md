@@ -45,7 +45,7 @@ A rung that compares the analysis table with the frame or query it was built fro
 - **Actual:** the real result.
 - **Pass or fail:** a mismatch is a finding, not noise. Find the cause before moving up.
 
-Log the floor and each rung in `analysis.md` under Results, in the ladder log table. In chat, print the same table.
+Log the floor and each rung in `analysis.md` under Results, in the ladder log table. In chat, say how many checks passed, then list every check that did not.
 
 ## Depth
 
