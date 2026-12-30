@@ -45,3 +45,4 @@ Score each case pass or fail.
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
+| Rules, traps and terms | Unless the user already gave them or stops early, asks for mandatory filters, known data traps and business terms, and writes them to Rules, Gotchas and Glossary. A term with no agreed meaning goes in Open gaps |

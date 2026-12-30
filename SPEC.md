@@ -6,7 +6,7 @@ v0.2 adds the experimental skills in section 20. v0.3 is a fix pass from a full 
 
 - Repo: `caltunay/data-skills`
 - License: MIT, unless an upstream license we borrow from requires otherwise.
-- Pitch: *Skills that make your AI agent work like a senior data scientist: clarify first, validate every step, never overclaim. Works in any coding agent or chat app.*
+- Pitch: *Skills that make your AI agent work like a senior data scientist: clarify first, validate every step, never overclaim.* The README "Why" section holds the longer version.
 - Install: `npx skills add caltunay/data-skills`, or upload ZIPs in claude.ai and ChatGPT.
 
 The name "datafolx" is reserved for a separate future product. Do not use it anywhere in this repo.
@@ -406,7 +406,7 @@ Rounds of max 3 questions. Partial answers are fine; the map grows through retro
 6. **Goals:** the mission, the north star metric, the target metrics and the horizon of each (this quarter, this year, 3 years). Written to the Goals section.
 7. **Funnels:** the main funnels: each step, the event or table that marks it, and the step definition. Written to the Funnels section.
 8. **Key queries:** 3 to 5 reusable queries, what each returns and when to use it, and the SQL itself, in the team's conventions and checked against the columns the map knows. Written to the Key queries section as SQL text.
-9. **Rules:** mandatory filters (test accounts, cancelled orders, time zones). **Access mode is tested (v0.8):** for attached or Project files, open the file; "connected" if the session can read it and run code on it, "hand-over" only when that fails.
+9. **Rules, traps and terms:** mandatory filters (test accounts, cancelled orders, time zones), known data traps (Gotchas) and business terms (Glossary), in one round of 3 questions. **Access mode is tested (v0.8):** for attached or Project files, open the file; "connected" if the session can read it and run code on it, "hand-over" only when that fails.
 10. **Conventions:** "Does your team have SQL or Python conventions? If not, I'll use sqlstyle.guide and PEP 8."
 11. **How you work (where the files live):** "A) One repo with a folder per project. B) A repo per project. C) A team repo. D) Chat Projects." Recorded in the map under Ways of working. Skills look for `data-work/` in the current folder, then upward. A team map can sit above project maps: the nearest map wins for conflicts, and the skill says which map it read. For chat apps, recommend one Project per team or area and one chat per analysis (section 7.8).
 12. **Git policy (coding agents only):** commit `outputs/` or not (default: not). No git advice in chat apps.

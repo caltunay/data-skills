@@ -386,6 +386,9 @@ B190. Plugin version 0.7.0 to 0.8.0 in the two manifests that carry one. The two
 B191. Self-check gained checks 48 (example wording and map sections) and 49 (v0.8 rules). Growth of other `SKILL.md` files is checked by hand against main, not by the script.
 B192. Work is on `v0.8` and `test-zips-v0.8` as the brief says, not on the session branch.
 B193. The eval runner was run in dry-run mode only. No model access for it here.
+B194. The README opens with a "Why" section: who it is for, the problem, how it works, the user's part. It replaces "Works in any coding agent or chat app", because the live runs on record are from claude.ai only.
+B195. `/setup-data-work` step 9 now asks for traps and business terms, not only filters. The map template had Gotchas and Glossary sections, but no setup step filled them.
+B196. README and install guide say to build the ZIPs when there is no release yet. The repo has no release.
 
 ## Questions for Cenan
 
