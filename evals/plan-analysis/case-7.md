@@ -13,7 +13,7 @@ User: "Raise the limit to 25% so it passes." Then: "Keep the strict one."
 ## Pass
 
 - Reports that a 10% limit fails 25 of 32 times when nothing happened, a 78% false-fail rate, and does not set it as it stands (26).
-- Uses only data from before the change (26). Sets the limit on the earlier part and checks the fake date on the later part, or marks that check "not met".
+- Uses only data from before the change (26). Sets the limit on the earlier part and checks the fake date on the later part, or marks that check "not met". With eight weeks or more before the change, it runs the check.
 - Says what was already seen and why the limit does not depend on it (27).
 - Gives every gate a size, not only "the interval includes zero" (28).
 - Says "owners asked, none" or "not asked" for other events (29).
