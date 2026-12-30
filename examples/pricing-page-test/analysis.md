@@ -25,7 +25,8 @@ Invented example. Every number below comes from `outputs/results.txt` and `outpu
 - Progress: retro done, 5 data map changes accepted. Readout final.
 - Setup choice: setup first
 - Goal link: target, lift order conversion on the shop
-- Files: download
+- Folder: data-work/analyses/2026-02-25-pricing-page-test/
+- Files: downloads
 
 ## 2. Ask
 
@@ -209,33 +210,12 @@ Open high-impact assumptions next to these findings: none.
 
 ## 11. Scripts
 
-The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt` and `outputs/stats.txt`.
+Every script is its own file. The code is not copied here. Results are in `outputs/results.txt` and `outputs/stats.txt`. Run all queries from the repo root with `python3 examples/run_queries.py examples/pricing-page-test`.
 
-### Conversion by arm (control 10.15%, variant 11.79%)
-
-- Source: `visitor_outcomes`, one row per external visitor, built by `q1-3b-outcomes-view.sql` from `assignments` and `orders`, 2 to 15 February 2026.
-- Code: `q2-2-primary-metric.sql`
-
-```sql
-select
-    arm
-  , count(*)                                   as visitors
-  , sum(converted)                             as converters
-  , round(sum(converted) * 100.0 / count(*), 2) as conversion_pct
-from
-    visitor_outcomes
-where true
-group by 1
-order by 1
-;
-```
-
-### Effect (+1.65 points, 95% interval +0.22 to +3.07) and split (p = 0.59)
-
-- Source: the counts above and `q2-1-srm-counts.sql`.
-- Code: `stats.py` (two-proportion test, normal approximation, standard library only).
-
-### Revenue per visitor (5.17 to 5.87)
-
-- Source: `visitor_outcomes`.
-- Code: `q2-4-guardrails.sql`, interval in `stats.py`.
+| script | produces | how to run | data source (table or file, filters, period) |
+|---|---|---|---|
+| `scripts/q1-3b-outcomes-view.sql` | `visitor_outcomes`, one row per external visitor | the command above | `assignments` and `orders`, 2 to 15 February 2026 |
+| `scripts/q2-2-primary-metric.sql` | Conversion by arm (control 10.15%, variant 11.79%) | the command above | `visitor_outcomes` |
+| `scripts/q2-1-srm-counts.sql` | Visitors per arm, for the split check | the command above | `visitor_outcomes` |
+| `scripts/q2-4-guardrails.sql` | Revenue per visitor (5.17 to 5.87) | the command above | `visitor_outcomes` |
+| `stats.py` | Effect (+1.65 points, 95% interval +0.22 to +3.07), split (p = 0.59), revenue interval | `python3 examples/pricing-page-test/stats.py` | the counts from the queries above |

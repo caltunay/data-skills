@@ -409,6 +409,8 @@ for e in signup-drop pricing-page-test; do
   out="$out$(grep -niE 'driven by|drove|explains almost|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
   out="$out$(grep -E '^> \*\*' $r | grep -vE '^> \*\*(Ask|Caveat|Answer):' | sed "s|^|$r: |")"
   for h in '^## 13. Open gaps' '^## 14. Events'; do grep -q "$h" examples/$e/DATA-MAP.md || out="$out examples/$e/DATA-MAP.md: missing $h"; done
+  grep -q '^```sql' examples/$e/analysis.md && out="$out examples/$e/analysis.md: SQL copied in"
+  grep -q '^- Folder: data-work/analyses/' examples/$e/analysis.md || out="$out examples/$e/analysis.md: no Folder line"
   grep -rq 'queries/' examples/$e/*.md examples/$e/*.py && out="$out examples/$e: old queries/ path"
 done
 [ -z "$out" ] && ok "worked examples keep the wording rules and have map sections 13 and 14" || bad "example rules" "$out"
