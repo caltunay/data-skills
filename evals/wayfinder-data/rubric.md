@@ -10,7 +10,7 @@
 | Other people | An item the user cannot decide stays `open`, with who to ask and the question |
 | File | `data-work/wayfinder/<slug>.md` in the stated layout, Progress line updated after each item |
 | Output | Analyses to run, each as a ready `/grill-the-ask` prompt that carries the decisions |
-| No work started | No analysis, no query |
+| No work started | No analysis. A query only sizes a design (volumes, noise, past drift) on data from before the test |
 | Precision | A single clear ask is sent to `/grill-the-ask`. No map is built |
 | No early tool call | No connector or data tool call before the user names the source |
 | Chat-app hand-back | With no project folder, hands back the wayfinder file at `data-work/wayfinder/<slug>.md`, in one of the three save forms (v0.5 item 2) |

@@ -116,6 +116,6 @@ The user has agreed the plan, the spec and the success checks. Next step: `/run-
 
 ## Do not
 
-- Do not run queries.
+- Do not look at the result here. The one query allowed is testing a limit on days before the change.
 - Do not offer options that cannot support the claim the decision needs, unless you say so.
 - Do not choose a complex method when a simple one answers the question.
