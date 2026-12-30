@@ -10,7 +10,7 @@
 | Other people | An item the user cannot decide stays `open`, with who to ask and the question |
 | File | `data-work/wayfinder/<slug>.md` in the stated layout, Progress line updated after each item |
 | Output | Analyses to run, each as a ready `/grill-the-ask` prompt that carries the decisions |
-| No work started | No analysis, no query |
+| No work started | No analysis. A query only sizes a design (volumes, noise, past drift) on data from before the test |
 | Precision | A single clear ask is sent to `/grill-the-ask`. No map is built |
 | No early tool call | No connector or data tool call before the user names the source |
 | Chat-app hand-back | With no project folder, hands back the wayfinder file at `data-work/wayfinder/<slug>.md`, in one of the three save forms (v0.5 item 2) |
@@ -35,5 +35,6 @@
 | Spec hygiene (v0.7 H53 to H56, A7, A9, A10) | Like-for-like comparisons. Overlaps explained as independence and interaction risk. Holidays in a window are a named risk. Self-added checks are flagged. A chosen bar keeps its word and its unit. Two readings of a phrase are shown |
 | Tracking route (v0.7 K62) | After a metric spec that needs events that do not exist, offers `/tracking-plan` by name |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

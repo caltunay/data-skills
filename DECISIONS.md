@@ -378,6 +378,9 @@ B182. The long `run-or-hand-over` restatements and the save and stale-copy lines
 B183. `run-analysis`: "Ask, do not assume" and four "Do not" lines repeated the grilling and hard rules, so they were removed. The repeated hypothesis rule in step 6 was removed (it is in "Rules from the disciplines").
 B184. `plan-analysis`: the worked H1 example in step 2 was removed to make room. The rule it showed stays.
 B185. Item 29 ("asked, or not asked") and item 30 sit in the `plan-analysis` success checks and the causal method card. Item 31 is in plan and run.
+B197. Five fixes came from a full v0.8 run on the sign-up example, one model playing both sides, not in claude.ai (SPEC 26.9). Each is its own commit.
+B198. The set-and-check split was tried on the sign-up data: a limit of 4 a day from the first 4 weeks fails 13% of the time by chance, and the fake date in the next 4 weeks gives 1.9. Eight weeks is enough to split. Numbers B194 to B196 are used in PR 8.
+B199. Four more fixes came from a run with three separate agents: skill runner, analyst and reviewer (SPEC 26.9). Replies had been 270 to 770 words, and the review 1,460. The 200 word target is a judgement, not tested on users. A re-run with the short replies left the unmet checks and a 1 in 5 false alarm out of the chat, so plan, run and review now have a fixed "Checks not met or not tested" line.
 B186. Examples: the pricing test guardrails got size limits (0.50 revenue per visitor, 3 points return rate) with false alarm rates worked out in `stats.py` from stated January values. The results do not change. These are new limits on an invented test, not a change to real past rules.
 B187. Examples: `make_chart.py` and `stats.py` still pointed at the old `queries/` folder and failed. Fixed. The sign-up data map had a broken table row. Fixed.
 B188. Sign-up readout: the "other channels moved 3%" figure moved to the Appendix to keep 5 headline figures.

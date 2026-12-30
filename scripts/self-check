@@ -409,6 +409,8 @@ for e in signup-drop pricing-page-test; do
   out="$out$(grep -niE 'driven by|drove|explains almost|95% sure|would have added|pass, adapted' $r | sed "s|^|$r:|")"
   out="$out$(grep -E '^> \*\*' $r | grep -vE '^> \*\*(Ask|Caveat|Answer):' | sed "s|^|$r: |")"
   for h in '^## 13. Open gaps' '^## 14. Events'; do grep -q "$h" examples/$e/DATA-MAP.md || out="$out examples/$e/DATA-MAP.md: missing $h"; done
+  grep -q '^```sql' examples/$e/analysis.md && out="$out examples/$e/analysis.md: SQL copied in"
+  grep -q '^- Folder: data-work/analyses/' examples/$e/analysis.md || out="$out examples/$e/analysis.md: no Folder line"
   grep -rq 'queries/' examples/$e/*.md examples/$e/*.py && out="$out examples/$e: old queries/ path"
 done
 [ -z "$out" ] && ok "worked examples keep the wording rules and have map sections 13 and 14" || bad "example rules" "$out"
@@ -419,6 +421,14 @@ for s in setup-data-work grill-the-ask plan-analysis run-analysis review-analysi
   f=skills/$s/SKILL.md
   n=$(awk '/^## Before you save/{on=1;next} on&&/^## /{on=0} on&&/^- /{c++} END{print c+0}' $f)
   [ "$n" -ge 1 ] && [ "$n" -le 8 ] || out="$out$f: Before you save block missing or over 8 lines ($n)
+"
+done
+for s in setup-data-work grill-the-ask plan-analysis run-analysis review-analysis retro-analysis wayfinder-data tracking-plan improve-code; do
+  grep -q 'Keep each chat message to about 200 words' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no message length rule
+"
+done
+for s in plan-analysis run-analysis review-analysis; do
+  grep -q 'Checks not met or not tested:' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no unmet checks line
 "
 done
 for s in run-analysis review-analysis wayfinder-data; do

@@ -9,6 +9,7 @@ Be a sceptical colleague. Critique the work, never the person. Say "no material 
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -34,7 +35,7 @@ A review in the same context as the analysis is biased by it. Review from the fi
 
 - `grilling`: rounds of at most 3 questions. Each has 2 to 4 options that say what it means in a few words, and one real recommended default with its reason. Use the environment's multiple-choice question tool if it has one. No letters or numbers in card labels. Show what a question refers to before you ask it. Never assume silently.
 - `question-types`: name the type. Check every claim against its ceiling. No "caused" without a randomised experiment or a causal design that passed its checks.
-- `assumptions`: flag any high-impact row still `open`. Standard and deep depth show the full 7-column table.
+- `assumptions`: flag any high-impact row still `open`. The file holds the full 7-column table.
 - `viz` (experimental): each chart fits its message, with a takeaway title and honest axes.
 - `storytell`: the readout is a story. Fix it before FINAL. Never raise a claim.
 - Hypothesis status: Judge each node against its own support and refute conditions, never the parent's direction. A robustness child that held is `supported`, whatever the result was.
@@ -97,6 +98,8 @@ Quick: run steps 1, 2, 5 and 6 only, in a few lines. The recompute at quick dept
 
 ## Output format (scan-first)
 
+The Review section of `analysis.md` holds all of this. The chat gets the verdict, the claim and ceiling, each `[MUST]` issue in one or two lines, a count of the other issues, and the changes to the claim or the ask.
+
 1. One verdict line.
 2. Claim (1 line) and ceiling (1 line).
 3. Issues, most important first, as many as earned, up to 8. Fewer is fine. Each issue:
@@ -119,7 +122,7 @@ Quick: run steps 1, 2, 5 and 6 only, in a few lines. The recompute at quick dept
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Scripts run, not only read (or the exception named)?
 - Headline figures counted and every chart looked at?
@@ -140,7 +143,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md`, `readout.md`, `readout.docx`, `readout.pptx` if chosen, and `data-work/DATA-MAP.md` if the slide pack choice was saved. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`. For a pasted analysis with no `analysis.md`, the chat review is the output: create no files unless asked.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Coding agent: the files are already saved under `data-work/`. Name each path.
-6. End with the go-ahead question, at every depth, quick included. Use this fixed form:
+6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. Ask the slide pack question first, if it is due. End with the go-ahead question, at every depth, quick included. Use this fixed form:
 
    > Go ahead?
    > A) Yes, run `/retro-analysis` (recommended)

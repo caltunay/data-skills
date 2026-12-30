@@ -9,6 +9,7 @@ Build from the spec. Trust nothing until it has climbed the ladder.
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -43,7 +44,7 @@ When you stop, say what you are waiting for and set the Progress line, for examp
 - `data-map`: read it before writing queries. Flag stale or contradicted entries, then ask.
 - `viz` (experimental): one message per chart, the takeaway as its title, honest axes.
 - `storytell`: the readout is a story. Never raise a claim to make it cleaner.
-- `assumptions`: ask, or add a row. Standard and deep depth show the full 7-column table.
+- `assumptions`: ask, or add a row. The file holds the full 7-column table.
 
 ## Steps
 
@@ -61,7 +62,7 @@ Set status `running`. Number the steps in the Progress line (step 1 of 10, and s
    Quick depth: the same checks in compact form, one small query each, results in one table. In hand-over mode, batch the checks into numbered groups so the user pastes once per group, not once per query.
 2. **Build** the analysis table from the spec, using the tool file in `shaping-data` for the tool in use. Save every script as its own file in `scripts/` in the analysis folder (see "Scripts are files" below), numbered (`q1-1-one-entity.sql`, `q1-2-one-entity-day.sql`, and so on).
 3. **Climb the ladder, rungs 1 to 4.** Before each rung, write the expected result. Run the check. Write the actual and pass or fail. Rungs 2 to 4 test the data, not only the aggregation: recompute from raw rows or with a separate query that does not use the analysis table or the frame it was built from, and compare. A fail means find the cause before going up. If the fix needs a choice (for example, a rule for duplicates), propose it, add an assumption row, and ask.
-4. **Run the method.** Open the `question-types` file for the question type and load the method card named in the plan. Apply every item under "Checks that must pass" and log each as pass or fail in Results. If a check fails, the claim allowed drops: say to what. Explain a failed check: which way it would push the estimate, and that it does not show there was no effect.
+4. **Run the method.** Open the `question-types` file for the question type and load the method card named in the plan. Apply every item under "Checks that must pass" and log each as pass or fail in Results. A limit with no false-fail rate is tested first, on days before the change, or logged "untested", never pass. If a check fails, the claim allowed drops: say to what. Explain a failed check: which way it would push the estimate, and that it does not show there was no effect.
 5. **Reconcile (rung 5).** Compare the headline number to the trusted number from the plan. Say which count is compared (raw or cleaned) and why: a trusted number made before your cleaning matches the raw count. Compute the gap and compare it with the stated tolerance. Above tolerance: record rung 5 as fail, do not report the number as final, and test likely causes one small check at a time. Never explain a gap with an untested story.
 6. **Write findings.** Each finding gets direction, magnitude, uncertainty, and the claim ceiling applied. Update the status of every hypothesis the finding touches in the Hypotheses section (`supported`, `refuted`, `open` or `parked`), and name the result that shows it. Never `supported` or `refuted` without a result. Tell the user which statuses changed. Update assumption statuses as evidence arrives. List high-impact rows still `open` beside the findings. A causal hypothesis whose causal checks failed stays `open`: what was shown is its own observation node in the plan. When the window or unit differs from the dashboard the reader sees, give both numbers and why, in a sentence or two.
 7. **Write the Scripts section.** In the "Scripts" section of `analysis.md`, list each script that produces a headline number, a check or a chart: its path in `scripts/`, one line on what it produces, how to run it, and the data source (table or file, filters, period). The code lives in the script files, not in `analysis.md`.
@@ -107,7 +108,7 @@ Show aggregates by default. Ask before saving row-level data anywhere. Put chart
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Scripts run as files, and each headline number traced to one?
 - Headline figures counted and listed, 5 at most before Caveats?
@@ -131,7 +132,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md`, `readout.md`, `readout.docx` and the charts. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Coding agent: the files are already saved under `data-work/`. Name each path.
-6. End with the go-ahead question, at every depth, quick included. Use this fixed form:
+6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. End with the go-ahead question, at every depth, quick included. Use this fixed form:
 
    > Go ahead?
    > A) Yes, run `/review-analysis` (recommended)
@@ -159,5 +160,5 @@ The goal is met: the floor and the ladder are complete for the depth, the succes
 - Do not jump to the final query.
 - Do not clean data silently.
 - Do not leave a placeholder (XX%, [segment]) in a draft readout.
-- When you stop for an answer, log it word for word in Decisions and echo it back before you carry on.
+- When you stop for an answer, log it word for word in Decisions before you carry on.
 - Do not stop between steps unless you are waiting for a paste or an answer.

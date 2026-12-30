@@ -25,7 +25,8 @@ Invented example. Every number below comes from `outputs/results.txt`, produced 
 - Progress: retro done, 6 data map changes accepted. Readout final.
 - Setup choice: setup first
 - Goal link: target, lift monthly sign-ups
-- Files: download
+- Folder: data-work/analyses/2026-04-07-signup-drop/
+- Files: downloads
 
 ## 2. Ask
 
@@ -211,49 +212,12 @@ Open high-impact assumptions next to these findings: A4.
 
 ## 11. Scripts
 
-The code behind each headline number. Every query file is in `scripts/`; results are in `outputs/results.txt`.
+Every script is its own file in `scripts/`. The code is not copied here. Results are in `outputs/results.txt`. Run all queries from the repo root with `python3 examples/run_queries.py examples/signup-drop`.
 
-### Sign-ups per month (February 1,175; March 973) and per day (41.96; 31.39)
-
-- Source: `signups`, January to March 2026, test accounts out, latest row per `signup_id` (`signups_clean`, built by `q1-3c-clean-view.sql`).
-- Code: `q1-4-aggregates.sql`
-
-```sql
-select
-    signup_month
-  , count(*)                                        as signups
-  , count(distinct signup_date)                     as days_with_signups
-  , round(count(*) * 1.0 / count(distinct signup_date), 2) as signups_per_day
-from
-    signups_clean
-where true
-group by 1
-order by 1
-;
-```
-
-### Paid social per day (15.32 to 5.42) and share of the fall (93.6%)
-
-- Source: `signups_clean`, February and March 2026.
-- Code: `q3-1-scan-channel.sql`. Recomputed from the raw table in `q4-1-review-recompute-from-raw.sql`:
-
-```sql
-select
-    substr(signup_ts, 1, 7)                                                as signup_month
-  , count(distinct signup_id)                                              as signups
-  , count(distinct case when channel = 'paid_social' then signup_id end)   as paid_social_signups
-  , round(count(distinct case when channel = 'paid_social' then signup_id end) * 1.0
-        / count(distinct substr(signup_ts, 1, 10)), 2)                     as paid_social_per_day
-from
-    signups
-where true
-    and is_test = 0
-group by 1
-order by 1
-;
-```
-
-### Reconcile to the growth dashboard (gaps 0.30%, 0.34%, 0.10%)
-
-- Source: `signups_clean` against `dashboard_monthly`. The cleaned count is compared: the dashboard counts sign-ups, not rows, so duplicate rows and test accounts must be out first.
-- Code: `q1-5-reconcile.sql`.
+| script | produces | how to run | data source (table or file, filters, period) |
+|---|---|---|---|
+| `scripts/q1-3c-clean-view.sql` | `signups_clean`, used by the queries below | the command above | `signups`, test accounts out, latest row per `signup_id` |
+| `scripts/q1-4-aggregates.sql` | Sign-ups per month (February 1,175; March 973) and per day (41.96; 31.39) | the command above | `signups_clean`, January to March 2026 |
+| `scripts/q3-1-scan-channel.sql` | Paid social per day (15.32 to 5.42) and share of the fall (93.6%) | the command above | `signups_clean`, February and March 2026 |
+| `scripts/q4-1-review-recompute-from-raw.sql` | The review's recompute of both | the command above | `signups`, raw rows, test accounts out |
+| `scripts/q1-5-reconcile.sql` | Gaps to the growth dashboard (0.30%, 0.34%, 0.10%) | the command above | `signups_clean` against `dashboard_monthly`. The cleaned count is compared, because the dashboard counts sign-ups, not rows |

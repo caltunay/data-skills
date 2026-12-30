@@ -61,7 +61,7 @@ Method facts:
 
 When two seem to fit:
 
-- Only one treated unit: not 2. Go to 4.
+- Only one treated unit: 4, when there are several similar untreated units and a long pre-period. Otherwise 2 against a comparison series. Its clustered-error check is then "not met", so it gives the size of the gap, not a cause.
 - Units got the treatment by a score cut-off: not 2. Go to 3.
 - Units chose the treatment themselves (they installed, opted in, upgraded): not 2. Go to 6, 7 or 9.
 - A randomised nudge exists but the question is about the thing it nudges: 6, not 1.

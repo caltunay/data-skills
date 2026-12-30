@@ -11,6 +11,7 @@ Experimental (v0.2).
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own code or `DATA-MAP.md` count as said by the user.
 - Never run the user's code against a source the user has not named. Once the user has attached the data or named the source in this chat, running the checks is part of the job: do not stop to ask first (see "Prove equivalence").
@@ -103,7 +104,7 @@ Keep bug fixes, choices and behaviour-preserving changes apart, so each can be c
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Old and new code both shown?
 - Equivalence checks run, or marked not yet verified?

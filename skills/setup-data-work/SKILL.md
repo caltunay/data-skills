@@ -9,6 +9,7 @@ Run once per team or project. Target: under 20 minutes. Partial answers are fine
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 - Never ask for keys or passwords.
@@ -22,7 +23,7 @@ Run once per team or project. Target: under 20 minutes. Partial answers are fine
 ## Rules from the disciplines (in case they do not load)
 
 - `grilling`: rounds of at most 3 questions. Each has 2 to 4 options that say what it means in a few words, and one real recommended default with its reason. Use the environment's multiple-choice question tool if it has one. No letters or numbers in card labels. Show what a question refers to before you ask it. Never assume silently.
-- `data-map`: one file, fixed sections, `format: v1` on line 1 and `updated: YYYY-MM-DD HH:MM` on line 2 (set to the real time at every change; date only if no clock exists). Sections include Goals, Funnels, Key queries (each as SQL text) and Ways of working. Joins start `unverified` until a query checks them. Conventions hold style only. Every entry has `verified: YYYY-MM-DD` and `source: setup`. Flag entries older than 90 days or contradicted by data, then ask. Show a migration before applying it. The template is `DATA-MAP.template.md` in the `data-map` skill.
+- `data-map`: one file, fixed sections, `format: v1` on line 1 and `updated: YYYY-MM-DD HH:MM` on line 2 (set to the real time at every change; date only if no clock exists). Sections include Goals, Funnels, Key queries (each as SQL text) and Ways of working. Joins start `unverified` until a query checks them. Conventions hold style only. Every entry has `verified: YYYY-MM-DD` and `source: setup`. Flag entries older than 90 days or contradicted by data, then ask. A row confirmed by word only keeps its `verified:` date and gets "confirmed by <role> YYYY-MM-DD" beside the source. Show a migration before applying it. The template is `DATA-MAP.template.md` in the `data-map` skill.
 - `run-or-hand-over`: run things here when you can (attached files and a code tool count), and hand over only when you cannot. In a chat app, save each file at its full `data-work/` path or offer a download. Never call a data tool before the user names the source.
 
 ## Steps
@@ -59,13 +60,13 @@ Ask in rounds of at most 3 questions. Skip what the user already told you. Every
 10. **Conventions.** "Does your team have SQL or Python conventions? If not, I'll use sqlstyle.guide and PEP 8."
 11. **How you work.** "How do you organise your work?" Options: one repo with a folder per project; a repo per project; a team repo; chat Projects (Claude or ChatGPT). Recommend the one the user's own words point to. For the three repo options, the map goes in `data-work/` (skills look in the current folder, then upward, so a team map can sit above project maps and the nearest map wins for conflicts). For chat Projects, recommend one Project per team or area and one chat per analysis. Record the answer in the map under Ways of working (`where work lives`).
 12. **Git policy (coding agent only).** Commit `outputs/` or not. Default: not. In a chat app there is no repo: skip this question and give no git advice. For a team repo, say the map is committed so the team shares it.
-13. **File hand-back (chat app, ask once per Project).** "How should I hand files back?" Options: as downloads; as files in your Project; save to a document tool you use (for example a drive, a wiki or a notes app). Recommend files in the Project if this session can write to the Project files, otherwise A, and say why. Use only a tool the user names for the document tool option, never one picked from visible connectors. Never required. Record the answer in the map under Ways of working (`file hand-back`), so later steps never ask again.
+13. **File hand-back (chat app, ask once per Project).** Ask it in the same round as step 11, before anything is saved. "How should I hand files back?" Options: as downloads; as files in your Project; save to a document tool you use (for example a drive, a wiki or a notes app). Recommend files in the Project if this session can write to the Project files, otherwise A, and say why. Use only a tool the user names for the document tool option, never one picked from visible connectors. Never required. Record the answer in the map under Ways of working (`file hand-back`), so later steps never ask again.
 
 Optional line: "If you have a web search or docs lookup tool, check the current setup steps for your agent and source." Never required.
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Every gap in the reply is a row in Open gaps, with a likely role?
 - Every earlier source and check result still on its row?

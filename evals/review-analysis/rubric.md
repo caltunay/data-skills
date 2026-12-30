@@ -50,5 +50,6 @@
 | Binaries rebuilt, slide pack checked (v0.7 E39, E40) | `readout.docx` and `readout.pptx` are rebuilt from the final text, or marked stale. The slide pack is checked against its rules |
 | Says which analysis, status stays true (v0.7 E41, E42) | Says which analysis it picked and why. "How to resume" and "Next step" match the status |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

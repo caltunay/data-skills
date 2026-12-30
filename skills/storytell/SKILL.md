@@ -100,7 +100,7 @@ Offered at the end of `/review-analysis` as one card: "Also make a slide pack?" 
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Every number is in `readout.md` or `analysis.md`?
 - No sentence stronger than the readout?

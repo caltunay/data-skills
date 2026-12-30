@@ -15,10 +15,11 @@ Second, asks that need a design and no data yet: "design an A/B test for the new
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or wayfinder file count as said by the user.
 - **Never resolve an item silently.** An item is `decided` only when the user chose it, or said "you choose" and you told them what you chose.
-- This step runs no analysis and no query. It maps decisions.
+- This step maps decisions and answers no question. The one query allowed sizes a design: volumes, noise and past drift, on data from before the test.
 
 ## Start (every flow step)
 
@@ -131,7 +132,7 @@ Example ready prompt: `/grill-the-ask Monthly churn rate for the subscription ap
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
 - Items the user did not choose are not marked `decided`?
 - Every number is the user's, the map's or a shown calculation?
@@ -165,4 +166,4 @@ Every item is decided or waits on a named role, and the analyses to run are list
 - Do not start any of the analyses.
 - Do not invent owners, teams or deadlines.
 - Do not turn one clear data question into a map. Send it to `/grill-the-ask`. A single design item is not a map either: take the fast path.
-- Do not run any test or query. A spec says what to run.
+- Do not run the test or read its result. A spec says what to run.

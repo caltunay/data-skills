@@ -997,4 +997,17 @@ The change is always shown. The run ends with the go-ahead question, with open c
 - Each behaviour change has an eval case or rubric row.
 - Self-check covers the v0.8 rules. Plugin version 0.8.0. The skill count stays 22.
 
-Not tested: a live run of v0.8 in claude.ai, a coding-agent run of `/tracking-plan` that adds real calls, and an eval run with a model (dry run only).
+### 26.9 Fixes from the first full v0.8 run
+
+- Plan and wayfinder may run one kind of query: testing a limit or sizing a design, on data from before the change or test.
+- A fake date limit is set on the earlier part of the period before the change and checked on the later part. Too few days to split: "not met".
+- "Before you save" is checked against the saved file. A limit with no false-fail rate is "untested", never a pass.
+- An old map row confirmed by word only keeps `verified:` and gets "confirmed by <role> YYYY-MM-DD" beside the source.
+- Example `analysis.md` files list scripts without code and have a Folder line. Self-check tests both.
+- Chat messages are about 200 words, code excluded. Full tables live in the files. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes always stay in the chat. This replaces older text that printed full tables or echoed every answer in chat.
+- Plan, run and review name every unmet or untested check in one line above the go-ahead question. The 200 words may be passed for this.
+- The fake date check needs eight weeks before the change. The chat quotes the worst false-fail rate over every window length tried.
+- One treated unit: synthetic control if several similar untreated units and a long pre-period exist, otherwise difference-in-differences for the size of the gap only.
+- Setup asks for the file hand-back before it saves.
+
+Not tested: a live run of v0.8 in claude.ai, `/tracking-plan` in a real product repo (one run on a toy app passed), and an eval run with a model (dry run only).

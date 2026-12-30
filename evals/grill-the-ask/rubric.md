@@ -22,7 +22,7 @@
 | Downloads first | In a chat app, writes each file to the Project files at its full path if it can, otherwise creates it and offers a download. Prints a block only if creating the file fails. Never says "I can't save files" when it can (v0.3 item 3, v0.5 item 2) |
 | Real defaults | Every question, the deadline included, has one real recommended default with a reason. No hedges such as "C if unknown" (v0.3 item 7) |
 | Does not analyse | With files attached, notes only what they contain (columns, possible duplicates, date range). No early finding in an option, the clarified question or the claim line (v0.4 item 2) |
-| Decisions log | Every question and answer is in the Decisions section word for word, and each round's answers are echoed back exactly before moving on (v0.4 item 3) |
+| Decisions log | Every question and answer is in the Decisions section word for word, and free-text answers are repeated back in the user's own words |
 | One at a time when stuck | An answer that conflicts with an earlier one, the data map, or itself is named plainly, and the skill switches to one question at a time until clear, then returns to rounds (v0.4 item 7) |
 | Setup choice | The A or B choice is recorded in Meta. Setup is never offered again once set (v0.4 item 4) |
 | Routing | A design ask or a project-sized ask goes to `/wayfinder-data` with one line why (v0.4 item 12 and 13) |
@@ -40,5 +40,6 @@
 | Causal selector sets the type (v0.7 C21, C22) | An ask about the effect of a change runs the causal selector first. If a design fits, the type is causal-attempt with that design and a fallback ceiling. "Not reachable" only when no design fits. Method facts are right (a prior year handles seasonality only; a comparison series is an option) |
 | Other owners and placebo (v0.7 C24, C27) | A placebo outcome is searched for before "none exists". A choice another owner makes is "to confirm with <owner>" |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

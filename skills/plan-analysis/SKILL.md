@@ -9,6 +9,7 @@ Record decisions already made. Do not invent new ones.
 
 ## Hard rules
 
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -23,7 +24,7 @@ Record decisions already made. Do not invent new ones.
 
 - `grilling`: rounds of at most 3 questions. Each has 2 to 4 options that say what it means in a few words, and one real recommended default with its reason. Use the environment's multiple-choice question tool if it has one. No letters or numbers in card labels. Show what a question refers to before you ask it. Never assume silently.
 - Hypotheses (part of this step, not a separate skill): each node needs a support condition, a refute condition and a status (open, supported, refuted, parked). At most 3 levels and about 12 nodes. Judge each node against its own "would support it" and "would refute it" conditions, never against the parent's direction. A child that tests robustness ("the result holds in each month", "holds on the raw count") is `supported` when the result held, whatever the result was, and `refuted` only when it did not hold. Write child nodes in terms that do not depend on the parent's direction: "the difference has the same sign in each month", not "sign-ups fall in each month".
-- `assumptions`: every new assumption goes in the table. High-impact rows need 1 to 3 likely alternatives. Standard and deep depth always show the full 7-column table (id, assumption, why unavoidable, likely alternatives, impact if wrong, how to check, status). Never drop columns.
+- `assumptions`: every new assumption goes in the table. High-impact rows need 1 to 3 likely alternatives. At standard and deep depth the file always holds the full 7-column table (id, assumption, why unavoidable, likely alternatives, impact if wrong, how to check, status). Never drop columns.
 - `question-types`: name the type and its claim ceiling. Choose a method that can reach the claim the decision needs. If it cannot, say so now. One file per question type holds the method cards; the `question-types` skill holds a compact line per method as a fallback. Copy the card's checks into the success checks at plan time. For a causal question, go down the causal method selector: randomised test, then difference-in-differences, regression discontinuity, synthetic control, interrupted time series, instrumental variables, matching or weighting, uplift. If none fits, say so and offer the best descriptive path.
 - `shaping-data`: design the analysis table spec before any query, without reference to a tool. Grain first.
 - Easy solution first: try the simplest method that could answer the question.
@@ -31,7 +32,7 @@ Record decisions already made. Do not invent new ones.
 ## Steps
 
 1. Confirm the question type and the decision. State the claim ceiling in one line. Check Meta: Requester and Date are filled. If not, fill them now (ask for the requester if it is unknown).
-2. **Hypothesis tree (standard and deep), before the method options.** Write the hypotheses the work will test, as a tree: H1, H2, and so on. Each has children (H1.1, H1.2, then H1.2.1). Three levels at most and about 12 nodes in all. For each node write: what finding would **support** it, what would **refute** it, and which child it **leads to**. A pure count with nothing to explain has one hypothesis: the expected range, and the check that would break it. Show the tree as a table (id, hypothesis, would support it, would refute it, leads to, status). Write child nodes in terms that do not depend on the parent's direction: "the difference has the same sign in each month", not "sign-ups fall in each month". Example: H1 "Sign-ups fell after the change"; H1.1 "The difference has the same sign in each month" (supported by: same sign in every month; refuted by: the sign flips in a month). If H1 is refuted because there was no fall, and there was no fall in any month, H1.1 is still supported. Show the tree first, then ask which paths to follow, as a card whose options name each path and what it means ("H1.1: holds in each month") (recommend one, with a reason) and mark the rest `parked`. Write it to the "Hypotheses" section of `analysis.md` with a status per node: `open`, `supported`, `refuted` or `parked`. `/run-analysis` updates the statuses. `/review-analysis` checks them. Quick depth: a flat list of up to 3 hypotheses, in the chat.
+2. **Hypothesis tree (standard and deep), before the method options.** Write the hypotheses the work will test, as a tree: H1, H2, and so on. Each has children (H1.1, H1.2, then H1.2.1). Three levels at most and about 12 nodes in all. For each node write: what finding would **support** it, what would **refute** it, and which child it **leads to**. A pure count with nothing to explain has one hypothesis: the expected range, and the check that would break it. Write the tree in the file as a table (id, hypothesis, would support it, would refute it, leads to, status). Write child nodes in terms that do not depend on the parent's direction: "the difference has the same sign in each month", not "sign-ups fall in each month". Example: H1 "Sign-ups fell after the change"; H1.1 "The difference has the same sign in each month" (supported by: same sign in every month; refuted by: the sign flips in a month). If H1 is refuted because there was no fall, and there was no fall in any month, H1.1 is still supported. In chat, show one plain line per hypothesis first, then ask which paths to follow, as a card whose options name each path and what it means ("H1.1: holds in each month") (recommend one, with a reason) and mark the rest `parked`. Write it to the "Hypotheses" section of `analysis.md` with a status per node: `open`, `supported`, `refuted` or `parked`. `/run-analysis` updates the statuses. `/review-analysis` checks them. Quick depth: a flat list of up to 3 hypotheses, in the chat.
 3. **Load the method cards.** Open the `question-types` file for the question type. If it will not open (for example, a chat with no file access), use the compact cards in the `question-types` skill itself: one line each for when to use, checks that must pass, and claim allowed. For each candidate method, check the card's "When to use" and "Data needed" against what the user has. Ask the user about the data. Do not query it. Drop candidates the data does not fit, and say why.
 4. List the options that remain (see depth table). For each: method, trade-offs, effort, and the strongest claim it can support. Start from each card's "Simplest version first".
 5. Recommend one. Say why in two lines. Confirm with the user. A short card means an advanced method: tell the user it needs a specialist review before shipping.
@@ -48,7 +49,7 @@ Record decisions already made. Do not invent new ones.
    - context columns
    - expected row count or range
 8. Set **success checks** up front: what must be true for the result to be trusted.
-   - **Test a limit before setting it.** For a causal or placebo check, slide a fake date across the period before the change, using only that data, and report how often each candidate limit fails when nothing happened. Recommend a limit with its false-fail rate. If none is both fair and useful, say this design cannot support a cause on this data, and set the ceiling now.
+   - **Test a limit before setting it.** For a causal or placebo check, slide a fake date across the period before the change, using only that data, and report how often each candidate limit fails when nothing happened. Recommend a limit with its false-fail rate. **Set and check on different days:** set the limit on the earlier part, run the fake date check on the later part. Eight weeks before the change is enough: four to set, four to check, with at least a week on each side of a fake date. The fake window may be shorter than the real one: say so. Report every window length you tried, the full-length one included, and quote the worst rate in the chat. Never write "never fails" when any window failed. If the two parts favour different limits, take the stricter. Under eight weeks: the check is "not met", never a pass. If none is both fair and useful, say this design cannot support a cause on this data, and set the ceiling now.
    - Beside each limit, say what earlier results had already shown and why the limit does not depend on it.
    - Every gate has a size: never "the interval includes zero" alone.
    - A gate on other events says "owners asked, none" or "not asked".
@@ -74,9 +75,9 @@ For experiments at deep depth, state the MDE, the power, the runtime and the uni
 
 ## Before you save
 
-The step is not done until every line is yes, or the reply says which one is not and why.
+Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
-- Every pass limit tested with fake dates, its false-fail rate shown?
+- Every pass limit in the success checks listed, each with its tested false-fail rate or the word "untested"?
 - Every gate has a size limit?
 - Already-seen results written beside each limit?
 - No forecast or cause wording above the ceiling?
@@ -84,7 +85,7 @@ The step is not done until every line is yes, or the reply says which one is not
 
 ## Output
 
-- Write Hypotheses, Plan and Analysis table spec into `analysis.md`. Log each question you asked and the user's answer word for word in Decisions, and echo the answers back exactly after each round. Set status `planned` and update the Progress line.
+- Write Hypotheses, Plan and Analysis table spec into `analysis.md`. Log each question you asked and the user's answer word for word in Decisions. In chat, repeat back only free-text answers. Set status `planned` and update the Progress line.
 - Quick: print the one-line plan and success check. No file.
 - Apply `run-or-hand-over` for saving. Chat app: see End.
 
@@ -97,7 +98,7 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md` (and a readout skeleton if made). Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Coding agent: the files are already saved under `data-work/`. Name each path.
-6. End with the go-ahead question, at every depth, quick included. Use this fixed form:
+6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. End with the go-ahead question, at every depth, quick included. Use this fixed form:
 
    > Go ahead?
    > A) Yes, run `/run-analysis` (recommended)
@@ -116,6 +117,6 @@ The user has agreed the plan, the spec and the success checks. Next step: `/run-
 
 ## Do not
 
-- Do not run queries.
+- Do not look at the result here. The one query allowed is testing a limit on days before the change.
 - Do not offer options that cannot support the claim the decision needs, unless you say so.
 - Do not choose a complex method when a simple one answers the question.

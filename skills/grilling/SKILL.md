@@ -73,7 +73,7 @@ In chat, say "test plan" for an experiment or evaluation spec and "metric defini
 - **Flag options that need missing data.** When an option depends on something the data map says is missing or unknown, say so in the option: "Sign-ups per visitor (needs the visit marker; the map says it is unknown)". Do not recommend such an option without that flag. Prefer an option the data can support, and say why.
 - Mark the default "(recommended: reason)". No hedges such as "recommended if you have one", "TBC", "C if unknown", "depends" or "your call". If you know little, recommend the safest option for the decision. A goal link defaults to the goal whose metric matches the ask.
 - If an answer conflicts with an earlier one, contradicts the data map, or does not make sense, say so plainly ("This does not fit X because Y"). Switch to one question at a time until it is clear. Then return to rounds.
-- After each round, echo the user's answers back exactly, in their own words, before moving on. Never paraphrase: "this week" is not "later".
+- After each round, in chat, repeat back only free-text answers, in the user's own words. A picked option needs no echo. Never paraphrase: "this week" is not "later".
 - Do not analyse while grilling. Never early findings, and no observed pattern in an option.
 - If the user says "you choose", take the recommended default and record it as an assumption.
 - If the user answers only some questions, ask the rest next round. Do not guess.

@@ -50,7 +50,7 @@ Example: comparing a 31-day month with a 28-day month moves a monthly total by a
 - Write the assumption in the same turn it is made. Never after.
 - Update status when evidence arrives. Keep the row, do not delete it.
 - When results are reported, list every high-impact row still `open` next to the findings.
-- Depth: quick uses an inline list (one line per assumption). Standard uses the full 7-column table. Deep uses the full 7-column table with alternatives for every high-impact row, and a check for each.
+- Depth (in the file): quick uses an inline list (one line per assumption). Standard uses the full 7-column table. Deep uses the full 7-column table with alternatives for every high-impact row, and a check for each.
 
 ## Names and sources
 
