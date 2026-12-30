@@ -26,7 +26,7 @@ Outside the flow, stay silent if there is no map. Read it before writing queries
 
 Every entry has `verified: YYYY-MM-DD` and `source: setup` or `source: analyses/<YYYY-MM-DD>-<slug>`. New entries use `setup` or the dated analysis folder. An old source written another way is matched to a folder by slug and `verified:` date. No match on both: keep its name and add "(folder not found)". Never turn an analysis source into `setup`. An edit never removes a recorded check result or replaces the source that recorded a value: add the new answer beside it, with who said it and when. `verified:` changes only when something was checked, never as a side effect of an unrelated answer.
 
-- Older than 90 days: say so and ask whether it still holds before relying on it.
+- Older than 90 days: say so and ask whether it still holds before relying on it. One question can cover many rows. **Confirmed by word only:** keep `verified:`, add "confirmed by <role> YYYY-MM-DD" beside the source, and do not ask again for 90 days.
 - Contradicted by data (a trusted number does not reconcile, a key is not unique): say so, show the evidence, ask.
 - Never silently fix or drop an entry.
 
