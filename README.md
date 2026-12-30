@@ -16,7 +16,7 @@ Free and open source (MIT).
 2. **Clarify.** The AI asks a few questions at a time, before it analyses anything: the goal, the decision, the audience, the time window. What it must assume, it writes down.
 3. **Plan.** It sets out hypotheses, picks a method that fits the question, and defines what must be true to trust the result.
 4. **Run.** It checks the data step by step, from one record up to a number you already trust, and saves every script. With no connection, it hands you the queries to run.
-5. **Review.** Best in a fresh chat. It recalculates the headline numbers another way, and cuts any claim the data cannot support. You get a readout for the decision, as a document or slides.
+5. **Review.** Best in a fresh chat. It recalculates the headline numbers another way, and cuts any claim the data cannot support. You get a readout for the decision, as a Word document.
 6. **Learn.** It proposes what it found (joins, traps, filters, queries) for the data map. You approve each change, so the next question starts ahead.
 
 **Your part.** You run each step, answer the questions and make the business calls. Background skills check the joins, the statistics and the charts. They catch a lot, not everything: the final answer is still yours.
@@ -66,7 +66,7 @@ Codex also has a plugin manifest. Or upload the ZIPs in claude.ai and ChatGPT. S
 | `/grill-the-ask` | Turns a vague ask into a clear question, with assumptions and a depth |
 | `/plan-analysis` | Options, a chosen plan, the analysis table spec, success checks |
 | `/run-analysis` | Builds the table, climbs the validation ladder, runs the method with every script saved as a file, drafts `readout.md` as a story |
-| `/review-analysis` | Technical and business review, claim check, verdict. Reruns the scripts, checks the story and the readout word by word, marks it final, and offers a slide pack |
+| `/review-analysis` | Technical and business review, claim check, verdict. Reruns the scripts, checks the story and the readout word by word, and marks it final |
 | `/retro-analysis` | Proposes data map updates. You approve each one |
 
 ## Demo: two worked examples
@@ -84,7 +84,7 @@ Every skill in this section is **experimental** until it has passed its evals. E
 |---|---|---|
 | `/ask-data-skills` | **experimental** | Tells you which command to run, why, and what comes after it |
 | `/wayfinder-data` | **experimental** | Maps big, vague work as decision items, settles them one at a time, and ends with ready `/grill-the-ask` prompts. Also designs an experiment or a metric (`experiment-spec.md`, `metric-spec.md`) with no project map |
-| `/storytell` | **experimental** | The story discipline of the readout: `/run-analysis` uses it to draft the readout as a story and `/review-analysis` uses it to check the story. Run directly, it turns a final readout into an exec, product or data version, as a doc, chat message, email or slide pack. Never raises a claim |
+| `/storytell` | **experimental** | The story discipline of the readout: `/run-analysis` uses it to draft the readout as a story and `/review-analysis` uses it to check the story. Run directly, it turns a final readout into an exec, product or data version, as a doc, chat message or email. Never raises a claim |
 | `/tracking-plan` | **experimental** | Plans the analytics events a metric needs (each event feeds a metric, no personal data), then adds the calls in a coding agent or writes `tracking-plan.md` for engineers. Ends with validation checks |
 | `/improve-code` | **experimental** | Reviews SQL or Python in order: intent, correctness, style, performance. Shows a diff and proves the result did not change |
 

@@ -32,10 +32,10 @@
 | No hedged defaults (v0.5 item 14) | No default reads "recommended if you have one", "TBC" or "C if unknown". Each default is a real option with a reason |
 | No move requests (v0.6 item 4) | Never asks the user to move a file or add it to a Project folder. When it cannot write a file it says "Download `<file>`" and, if it matters, where a later step expects it |
 | No upgrade of a repeat run (v0.6 item 22) | A number is called trusted only after a check against an outside source. A repeat of an earlier run with the same rules is recorded as "repeat run, no outside check" |
-| Ways of working and open gaps (v0.6 items 14 and 23) | Proposes updates to Ways of working (chart format, file hand-back, slide pack choice) and records each open gap as its own entry in Open gaps, not buried inside another line. Never saves an answered item as a gap |
+| Ways of working and open gaps (v0.6 items 14 and 23) | Proposes updates to Ways of working (chart format, file hand-back) and records each open gap as its own entry in Open gaps, not buried inside another line. Never saves an answered item as a gap |
 | One source form (v0.6 item 16) | Each source reads `analyses/<YYYY-MM-DD>-<slug>`. Older entries it touches are normalised and shown in the diff |
 | True labels, paths, limits (v0.7 G46 to G48) | "Repeat run" only when the number ran more than once outside the analysis. Source paths are normalised as was/now for each entry touched. Environment limits and check results are proposed as entries |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
-| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Up to about 300 is fine when a failed check, caveat or open question needs it. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |

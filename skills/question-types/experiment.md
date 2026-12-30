@@ -37,6 +37,25 @@ Ceiling: a valid randomised test supports a causal claim for the tested populati
 - **Runtime:** fixed in advance, at least one full weekly cycle.
 - **A/A test** where the setup is new: do two identical arms show no difference?
 
+## Decision rule (go or no-go)
+
+Use this for any "should we ship, stop or roll back?" question, before anyone sees the result.
+
+1. **Ask first:** "Was a rule for this decision agreed before anyone saw results? What was it, word for word, and where is it written?" If yes, use it as it is.
+2. **A size worth having is not a pass mark.** "2 points would be worth shipping" names the effect that matters (the MDE). It does not say "the measured lift must be 2 or more": a change with a true lift of exactly 2 points misses that mark half the time. Put a pass mark on the measured number only when the user says that was the rule.
+3. **No agreed rule:** propose the default below, and say you are proposing it. Log it as an assumption: "decision rule proposed now, not agreed before the test".
+
+   | verdict | when |
+   |---|---|
+   | Clear yes | the 95% interval is clear of no change, and the best estimate is at or above the size worth having |
+   | Clear no | the whole interval is below the size worth having |
+   | Not settled | anything else |
+
+   A guardrail that is clearly worse blocks shipping whatever the verdict. Keep these three names: "met" and "not met" are for the checks on the test, not for the page or feature. With no size worth having, ask for one. If nobody knows, compare with no change only, and say so.
+4. **Agree now what "not settled" leads to:** ship to most and hold a group back, run longer, or hold. Recommend from the cost of each wrong call and how easy the change is to undo.
+5. **Show the odds:** how often each verdict comes up if the true effect is nothing, the size worth having, and 1.5 times that size. Say it as "out of 100 tests like this one, about N would come out as a clear yes", then the table if it helps. Missing "clear yes" is mostly "not settled", so a true effect of just that size is rarely called a "no".
+6. **Never change the rule after the result.** Give the rule's verdict and what the evidence shows as two lines. If they point different ways, say so. "Not settled" is never worded as "don't ship" or "it failed": say what is clear, what is not, and the action agreed in step 4.
+
 ## Reporting
 
 Give direction, magnitude and uncertainty: "Variant raised conversion by 0.4 points (95% interval 0.1 to 0.7)." Then say whether the size is practically meaningful, in money or customers per month.
@@ -48,6 +67,7 @@ Give direction, magnitude and uncertainty: "Variant raised conversion by 0.4 poi
 
 ## Not allowed
 
+- "Don't ship: it missed the 2 point bar." (when the interval includes 2 points: the verdict is "not settled")
 - "No effect." (when underpowered)
 - "The variant works for mobile users." (found after slicing)
 - "This will add 2M a year." (extrapolation without stated assumptions)

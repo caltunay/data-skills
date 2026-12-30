@@ -9,7 +9,7 @@ Run once per team or project. Target: under 20 minutes. Partial answers are fine
 
 ## Hard rules
 
-- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. 200 is a guide: going up to about 300 for these is fine.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 - Never ask for keys or passwords.
@@ -29,6 +29,8 @@ Run once per team or project. Target: under 20 minutes. Partial answers are fine
 ## Steps
 
 Ask in rounds of at most 3 questions. Skip what the user already told you. Every question has a real recommended default with its reason, even a free-text one (for example, "Recommended: start with the 3 tables you used last week, because the map grows through retros"). Never "recommended if you have one" or "TBC".
+
+**Two rounds are always asked** before the map is saved, unless the user already answered or stops early: rules, traps and terms (step 9); then conventions, how you work and file hand-back (steps 10, 11 and 13; a coding agent asks the git policy, step 12, in place of the hand-back). A default is not a substitute for asking. Never call a round the last one while either is still unasked.
 
 0. **Setup mode. Always first, before touching any tool.** Ask "How do you want to set up your data map?" with these options: just fill the gaps (only when a map exists; first and recommended when the user names no new data); connect (I list the data tools you have connected and you pick one or none); describe it in your own words; paste a schema (table list, CREATE statements, dbt file or doc); a mix. Wait for the answer.
    - If the user's own message already makes the mode clear (for example, they pasted a schema, or said connectors are blocked), say in one line which mode you understood and continue. Never work the mode out from the connectors you can see.
@@ -71,6 +73,7 @@ Optional line: "If you have a web search or docs lookup tool, check the current 
 
 Check each line against the saved file, not from memory. The step is not done until every line is yes, or the reply says which one is not and why.
 
+- Asked, or already answered: rules, traps, terms, SQL and Python style, where work lives, and file hand-back (chat app) or git policy (coding agent)?
 - Every gap in the reply is a row in Open gaps, with a likely role?
 - Every earlier source and check result still on its row?
 - Access mode tested on each file, not assumed?
@@ -78,9 +81,9 @@ Check each line against the saved file, not from memory. The step is not done un
 
 ## Output
 
-1. Write `data-work/DATA-MAP.md` (full path) from the template (`updated:` line set to now). Fill what you know. Joins go in with check status `unverified` unless a query in this session checked them. Leave unknown sections as empty tables. Date every new entry today, with `source: setup`. **`verified:` changes only when something was checked.** An answer to a question (a dialect, an access mode) updates that answer, not the `verified:` date of unrelated rows. Read the clock right before you write `updated:`. **Answered is recorded, never a gap:** every Ways of working item the user answered (where work lives, file hand-back, slide pack choice) is written with the user's answer. Before you save, compare each Ways of working row with the answers given in this session. Never write "gap" or "unknown" for something the user answered.
+1. Write `data-work/DATA-MAP.md` (full path) from the template (`updated:` line set to now). Fill what you know. Joins go in with check status `unverified` unless a query in this session checked them. Leave unknown sections as empty tables. Date every new entry today, with `source: setup`. **`verified:` changes only when something was checked.** An answer to a question (a dialect, an access mode) updates that answer, not the `verified:` date of unrelated rows. Read the clock right before you write `updated:`. **Answered is recorded, never a gap:** every Ways of working item the user answered (where work lives, file hand-back) is written with the user's answer. Before you save, compare each Ways of working row with the answers given in this session. Never write "gap" or "unknown" for something the user answered.
 2. Coding agent with a repo: add `data-work/analyses/*/outputs/` to `.gitignore` unless the user chose to commit outputs. Chat app: skip this. No git advice in a chat app.
-3. Chat app: also write the **Project instructions block** (see End).
+3. **Instructions block.** Chat app: also write the Project instructions block (see End). Coding agent: offer to put the same block, word for word, under a `## Data work` heading in the project's agent file, so every later session follows it. Use the file that is there (`CLAUDE.md` or `AGENTS.md`). With neither, offer to create the one this agent reads (`CLAUDE.md` for Claude Code, `AGENTS.md` for most others). **Ask first, and show the lines.** Never overwrite the file or change its other lines: add to the end, and skip a line that is already there. If the user says no, move on.
 4. Show a short summary of what is still missing, as a list. Only real gaps go on it, never an item the user answered. **One list of gaps:** every gap named in the reply is a row in Open gaps (gap, what is unknown, who can answer, verified, source). "Who can answer" is a likely role, never blank and never "gap". `/grill-the-ask` and `/wayfinder-data` read that section and flag any option that depends on a gap.
    **Environment limits.** When a step finds that a tool is missing in this environment (for example a query engine), record it under Ways of working with the fallback used, so later steps do not retry.
 5. **Name stale files and analyses in the Project.** Stale means unused: first check whether the map or an analysis still points to the file, or whether it fits a source marked "(folder not found)". If so, list it as "possible source, keep". Otherwise write "`<path>` is older than `<path>` (updated X vs Y)" with both full paths; a file at the Project root is written "`<name>` (Project root)".
@@ -91,7 +94,7 @@ Check each line against the saved file, not from memory. The step is not done un
 - Chat app: end the output with a short block to paste into the Project's instructions, in a fenced block, for example:
 
   ```
-  Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are.
+  Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are. Keep each reply to about 200 words.
   ```
 
   Use these words exactly. Then walk the user through the chat-app steps in 3 to 5 short lines: 1) Paste the block into the Project instructions. 2) Use one chat per analysis, starting with `/grill-the-ask`. 3) Files live in `data-work/` in the Project files, and every step says which files changed and where they are. 4) If the app cannot save to the Project, it says "Download `<file>`". Attach it to a later chat when a step needs it. Never move files into Project folders. 5) Old files outside `data-work/` are stale. Add a line for the document tool if the user named one. When they start another Project on the same data, they carry over `data-work/DATA-MAP.md` and this block.

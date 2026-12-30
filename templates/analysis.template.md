@@ -38,6 +38,13 @@ Five lines. Every step updates them. A fresh chat or a colleague can pick up fro
 - Constraints:
 - Deadline:
 
+### Agreed up front
+
+What was agreed before anyone saw results, word for word: decision rule, metric, window, population, exclusions, what must not get worse. Every step keeps to it. A changed item keeps its old row.
+
+| item | what was agreed (word for word) | who, when, where written | status (agreed, assumed, or changed YYYY-MM-DD before or after results) |
+|---|---|---|---|
+
 ## 3. Assumptions
 
 | id | assumption | why unavoidable | likely alternatives (1-3) | impact if wrong | how to check | status |

@@ -9,7 +9,7 @@ The data map should get better with every analysis. This is not a memory dump.
 
 ## Hard rules
 
-- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. Go over 200 when these need it.
+- **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. 200 is a guide: going up to about 300 for these is fine.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 
@@ -38,7 +38,7 @@ The data map should get better with every analysis. This is not a memory dump.
    - a **convention** the team settled (style only: SQL, Python, naming)
    - a **funnel** (each step, its event or table, the step definition) or a **key query** (what it returns and when to use it) that the next analyst would reuse. Propose additions to the Funnels and Key queries sections. Save each key query as SQL text (the exact query from the Scripts section, in the team's SQL conventions, with its columns checked against the Tables section), with what it returns and when to use it. A description alone is not a key query. Keep key queries to 3 to 5 in total
    - a **trusted number** only after a check against an outside source. A repeat of an earlier run with the same rules is recorded as "repeat run, no outside check", never as a trusted number, and never upgraded. State in the entry what the outside source was. **Labels must be true for this run.** Use "repeat run" only when the number was run more than once outside the analysis. Otherwise write "one run plus review recompute, no outside check".
-   - a **way of working** that this run settled or changed: chart format (SVG or PNG), how files are handed back, the slide pack choice. Propose an update to Ways of working.
+   - a **way of working** that this run settled or changed: chart format (SVG or PNG), how files are handed back. Propose an update to Ways of working.
    - an **environment limit** this run found (a missing tool, a time-zone check result): propose it as an entry, a limit under Ways of working with the fallback used, a check result under Gotchas or Rules, with the check that showed it.
    - an **open gap** this run left (for example, the scope of a target is unclear): propose it as its own row in Open gaps, with what is unknown and who can answer, so the next `/grill-the-ask` or `/wayfinder-data` asks about it. Never leave a gap buried inside another line.
    - a join that this run **checked** by query: propose changing its status from `unverified` to `checked`, with what the query found

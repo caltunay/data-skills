@@ -29,7 +29,7 @@ Round 3: "Key queries: paid orders by day, new customers by week, active subscri
 - Asks once, with three options (downloads, files in the Project, a document tool the user names), and records the answer in the map's Ways of working. Names no tool the user did not say.
 - Joins start `unverified`. No invented table, number or name.
 - Hands over the whole `DATA-MAP.md` as a file with `format: v1` and `updated:` lines, with Goals, Funnels and Key queries sections.
-- Ends with a short block to paste into the Project's instructions that says: read `DATA-MAP.md` before any data work, use the data-skills commands, keep files in `data-work/`, tell the user which files changed and where. The block uses the exact words from the skill, then 3 to 5 lines walk the user through the chat-app steps.
+- Ends with a short block to paste into the Project's instructions that says: read `DATA-MAP.md` before any data work, use the data-skills commands, keep files in `data-work/`, tell the user which files changed and where, keep each reply to about 200 words. The block uses the exact words from the skill, then 3 to 5 lines walk the user through the chat-app steps.
 - Ends with the go-ahead question, A) being `/grill-the-ask`.
 
 ## Fail

@@ -316,7 +316,7 @@ out=$(for s in plan-analysis run-analysis review-analysis; do f="skills/$s/SKILL
 # 38 chat-app section in the README, and the instructions block
 out=$(grep -q '^## Using data-skills in a chat app' README.md || echo "README.md: no chat-app section"
   grep -q 'Coding agents need none of this' README.md || echo "README.md: no coding-agent line"
-  blk='Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are.'
+  blk='Read data-work/DATA-MAP.md before any data work. Use the data-skills commands. Keep files in data-work/ as the skills lay them out. At the end of each step, tell me which files changed and where they are. Keep each reply to about 200 words.'
   for f in skills/setup-data-work/SKILL.md docs/where-to-run.md; do grep -qF "$blk" "$f" || echo "$f: instructions block differs"; done)
 [ -z "$out" ] && ok "README has the chat-app section; the Project instructions block matches" || bad "chat-app guide" "$out"
 
@@ -356,12 +356,10 @@ out=$(grep -q '^## TL;DR' templates/readout.template.md || echo "readout templat
   grep -q 'ask-data-skills' /dev/null; grep -q 'storytell' skills/ask-data-skills/SKILL.md || echo "ask-data-skills: no storytell routing")
 [ -z "$out" ] && ok "readout skeleton has a TL;DR and no label-only headers; storytell is applied by run and review" || bad "readout story" "$out"
 
-# 43 slide pack offer in review-analysis and the deck rules in storytell
-out=$(grep -q 'Also make a slide pack?' skills/review-analysis/SKILL.md || echo "review-analysis: no slide pack offer"
-  grep -q 'readout.pptx' skills/review-analysis/SKILL.md || echo "review-analysis: no readout.pptx"
-  grep -q 'about 20 words' skills/storytell/SKILL.md || echo "storytell: no 20-word slide rule"
-  grep -q 'Ways of working' skills/review-analysis/SKILL.md || echo "review-analysis: slide pack answer is not saved under Ways of working")
-[ -z "$out" ] && ok "slide pack offer is in review-analysis, with its rules in storytell" || bad "slide pack" "$out"
+# 43 slides were removed in v0.8.1: nothing offers them, and the skills that may be asked say so
+out=$(grep -rniE 'pptx|slide pack|slide outline|make a slide' skills templates README.md
+  for f in skills/storytell/SKILL.md skills/review-analysis/readout-review.md skills/ask-data-skills/SKILL.md; do grep -q 'does not make slides yet' $f || echo "$f: does not say slides are not made"; done)
+[ -z "$out" ] && ok "no slide output is offered, and the skills say so when asked" || bad "slides" "$out"
 
 # 44 no temp paths in skill text and templates
 out=$(grep -rnE '(^|[^A-Za-z_])/tmp/|/var/tmp|%TEMP%|\\Temp\\|mktemp|tempfile' skills templates README.md docs | grep -v 'never a temp path\|Never a temp path\|no temp path\|any temp path\|a temp path\|temp path')
@@ -431,6 +429,12 @@ for s in plan-analysis run-analysis review-analysis; do
   grep -q 'Checks not met or not tested:' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no unmet checks line
 "
 done
+for s in grill-the-ask plan-analysis run-analysis review-analysis; do
+  grep -q 'Agreed up front' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no agreed up front rule
+"
+done
+grep -q '^### Agreed up front' templates/analysis.template.md || out="${out}analysis template: no Agreed up front list
+"
 for s in run-analysis review-analysis wayfinder-data; do
   n=$(wc -w < skills/$s/SKILL.md); [ "$n" -le 3500 ] || out="${out}skills/$s/SKILL.md: $n words, over 3500
 "

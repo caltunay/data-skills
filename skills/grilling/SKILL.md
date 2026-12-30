@@ -21,6 +21,8 @@ Ask in rounds of at most 3 questions. Give each question 2 to 4 options and one 
 - Number questions across rounds in the Decisions log.
 - Put any number a question depends on in the reply text before the card, never only in an option. A table above a batch belongs to the first card, or names its question.
 - **A limit, stop rule or pass bar** shows, the first time it is asked, how often it trips by chance and how often it catches a real change.
+- **A size worth having is not a pass mark.** Never turn "about 2 points would be worth it" into "the measured result must be 2 or more". Ask if a rule was agreed first.
+- **Agreed means agreed.** Write down what was agreed before the results, word for word, with who and when. Later steps keep to it. What nobody agreed is an assumption.
 - When options do not exclude each other, let the user pick more than one.
 - A request on a card ("show me X first") is done in text, then re-asked.
 - A free-text answer that is ambiguous gets one follow-up question. A phrase with two readings: state the one used and show the other. Depth is a card.

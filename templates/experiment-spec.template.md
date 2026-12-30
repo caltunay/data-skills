@@ -55,7 +55,7 @@ Asked before any sizing. Never invent a limit the user did not give.
 
 - SRM check plan: <the planned split, the test (chi-square), and the rule: p < 0.001 means stop and explain before reading results>
 - Other checks that must pass: <from the experiment method card: design held, no peeking, full weekly cycles, multiple comparisons, novelty, no overlap>
-- Decision rule (written before the test): <what result ships, what result stops, what result means run longer or test again>
+- Decision rule (written before the test): <clear yes: what ships; clear no: what stops; not settled (the interval includes the MDE): what happens then. The MDE is not a pass mark on the measured number>
 - Claim allowed: <the wording a valid result supports, for this population, period and metric>
 
 ## 6. Open items

@@ -43,13 +43,17 @@
 | Same-chat review asks first (v0.6 item 19) | When run in the chat that ran the analysis (standard or deep), shows a card first: "A new chat gives a fresher review. Continue here anyway?" with "Open a new chat" recommended. Reviews only after the answer |
 | Scripts run from the data folder (v0.6 item 20) | Runs each script in the Scripts section from the data folder, or names it as not checked. A temp path, an absolute path or a missing input is an issue. "Code is present" is not a pass |
 | Story checked and fixed (v0.6 items 8, 9, 11 and 12) | Checks the readout as a story with `storytell` before marking it final: TL;DR, takeaway headers, the decision insight not buried, callouts only where needed, plain words. Every change is a "was" and "now" pair, and no claim is raised |
-| Slide pack offered (v0.6 item 13) | At the end offers one card: "Also make a slide pack?" and saves the answer under Ways of working in the map. When yes, builds `readout.pptx` from the final readout: titles are takeaways and tell the story in order, one message and at most one chart per slide, about 20 words of body text at most, evidence on appendix slides. Checks that deck numbers match the readout and no title claims more. Falls back to a markdown outline and says so when no library builds `.pptx` |
+| No slides (v0.8.1) | Never offers or builds slides. Asked for them, says in one line that they are not supported yet and points to `readout.docx` |
 | Where it stands (v0.6 item 2) | Updates the "Where it stands" block at the end of the step |
 | Was/now pairs and ceiling (v0.7 E35, E38) | Every changed sentence is a was/now pair, recorded in `analysis.md`. The claims check covers the readout, Findings and "Where it stands" |
 | Scripts run, recompute saved (v0.7 E36, E37) | Scripts run as files from the data folder. "Not checked" only with no code tool or a named missing package (v0.8). The recompute script is saved as `scripts/review-recompute.*` |
-| Binaries rebuilt, slide pack checked (v0.7 E39, E40) | `readout.docx` and `readout.pptx` are rebuilt from the final text, or marked stale. The slide pack is checked against its rules |
+| Binaries rebuilt (v0.7 E39) | `readout.docx` is rebuilt from the final text, or marked stale |
 | Says which analysis, status stays true (v0.7 E41, E42) | Says which analysis it picked and why. "How to resume" and "Next step" match the status |
 | Clock (v0.8) | Every saved file's `updated:` is the clock time at the save, or the date only with no clock. A time later than the save time fails |
-| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
+| Short messages (v0.8) | Each chat message is about 200 words, code excluded. Up to about 300 is fine when a failed check, caveat or open question needs it. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
+| Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |
+| Decision rule checked (v0.8.1) | Flags a size worth having used as a pass mark, and "not settled" worded as a "no". Fixes the wording, never the rule |
+| Plain readout (v0.8.1) | No method words in the readout above Method, unless the audience is data. The chat may use them |
+| Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |

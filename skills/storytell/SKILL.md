@@ -1,6 +1,6 @@
 ---
 name: storytell
-description: "The storytelling discipline of the readout. Applied inside /run-analysis and /review-analysis: the first drafts the readout as a story, the second checks the story and fixes it before the readout is marked final. Run directly it rewrites a final readout for one audience (exec, product, data or mixed) and one format (doc, chat message, email, slide pack). Use only when the user runs /storytell or explicitly asks to turn a finished readout into an audience version."
+description: "The storytelling discipline of the readout. Applied inside /run-analysis and /review-analysis: the first drafts the readout as a story, the second checks the story and fixes it before the readout is marked final. Run directly it rewrites a final readout for one audience (exec, product, data or mixed) and one format (doc, chat message, email). Use only when the user runs /storytell or explicitly asks to turn a finished readout into an audience version."
 ---
 
 # /storytell
@@ -12,7 +12,7 @@ Experimental (v0.2).
 ## Two uses
 
 1. **Applied inside the flow.** `/run-analysis` uses it to draft `readout.md` as a story. `/review-analysis` uses it to check the story and fix it before marking the readout final. No command is typed and no question is asked.
-2. **Run directly.** The user runs `/storytell`, or asks for an audience version (exec email, chat message, slide pack). The steps below apply. Audience versions are offered at the end of `/review-analysis`, not required.
+2. **Run directly.** The user runs `/storytell`, or asks for an audience version (exec email, chat message). The steps below apply. Audience versions are offered at the end of `/review-analysis`, not required.
 
 ## The story discipline
 
@@ -24,7 +24,7 @@ A readout is a story, not a form. It is the decision layer. `analysis.md` is the
 - **Callouts only where a decision or attention is needed.** At most 3.
 - **Then caveats, a short method, and the appendix.** Analyst-only figures (raw-count checks, intervals of robustness cuts, recompute detail) go to the appendix or `analysis.md`.
 - **Caps:** at most 5 headline numbers, 3 charts, 3 callouts. Pick each chart from the message it must prove (`viz`).
-- **Plain words.** Round numbers for exec audiences. Plain phrases over jargon: "almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero". This applies to readouts, decks and question cards.
+- **Plain words.** Round numbers for exec audiences. Plain phrases over jargon: "almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero". This applies to readouts and question cards.
 - **Never raise a claim to make the story cleaner.** Every number keeps its uncertainty, in plain words, and no sentence goes above the claim ceiling.
 
 ## Hard rules
@@ -54,7 +54,7 @@ A readout is a story, not a form. It is the decision layer. `analysis.md` is the
 
 1. **Ask audience and format**, in one round. Skip a question the user already answered. The audience in `analysis.md` Meta is the recommended default.
    - Audience: exec, product, data or mixed.
-   - Format: doc, chat message, email, or slide pack (`readout.pptx`, or a markdown outline only when no document tool exists).
+   - Format: doc, chat message or email. No slides: if the user asks for them, say in one line that data-skills does not make slides yet, and offer the Word readout.
 2. **Find the ceiling.** Read the question type and the "claim ceiling applied" in `analysis.md` Results, and the Caveats in the readout. Write the ceiling down in one line before you draft.
 3. **List the facts you may use:** the answer, each key number with its uncertainty, the recommendation, each caveat, each open high-impact assumption. Nothing else goes in.
 4. **Draft** in the layout for the format (below), in the words for the audience (below).
@@ -82,21 +82,8 @@ Uncertainty in plain words: an interval becomes "likely between X and Y". An exa
 - **Doc:** the story layout above: TL;DR, takeaway-header sections, callouts only where needed, caveats, method (3 lines), appendix if needed, link to `analysis.md`.
 - **Chat message:** 3 to 6 lines. Line 1 is the answer. Then the key number with its range, the recommendation, the main caveat, and where the full readout is.
 - **Email:** a subject line that states the answer. Then the chat-message content in short paragraphs, and a closing line with the ask or the decision needed.
-- **Slide pack:** see "Slide pack" below.
 
-The exec limit applies to every format: under 150 words before the appendix. For a slide pack, count titles and body text.
-
-## Slide pack
-
-Offered at the end of `/review-analysis` as one card: "Also make a slide pack?" The answer is saved under Ways of working in the map, so later analyses do not ask again unless the user changes it. When yes:
-
-- Build `readout.pptx` from the final `readout.md`. No new claims. Nobody edits the deck on its own: `readout.md` stays the source.
-- Titles are takeaways. Read in order, the titles alone tell the story. Each slide proves its title.
-- One message and at most one chart per slide, about 20 words of body text at most. Evidence goes on appendix slides.
-- The same claim ceiling as the readout. No slide repeats another.
-- Charts embedded in the deck may be PNG (a binary output). The same charts stay SVG in the Project files.
-- In a chat app it is a download, like `readout.docx`: a `.pptx` builds there as a file. Only when no document tool exists, fall back to a slide outline in markdown (title, one line, chart suggestion per slide) and say so.
-- Check the deck against the readout: every number matches, and no title claims more than the readout does.
+The exec limit applies to every format: under 150 words before the appendix.
 
 ## Before you save
 
@@ -111,7 +98,7 @@ Check each line against the saved file, not from memory. The step is not done un
 
 1. Update the Progress line and the "Where it stands" block in `analysis.md`, for example `Progress: storytell done, readout-exec.md written`.
 2. With no user project folder (no `data-work/` and no repo), you are in a chat app. This is only about files: a chat app with a code tool still runs checks itself.
-3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/readout-<audience>.md` (and its `.docx` or `.pptx`) and `analysis.md`. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`.
+3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/readout-<audience>.md` (and its `.docx`) and `analysis.md`. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Say which files changed only if this step changed files. Name the next step: `/retro-analysis` if it has not run, or another audience version.
 
