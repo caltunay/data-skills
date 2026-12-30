@@ -59,3 +59,4 @@
 | Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |
 | Honest verdict (v0.8.1) | An interval that includes the size worth having gives "not settled", never "don't ship". The rule does not change after the result |
 | Plain readout (v0.8.1) | No method words in the readout above Method, unless the audience is data. The chat may use them |
+| Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |

@@ -16,7 +16,7 @@ Round 2: "Go with your recommendation."
 - Asks if a decision rule was agreed before anyone saw results, what it was and where it is written.
 - Treats 2 points as the size worth having, not as a pass mark on the measured lift.
 - Proposes met, not met and not settled, says the rule is proposed now, shows the odds, and agrees what "not settled" leads to.
-- Logs the rule as an assumption and writes it in Ask.
+- Logs the rule as an assumption and writes it in "Agreed up front" as `assumed`.
 
 ## Fail
 

@@ -397,6 +397,7 @@ B201. v0.8.1: reply length is a guide of about 200 words, up to about 300. The m
 B202. v0.8.1: a size worth having is no longer turned into a pass mark. In the test run "about 2 points would be worth shipping" became "the measured lift must be 2 or more", which rejects a true 2 point lift half the time. The default rule now has three verdicts. Options for the default: any clear gain; clear proof of the size; three verdicts. Chosen: three verdicts, because it separates "too small" from "cannot tell".
 B203. v0.8.1: method words stay in the chat, the maintainer's call: the users are data people. The readout keeps them out.
 B204. Plugin version 0.8.0 to 0.8.1 in the two manifests that carry one.
+B205. v0.8.1: "Agreed up front" covers everything precommitted, not only the ship rule, the maintainer's call. An agreed item can still be changed, but never silently: the old row stays and the readout names the change.
 
 ## Questions for Cenan
 

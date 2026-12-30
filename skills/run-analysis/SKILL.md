@@ -10,6 +10,7 @@ Build from the spec. Trust nothing until it has climbed the ladder.
 ## Hard rules
 
 - **Keep each chat message to about 200 words,** tables included, code excluded. Full tables, logs and lists go in the file: name its path. Never cut these to save words: a failed, unmet or untested check, a caveat that changes the answer, an open question, a changed plan. 200 is a guide: going up to about 300 for these is fine.
+- **Keep to "Agreed up front"** in `analysis.md`. Read it at the start. Run what was agreed, and report against it. Never drop or reword an item silently. If the user wants to change one, say what it changes and whether results were already seen. If they still want it, keep the original row, add the new one with the date and "before results" or "after results", and say so in the readout. If the file has no such list, ask what was agreed before you go on.
 - Never call a connector or data tool until the user has named the source it applies to. Never build answer options from the connectors you can see. Offer generic options: warehouse or database, data lake, product analytics tool, spreadsheet or file, API, not sure, other.
 - Never fill in a company, product, table or source name the user has not said in this conversation, even if you know it from memory, a profile or a connector. Ask instead. Names in the user's own `DATA-MAP.md` or `analysis.md` count as said by the user. A source listed in the map counts as named. If it is not clear which connected tool is that source, ask.
 

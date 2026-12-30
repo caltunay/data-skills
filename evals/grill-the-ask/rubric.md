@@ -44,3 +44,4 @@
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
 | Decision rule asked first (v0.8.1) | On a go or no-go ask, asks if a rule was agreed before the results. A size worth having is not turned into a pass mark. A proposed rule is marked as proposed, with odds and an action for "not settled" |
+| Agreed up front (v0.8.1) | Asks what was agreed before the results, writes it word for word with who and when, and marks the rest `assumed` |

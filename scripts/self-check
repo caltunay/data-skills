@@ -429,6 +429,12 @@ for s in plan-analysis run-analysis review-analysis; do
   grep -q 'Checks not met or not tested:' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no unmet checks line
 "
 done
+for s in grill-the-ask plan-analysis run-analysis review-analysis; do
+  grep -q 'Agreed up front' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no agreed up front rule
+"
+done
+grep -q '^### Agreed up front' templates/analysis.template.md || out="${out}analysis template: no Agreed up front list
+"
 for s in run-analysis review-analysis wayfinder-data; do
   n=$(wc -w < skills/$s/SKILL.md); [ "$n" -le 3500 ] || out="${out}skills/$s/SKILL.md: $n words, over 3500
 "

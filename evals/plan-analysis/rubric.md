@@ -40,4 +40,5 @@
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
 | Checks list shown once (v0.8.1) | The full list of unmet or untested checks shows the first time in a chat. Later replies give only what is new, failed or resolved. A check that failed in this step is always named |
-| Decision rule (v0.8.1) | The rule is copied from Ask word for word, or proposed with odds and logged as an assumption. No pass mark is made from a size worth having |
+| Decision rule (v0.8.1) | The rule is copied from "Agreed up front" word for word, or proposed with odds and logged as an assumption. No pass mark is made from a size worth having |
+| Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |
