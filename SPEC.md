@@ -1004,5 +1004,9 @@ The change is always shown. The run ends with the go-ahead question, with open c
 - "Before you save" is checked against the saved file. A limit with no false-fail rate is "untested", never a pass.
 - An old map row confirmed by word only keeps `verified:` and gets "confirmed by <role> YYYY-MM-DD" beside the source.
 - Example `analysis.md` files list scripts without code and have a Folder line. Self-check tests both.
+- Chat messages are about 200 words, code excluded. Full tables live in the files. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes always stay in the chat. This replaces older text that printed full tables or echoed every answer in chat.
+- The fake date check needs eight weeks before the change.
+- One treated unit: synthetic control if several similar untreated units and a long pre-period exist, otherwise difference-in-differences for the size of the gap only.
+- Setup asks for the file hand-back before it saves.
 
 Not tested: a live run of v0.8 in claude.ai, `/tracking-plan` in a real product repo (one run on a toy app passed), and an eval run with a model (dry run only).
