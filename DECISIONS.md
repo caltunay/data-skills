@@ -398,6 +398,7 @@ B202. v0.8.1: a size worth having is no longer turned into a pass mark. In the t
 B203. v0.8.1: method words stay in the chat, the maintainer's call: the users are data people. The readout keeps them out.
 B204. Plugin version 0.8.0 to 0.8.1 in the two manifests that carry one.
 B205. v0.8.1: "Agreed up front" covers everything precommitted, not only the ship rule, the maintainer's call. An agreed item can still be changed, but never silently: the old row stays and the readout names the change.
+B206. The verdicts of the default decision rule are "clear yes", "clear no" and "not settled". They were "met" and "not met" in the first re-test, and the analyst read the "not met" on test checks as a verdict on the page. The new names were set after that run, so they have not been through a full run.
 
 ## Questions for Cenan
 

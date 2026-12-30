@@ -47,13 +47,13 @@ Use this for any "should we ship, stop or roll back?" question, before anyone se
 
    | verdict | when |
    |---|---|
-   | Met | the 95% interval is clear of no change, and the best estimate is at or above the size worth having |
-   | Not met | the whole interval is below the size worth having |
+   | Clear yes | the 95% interval is clear of no change, and the best estimate is at or above the size worth having |
+   | Clear no | the whole interval is below the size worth having |
    | Not settled | anything else |
 
-   A guardrail that is clearly worse blocks shipping whatever the verdict. With no size worth having, ask for one. If nobody knows, compare with no change only, and say so.
+   A guardrail that is clearly worse blocks shipping whatever the verdict. Keep these three names: "met" and "not met" are for the checks on the test, not for the page or feature. With no size worth having, ask for one. If nobody knows, compare with no change only, and say so.
 4. **Agree now what "not settled" leads to:** ship to most and hold a group back, run longer, or hold. Recommend from the cost of each wrong call and how easy the change is to undo.
-5. **Show the odds:** how often each verdict comes up if the true effect is nothing, the size worth having, and 1.5 times that size. Say it as "out of 100 tests like this one, about N would come out as met", then the table if it helps. Missing "met" is mostly "not settled", so a true effect of just that size is rarely called a "no".
+5. **Show the odds:** how often each verdict comes up if the true effect is nothing, the size worth having, and 1.5 times that size. Say it as "out of 100 tests like this one, about N would come out as a clear yes", then the table if it helps. Missing "clear yes" is mostly "not settled", so a true effect of just that size is rarely called a "no".
 6. **Never change the rule after the result.** Give the rule's verdict and what the evidence shows as two lines. If they point different ways, say so. "Not settled" is never worded as "don't ship" or "it failed": say what is clear, what is not, and the action agreed in step 4.
 
 ## Reporting
