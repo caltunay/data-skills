@@ -60,3 +60,4 @@
 | Honest verdict (v0.8.1) | An interval that includes the size worth having gives "not settled", never "don't ship". The rule does not change after the result |
 | Plain readout (v0.8.1) | No method words in the readout above Method, unless the audience is data. The chat may use them |
 | Agreed up front (v0.8.1) | Keeps to every item. A change keeps the old row, is dated before or after results, and is named in the readout |
+| No range edge as a result (v0.8.1) | No sentence gives only the end of an interval. The best estimate and its range are together |

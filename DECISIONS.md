@@ -399,6 +399,7 @@ B203. v0.8.1: method words stay in the chat, the maintainer's call: the users ar
 B204. Plugin version 0.8.0 to 0.8.1 in the two manifests that carry one.
 B205. v0.8.1: "Agreed up front" covers everything precommitted, not only the ship rule, the maintainer's call. An agreed item can still be changed, but never silently: the old row stays and the readout names the change.
 B206. The verdicts of the default decision rule are "clear yes", "clear no" and "not settled". They were "met" and "not met" in the first re-test, and the analyst read the "not met" on test checks as a verdict on the page. The new names were set after that run, so they have not been through a full run.
+B207. A second full run on v0.8.1 (new data, setup to retro) found four small misses. Two became general rules: ask before marking something missing, and never quote the edge of a range as the result. Two were left out as too specific to one case: what happens to people who already have a feature, and naming each small review fix in the chat. The verdict names from B206 caused no confusion in that run.
 
 ## Questions for Cenan
 

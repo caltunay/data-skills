@@ -1022,3 +1022,4 @@ From a full run of v0.8 on the pricing page test with separate agents (skill run
 - **Decision rule.** Go or no-go asks start with "was a rule agreed before anyone saw results?". A size worth having is not a pass mark on the measured number. The proposed default has three verdicts: clear yes, clear no, not settled. "Not settled" has an action agreed before the result, and is never worded as a "no". The rule does not change after the result.
 - **Setup** always asks two rounds: rules, traps and terms; then conventions, how you work and file hand-back.
 - **Method words** are fine in the chat. The readout keeps them out above Method, unless the audience is data.
+- **Ask before marking missing.** What the user could know is asked first, and is "not asked" until then. **No range edge as a result:** the best estimate always comes with its range. Both come from a second full run on v0.8.1.
