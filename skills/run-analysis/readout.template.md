@@ -12,7 +12,7 @@ Date:
 
 ## TL;DR
 
-Two to three lines: the answer, what it means, and the ask. Plain words, rounded numbers for an exec audience.
+Two to three lines: the answer, what it means, and the ask. Plain words, no method words, rounded numbers for an exec audience.
 
 ## <Takeaway sentence: the first thing the reader must believe>
 

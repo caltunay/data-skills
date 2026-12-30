@@ -392,6 +392,11 @@ B193. The eval runner was run in dry-run mode only. No model access for it here.
 B194. The README opens with a "Why" section: who it is for, the problem, how it works, the user's part. It replaces "Works in any coding agent or chat app", because the live runs on record are from claude.ai only.
 B195. `/setup-data-work` step 9 now asks for traps and business terms, not only filters. The map template had Gotchas and Glossary sections, but no setup step filled them.
 B196. README and install guide say to build the ZIPs when there is no release yet. The repo has no release.
+B200. v0.8.1: slide output removed and put on the backlog, the maintainer's call. Q12 and Q13 no longer apply.
+B201. v0.8.1: reply length is a guide of about 200 words, up to about 300. The maintainer found 275 fine. It is also in the instructions block, and setup offers to add that block to `CLAUDE.md` or `AGENTS.md`.
+B202. v0.8.1: a size worth having is no longer turned into a pass mark. In the test run "about 2 points would be worth shipping" became "the measured lift must be 2 or more", which rejects a true 2 point lift half the time. The default rule now has three verdicts. Options for the default: any clear gain; clear proof of the size; three verdicts. Chosen: three verdicts, because it separates "too small" from "cannot tell".
+B203. v0.8.1: method words stay in the chat, the maintainer's call: the users are data people. The readout keeps them out.
+B204. Plugin version 0.8.0 to 0.8.1 in the two manifests that carry one.
 
 ## Questions for Cenan
 

@@ -1010,3 +1010,14 @@ The change is always shown. The run ends with the go-ahead question, with open c
 - Setup asks for the file hand-back before it saves.
 
 Not tested: a live run of v0.8 in claude.ai, `/tracking-plan` in a real product repo (one run on a toy app passed), and an eval run with a model (dry run only).
+
+## 27. v0.8.1 fix pass
+
+From a full run of v0.8 on the pricing page test with separate agents (skill runner, analyst, reviewer), and the maintainer's answers.
+
+- **Slides removed.** The Word readout stays. Slides are on the backlog (section 6.4).
+- **Reply length.** About 200 words is a guide, and up to about 300 is fine when a failed check, a caveat or an open question needs it. The rule is also in the Project instructions block. In a coding agent, setup offers to add the block to `CLAUDE.md` or `AGENTS.md`: it asks first and only adds.
+- **Checks list once.** The full "Checks not met or not tested" list shows once per chat, then only what changed.
+- **Decision rule.** Go or no-go asks start with "was a rule agreed before anyone saw results?". A size worth having is not a pass mark on the measured number. The proposed default has three verdicts: met, not met, not settled. "Not settled" has an action agreed before the result, and is never worded as a "no". The rule does not change after the result.
+- **Setup** always asks two rounds: rules, traps and terms; then conventions, how you work and file hand-back.
+- **Method words** are fine in the chat. The readout keeps them out above Method, unless the audience is data.

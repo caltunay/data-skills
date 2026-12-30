@@ -21,7 +21,7 @@ Caps: at most 5 headline numbers between the title and Caveats, before and after
 
 **Skeleton headers are neutral.** A readout skeleton never states a finding before data. Use placeholders for direction too ("[rose or fell] by XX%"), never a stated direction.
 
-**Plain words.** Round numbers for an exec audience. Plain phrases over jargon ("almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero"). The same goes for question cards.
+**Plain words.** The readout is for stakeholders. Method words are fine in the chat, never in the readout above Method: no "claim ceiling", "power", "p-value", "bootstrap", "placebo", "MDE", "arm" or "SRM". Say what it means ("too few visitors to be sure"). A data audience may keep them. Round numbers for an exec audience. Plain phrases over jargon ("almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero"). The same goes for question cards.
 
 **Method** claims only what ran: name the checks that passed, as they were run. A check that cannot be met is "not met" with the reason, never "pass, adapted". Never write "full validation ladder" if a rung was skipped, failed, or compared only against the frame the table was built from.
 
