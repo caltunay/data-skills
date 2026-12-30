@@ -47,7 +47,7 @@ Run with `scripts/self-check`. Last run: 2026-12-18, v0.7 fix pass, with the pri
 | 40 | v0.6 files: "Where it stands" block, scripts listed in the Scripts, scripts-as-files and data-folder rules in `run-analysis`, the scripts-run check in `review-analysis`, SVG charts, no request to move a file into a Project folder |
 | 41 | The removed note-for-a-colleague skill, its evals and every mention are gone (SPEC.md and DECISIONS.md keep the removal record) |
 | 42 | The readout template has a TL;DR and no label-only headers; `run-analysis` and `review-analysis` apply `storytell`; `storytell` covers both uses |
-| 43 | The slide pack offer is in `review-analysis` and its rules (20 words, one chart per slide) are in `storytell` |
+| 43 | No skill, template, README or doc offers slides, and the skills that could be asked say so |
 | 44 | No temp paths in skill text, templates, README or docs |
 | 45 | `wayfinder-data` asks the business limits first, offers other designs, writes an evaluation spec, and never invents a constraint |
 | 46 | Rules in `improve-code` (run, scope, reusable), `retro-analysis` (repeat run, open gaps), `review-analysis` (same-chat card) and `grilling` (card counters) |

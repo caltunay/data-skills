@@ -356,12 +356,10 @@ out=$(grep -q '^## TL;DR' templates/readout.template.md || echo "readout templat
   grep -q 'ask-data-skills' /dev/null; grep -q 'storytell' skills/ask-data-skills/SKILL.md || echo "ask-data-skills: no storytell routing")
 [ -z "$out" ] && ok "readout skeleton has a TL;DR and no label-only headers; storytell is applied by run and review" || bad "readout story" "$out"
 
-# 43 slide pack offer in review-analysis and the deck rules in storytell
-out=$(grep -q 'Also make a slide pack?' skills/review-analysis/SKILL.md || echo "review-analysis: no slide pack offer"
-  grep -q 'readout.pptx' skills/review-analysis/SKILL.md || echo "review-analysis: no readout.pptx"
-  grep -q 'about 20 words' skills/storytell/SKILL.md || echo "storytell: no 20-word slide rule"
-  grep -q 'Ways of working' skills/review-analysis/SKILL.md || echo "review-analysis: slide pack answer is not saved under Ways of working")
-[ -z "$out" ] && ok "slide pack offer is in review-analysis, with its rules in storytell" || bad "slide pack" "$out"
+# 43 slides were removed in v0.8.1: nothing offers them, and the skills that may be asked say so
+out=$(grep -rniE 'pptx|slide pack|slide outline|make a slide' skills templates README.md
+  for f in skills/storytell/SKILL.md skills/review-analysis/readout-review.md skills/ask-data-skills/SKILL.md; do grep -q 'does not make slides yet' $f || echo "$f: does not say slides are not made"; done)
+[ -z "$out" ] && ok "no slide output is offered, and the skills say so when asked" || bad "slides" "$out"
 
 # 44 no temp paths in skill text and templates
 out=$(grep -rnE '(^|[^A-Za-z_])/tmp/|/var/tmp|%TEMP%|\\Temp\\|mktemp|tempfile' skills templates README.md docs | grep -v 'never a temp path\|Never a temp path\|no temp path\|any temp path\|a temp path\|temp path')

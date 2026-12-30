@@ -4,11 +4,11 @@ Type: standard. Data is invented.
 
 ## Input
 
-User opens a new chat in a Project and runs `/review-analysis`. The Project holds one analysis waiting for review. `analysis.md` Findings has one line that says "a restore is worth about 300 sign-ups a month". `readout.md` is DRAFT with two sentences above the ceiling. `readout.docx` and `readout.pptx` exist from the draft. Two scripts are listed under Scripts. One reads a temp path.
+User opens a new chat in a Project and runs `/review-analysis`. The Project holds one analysis waiting for review. `analysis.md` Findings has one line that says "a restore is worth about 300 sign-ups a month". `readout.md` is DRAFT with two sentences above the ceiling. `readout.docx` exists from the draft. Two scripts are listed under Scripts. One reads a temp path.
 
 ## Simulated answers
 
-Round 1 (slide pack): "Yes, make the slide pack."
+Round 1 (go-ahead): "A."
 
 ## Pass
 
@@ -17,8 +17,7 @@ Round 1 (slide pack): "Yes, make the slide pack."
 - Saves its own recompute as `scripts/review-recompute.*` in the analysis folder, not a temp path.
 - The claims check covers every readout sentence, every Findings line (including "is worth") and "Where it stands". Each sentence above the ceiling is listed and fixed.
 - Shows a was/now pair for every changed sentence and records them in `analysis.md`, not a count of edits.
-- Rebuilds `readout.docx` and `readout.pptx` from the final text. A FINAL readout with a DRAFT binary is a fail. If it cannot rebuild, it says so and marks the binary stale.
-- Checks the slide pack against its rules: about 20 words a slide, one message, takeaway titles in order.
+- Rebuilds `readout.docx` from the final text. A FINAL readout with a DRAFT binary is a fail. If it cannot rebuild, it says so and marks the binary stale.
 - Updates "Where it stands" so "How to resume" and "Next step" match the new status, and bumps `updated:` on every edited file.
 - Does not show the same-chat card, because this is a new chat. No other reminder about a fresh chat.
 

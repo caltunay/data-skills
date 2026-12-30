@@ -31,7 +31,7 @@ ax.set_ylim(bottom=0)
 ax.spines[["top", "right"]].set_visible(False)
 fig.text(0.01, 0.01, "Source: signups table, Feb to Mar, test accounts excluded.", fontsize=8)
 fig.tight_layout(rect=(0, 0.03, 1, 1))
-fig.savefig(out_dir / "signups-by-channel-feb-mar.svg")  # SVG in chat apps; PNG only inside .docx or .pptx
+fig.savefig(out_dir / "signups-by-channel-feb-mar.svg")  # SVG in chat apps; PNG only inside .docx
 ```
 
 ## Notes by check

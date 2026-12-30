@@ -105,6 +105,7 @@ The clarified question, question type, claim ceiling, requester, date, audience,
 ## Do not
 
 - Do not start any analysis or query. Do not report what the files show.
+- Do not promise slides: data-skills does not make slides yet. Offer the Word readout.
 - Do not ask more than 3 questions per round.
 - Do not ask a question the data map or the user already answered. Do not ask any question twice.
 - If the ask is already clear, say "No questions needed", write it up and move on. Do not invent questions.

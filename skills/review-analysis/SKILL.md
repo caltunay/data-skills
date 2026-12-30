@@ -85,7 +85,7 @@ A review in the same context as the analysis is biased by it. Review from the fi
 
 ## Readout review
 
-At step 9, open `readout-review.md` in this skill's folder and follow it. It checks every sentence against the ceiling as "was" and "now" pairs, checks the story (apply `storytell`), marks the status FINAL or DRAFT, rebuilds `readout.docx`, then asks "Also make a slide pack?" and saves the answer under Ways of working.
+At step 9, open `readout-review.md` in this skill's folder and follow it. It checks every sentence against the ceiling as "was" and "now" pairs, checks the story (apply `storytell`), marks the status FINAL or DRAFT, and rebuilds `readout.docx`.
 
 ## Depth table
 
@@ -132,7 +132,7 @@ Check each line against the saved file, not from memory. The step is not done un
 
 ## Writing
 
-Standard and deep: write the Review section of `analysis.md`, save the corrected `readout.md` with its status, rebuild `readout.docx`, build `readout.pptx` if the user wants a slide pack, and set the analysis status `reviewed`. Apply `run-or-hand-over` for saving. Chat app: see End.
+Standard and deep: write the Review section of `analysis.md`, save the corrected `readout.md` with its status, rebuild `readout.docx`, and set the analysis status `reviewed`. Apply `run-or-hand-over` for saving. Chat app: see End.
 
 ## End (every flow step)
 
@@ -140,10 +140,10 @@ Quick depth has no files: skip steps 1, 3, 4 and 5, give the result in the chat,
 
 1. Update the Progress line in `analysis.md` Meta and the "Where it stands" block at the top (status, answer so far, open risks, next step, how to resume). Keep it true: "How to resume" and "Next step" move with the status (a reviewed analysis resumes at `/retro-analysis`, not at the review). Bump `updated:` on every file you edit, the map included.
 2. With no user project folder (no `data-work/` and no repo), you are in a chat app. This is only about files: a chat app with a code tool still runs checks itself.
-3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md`, `readout.md`, `readout.docx`, `readout.pptx` if chosen, and `data-work/DATA-MAP.md` if the slide pack choice was saved. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`. For a pasted analysis with no `analysis.md`, the chat review is the output: create no files unless asked.
+3. Save each file at its full path, never a bare file name: `data-work/analyses/<YYYY-MM-DD>-<slug>/analysis.md`, `readout.md` and `readout.docx`. Say what happened to each in one of three forms: "Saved to `<path>` in your Project files", "Download `<file>`", or "Printed below; save it as `<path>`". Never claim a save that did not happen. Hand back whole files. Never ask the user to move a file into a Project folder or to edit it by hand. Each file starts with `format:` and `updated:`. For a pasted analysis with no `analysis.md`, the chat review is the output: create no files unless asked.
 4. Stale copies: a copy is stale when it has the same file name at another path, or an older `updated:` line. Write each as "`<full path>` is older than `<full path>` (updated X vs Y)". Never suggest moving files into Project folders. If two copies exist, use the newest and say so. After overwriting a file in a chat app, add: "Open it from the Project files. Older file cards in this chat show the old version."
 5. Coding agent: the files are already saved under `data-work/`. Name each path.
-6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. Ask the slide pack question first, if it is due. End with the go-ahead question, at every depth, quick included. Use this fixed form:
+6. Just above the go-ahead question, write one line in the chat: "**Checks not met or not tested:**" with each one by name from `analysis.md` and what it means for the answer, or "none". Pointing to the file is not enough. End with the go-ahead question, at every depth, quick included. Use this fixed form:
 
    > Go ahead?
    > A) Yes, run `/retro-analysis` (recommended)

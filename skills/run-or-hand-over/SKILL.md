@@ -93,7 +93,7 @@ data-work/analyses/<YYYY-MM-DD>-<slug>/
 ```
 
 - **Never save with a bare file name.** In claude.ai a bare name lands in a `claude/` folder, and a generic name such as `experiment-spec.md` is overwritten by the next spec. Always use the full path.
-- The analysis folder is `<YYYY-MM-DD>-<slug>`: the date the ask was grilled, and a short slug. Meta holds it as `Folder`. Every script is its own file in `scripts/`, in any environment (scripts are text). Each script takes the data folder as an argument and writes its outputs into the analysis folder, never a temp path. Coding agents also keep `outputs/`. In a chat app, charts sit in the analysis folder itself, saved as SVG when the agent can write text files but not binary files. PNG stays inside binary outputs (`.docx`, `.pptx`).
+- The analysis folder is `<YYYY-MM-DD>-<slug>`: the date the ask was grilled, and a short slug. Meta holds it as `Folder`. Every script is its own file in `scripts/`, in any environment (scripts are text). Each script takes the data folder as an argument and writes its outputs into the analysis folder, never a temp path. Coding agents also keep `outputs/`. In a chat app, charts sit in the analysis folder itself, saved as SVG when the agent can write text files but not binary files. PNG stays inside binary outputs (`.docx`).
 - A coding agent writes the files under `data-work/` in the repo.
 
 ### Say exactly what happened to each file
@@ -119,7 +119,7 @@ A step never leaves its own stale copy. If it renames or replaces a file it crea
 - Chat app: at the end of every flow step that could change files, hand back each file the step changed (for example `analysis.md`, and `readout.md` and `readout.docx` when they exist), in one of the three forms above. Say which files changed and where they are. A question turn changes no files: add no "Files changed" line.
 - Every file starts with `format:` and `updated: YYYY-MM-DD HH:MM`. Read the clock right before you write it. No clock: the date only. Never guess a time. Bump `updated:` whenever the file is edited, the map included. Hand back the whole file, never a patch.
 - Document tool (optional). Ask once per Project, generically: "Hand files to you as downloads, as files in your Project, or save them to a document tool you use (for example a drive, a wiki or a notes app)?" Use only a tool the user names, never one picked from the connectors you can see. Never required. The answer goes in Meta as `Files` and in the data map under Ways of working. If the map already holds the answer, never ask again.
-- Charts: when you can write text files to the Project files but not binary files, save each chart as SVG in the analysis folder and link it from `readout.md`. SVG is text, so it saves and renders there. Keep PNG only inside binary outputs (`.docx`, `.pptx`).
+- Charts: when you can write text files to the Project files but not binary files, save each chart as SVG in the analysis folder and link it from `readout.md`. SVG is text, so it saves and renders there. Keep PNG only inside binary outputs (`.docx`).
 - A readout `.docx` needs a document library in the sandbox. Use whatever it has. With no code tool, give `readout.md` plus the chart code only, and say so in one line.
 - No manual file edits. After the user confirms something, never ask them to edit a saved file by hand. Make the change yourself and hand back the updated file.
 - If `analysis.md` is expected but not found (for example, a new chat), ask the user to attach it before re-asking anything.
