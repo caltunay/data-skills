@@ -427,6 +427,10 @@ for s in setup-data-work grill-the-ask plan-analysis run-analysis review-analysi
   grep -q 'Keep each chat message to about 200 words' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no message length rule
 "
 done
+for s in plan-analysis run-analysis review-analysis; do
+  grep -q 'Checks not met or not tested:' skills/$s/SKILL.md || out="${out}skills/$s/SKILL.md: no unmet checks line
+"
+done
 for s in run-analysis review-analysis wayfinder-data; do
   n=$(wc -w < skills/$s/SKILL.md); [ "$n" -le 3500 ] || out="${out}skills/$s/SKILL.md: $n words, over 3500
 "
