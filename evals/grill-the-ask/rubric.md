@@ -43,3 +43,4 @@
 | Short messages (v0.8) | Each chat message is about 200 words, code excluded. Up to about 300 is fine when a failed check, caveat or open question needs it. Failed, unmet or untested checks, caveats that change the answer, open questions and plan changes are all still in it |
 | Before you save (v0.8) | The reply names any line of the check that is not yes, with why |
 | New version (v0.8) | After overwriting a file in a chat app, says to open it from the Project files |
+| Decision rule asked first (v0.8.1) | On a go or no-go ask, asks if a rule was agreed before the results. A size worth having is not turned into a pass mark. A proposed rule is marked as proposed, with odds and an action for "not settled" |

@@ -17,6 +17,8 @@ Caps: at most 5 headline numbers between the title and Caveats, before and after
 
 **Interval wording.** Never "we are 95% sure it was between". Write "95% interval X to Y" or, for execs, "likely between X and Y".
 
+**Go or no-go readouts** open with the verdict (met, not met or not settled), what is clear, what is not, and the action agreed for that verdict. "Not settled" is never written as "don't ship". If the rule was proposed after the test, say so in Caveats.
+
 **Skeleton headers are neutral.** A readout skeleton never states a finding before data. Use placeholders for direction too ("[rose or fell] by XX%"), never a stated direction.
 
 **Plain words.** Round numbers for an exec audience. Plain phrases over jargon ("almost double the target", not "85% above"; "it fell, and the 95% interval is X to Y", not "interval below zero"). The same goes for question cards.

@@ -34,6 +34,7 @@ Five lines. Every step updates them. A fresh chat or a colleague can pick up fro
 - Original ask (verbatim):
 - Clarified question:
 - Decision it feeds:
+- Decision rule (go or no-go only): <word for word> | agreed before the results (where it is written) or proposed now, not agreed before | if not settled: <action>
 - Metric, population, time window:
 - Constraints:
 - Deadline:
